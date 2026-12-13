@@ -2,6 +2,10 @@
 
 A local, open-source demonstration of a $4,000 / two-week B2B SaaS voice pilot, using attributed Fly.io writing as reference material. No paid API keys, cloud accounts, or hosted compute are required. Fly.io is not a sponsor or client of this demo.
 
+## Current execution status
+
+The implementation is published and the 20 source references plus five local tests passed. The full run was attempted but blocked by Hugging Face CDN/DNS timeouts; an alternate download also failed. No 7B baseline, training, tuned score, or deployment has completed. `demo/comparison.md` records that status without invented metrics. No background training remains active. Re-run the command below when the model host is reachable.
+
 ## Quick start
 
 On an Apple Silicon Mac with 18 GB unified memory, Python 3.11, and sufficient free disk space:
