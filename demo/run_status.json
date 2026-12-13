@@ -1,7 +1,7 @@
 {
-  "sources": "20 HTTP 200; article excerpts verified",
-  "source_terms": "177",
-  "unit_tests": "4 passed",
+  "sources": "complete: 20 unique blog URLs; HTTP 200, excerpts and terminology verified",
+  "source_terms": "179",
+  "unit_tests": "5 passed",
   "baseline": "pending model download",
   "training": "pending",
   "tuned": "pending",
@@ -10,5 +10,5 @@
   "ollama": "pending",
   "vllm": "not run; requires Linux CUDA",
   "api_cloud_spend_usd": 0,
-  "updated_at": "2026-12-13T08:25:06.513629+00:00"
+  "updated_at": "2026-12-13T08:36:20.310901+00:00"
 }

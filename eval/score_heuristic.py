@@ -77,7 +77,9 @@ def main():
                 "case_id": c["id"],
                 "split": splits[c["id"]],
                 "criterion_scores": scores,
-                "weighted_score": sum(weights[k] * v for k, v in scores.items()),
+                "weighted_score": round(
+                    sum(weights[k] * v for k, v in scores.items()), 6
+                ),
             }
         )
 

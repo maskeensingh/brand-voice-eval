@@ -135,8 +135,8 @@
   {
     "id": "fly-20",
     "split": "heldout",
-    "prompt": "Write a concise technical blog paragraph for backend engineers about Fly.io Is Hiring Full-Stack Developers. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: This hiring post describes roles Fly.io was recruiting for and the engineering work associated with building its platform. It is a real company update; it does not support the placeholder claims about headcount or fundraising.",
-    "response": "This hiring post describes roles Fly.io was recruiting for and the engineering work associated with building its platform. It is a real company update; it does not support the placeholder claims about headcount or fundraising.",
+    "prompt": "Write a concise technical blog paragraph comparing Kubernetes workflows with direct infrastructure control. Use the supplied historical source notes, state a defensible practical tradeoff, and avoid marketing language or current availability claims.\nSource notes: Fly.io introduces a Kubernetes implementation that runs on its infrastructure while explaining why Kubernetes was not the foundation of its own platform. The article separates the needs of users with existing Kubernetes workflows from the internal orchestration choices behind Fly Machines.",
+    "response": "Fly.io introduces a Kubernetes implementation that runs on its infrastructure while explaining why Kubernetes was not the foundation of its own platform. The article separates the needs of users with existing Kubernetes workflows from the internal orchestration choices behind Fly Machines.",
     "provenance": "Original source summary; no verbatim excerpt used for training."
   }
 ]

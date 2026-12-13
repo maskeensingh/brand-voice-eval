@@ -40,6 +40,7 @@ CockroachDB
 cold start
 commands
 container image
+containers
 controllers
 COSO
 COW
@@ -47,7 +48,6 @@ CPU
 CSO
 CSPF
 CUDA
-data centers
 database
 DATABASE_URL
 DB
@@ -75,9 +75,11 @@ ewr
 eze
 failover
 Firecracker
+FKS
 Flame
 fly deploy
 Fly GPU
+Fly Kubernetes
 fly launch
 Fly Machines
 Fly Machines API
@@ -105,9 +107,7 @@ handle_info
 hardware
 health checks
 Heroku
-hiring
 hkg
-HTML
 HTTP
 HTTPS
 Hugo
@@ -121,6 +121,8 @@ Java
 jnb
 JS
 JSON
+K8s
+kubectl
 Kubernetes
 KVM
 L40S
@@ -134,12 +136,12 @@ Machine
 Machines API
 Massivejs
 metrics
-micro-vms
 migration
 Moby
 models
 networking
 NodeJS
+Nomad
 OAuth2
 OCI
 operations
@@ -148,6 +150,7 @@ packet filters
 pg-connection-string
 PgBouncer
 PHP
+pods
 Postgres
 pricing
 proxy
@@ -161,14 +164,13 @@ serverless
 SQS
 SSL
 syd
+systemd
 Terraform
 TLS
 tokens
 UDP
-UI
 URL
 US
-UX
 VM
 volume
 volumes

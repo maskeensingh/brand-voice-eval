@@ -58,7 +58,7 @@ A held-out gain over 0.15 supports further review, not automatic deployment. The
 
 Each citation card links to its source; each source JSON stores at most 25 quoted words (currently shorter). Summaries are original. Short quotation is a project constraint, not a blanket legal guarantee. Source content and Fly.io trademarks remain their owners' property. All twenty sources are distinct Fly.io blog URLs. These are historical publications, not current product specifications or promises of availability. Source notes prevent invented current prices or compliance guarantees. Excerpts were selected from article bodies, not subscription banners. The repository does not distribute scraped full articles.
 
-The original topic labels included unsupported claims. Prompts now follow verified articles, covering Machines, packet processing, Docker, GPUs, Postgres, WireGuard, regions, pricing, migration, deployment, event scaling, FLAME, SOC2, secrets, CLI, Sprites, product retrospectives, logging, serverless architecture, and hiring. Dedicated Kubernetes comparisons, CI/CD, and multi-cloud case studies are not yet included; add verified sources before claiming complete topic coverage.
+The original topic labels included unsupported claims. Prompts now follow verified articles, covering Machines, packet processing, Docker, GPUs, Postgres, WireGuard, regions, pricing, migration, deployment, event scaling, FLAME, SOC2, secrets, CLI, Sprites, product retrospectives, logging, serverless architecture, and Kubernetes. CI/CD and multi-cloud are represented through CLI deployment and external-network peering, rather than dedicated customer case studies.
 
 Validate JSONL line by line (a whole JSONL file is not one JSON document):
 

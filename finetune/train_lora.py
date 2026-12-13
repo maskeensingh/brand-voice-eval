@@ -93,6 +93,8 @@ def main():
         "validation_ids": [d["id"] for d in examples if d["split"] == "validation"],
         "heldout_ids": [d["id"] for d in examples if d["split"] == "heldout"],
         "epochs": [],
+        "max_train_sequence_tokens": max(int(b[0].shape[1]) + 1 for b in train),
+        "max_validation_sequence_tokens": max(int(b[0].shape[1]) + 1 for b in valid),
     }
     start = time.monotonic()
     updates = 0
