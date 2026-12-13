@@ -1,0 +1,12 @@
+mlx==0.32.5
+mlx-lm==0.31.3
+PyYAML==6.0.2
+rich==13.9.4
+requests==2.32.3
+beautifulsoup4==4.13.3
+huggingface_hub==1.33.0
+hf-xet==1.8.2
+transformers==5.3.0
+tokenizers==0.22.1
+safetensors==0.5.3
+numpy==1.26.4

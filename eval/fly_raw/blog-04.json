@@ -1,19 +1,32 @@
 {
   "id": "fly-04",
-  "title": "Fly.io Has GPUs Now",
+  "title": "Fly.io has GPUs now",
   "url": "https://fly.io/blog/fly-io-has-gpus-now/",
   "summary": "The announcement describes GPU-enabled Fly Machines and how services can start compute when work arrives and stop it when idle. It gives concrete GPU options and deployment configuration for inference and graphics workloads.",
-  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "excerpt": "Fly.io lets you run a full-stack app—or an entire dev platform based",
   "terminology": [
-    "Fly GPU",
     "A100",
-    "L40S",
-    "GPU Machine",
-    "fly.toml",
-    "auto_stop_machines",
-    "auto_start_machines",
+    "AI",
+    "AMD",
     "AMD EPYC",
-    "volume",
-    "inference"
-  ]
+    "API",
+    "CPU",
+    "CUDA",
+    "deploy",
+    "EPYC",
+    "EU",
+    "fly deploy",
+    "Fly Machines",
+    "Fly Machines API",
+    "Fly.io",
+    "fly.toml",
+    "full-stack",
+    "GPU",
+    "inference",
+    "infrastructure",
+    "IP"
+  ],
+  "verified_http_status": 200,
+  "verified_at": "2026-12-13",
+  "source_kind": "blog"
 }

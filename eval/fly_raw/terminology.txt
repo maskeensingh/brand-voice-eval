@@ -1,39 +1,78 @@
 6PN
 A100
+AF_PACKET
+AGS
+AI
+AICPA
+ALU
+AMD
 AMD EPYC
+ams
 Anycast
+APAC
 API
-application server
+arn
+atl
 authentication
-auto_start_machines
-auto_stop_machines
-autostart
-autostop
+AWS
 AWS RDS
 bandwidth
-BEAM
+bare metal
+bcrypt
+BDF
+BGP4
 billing
+bog
+bom
+bos
 BPF
-BuildKit
 Buildpacks
+cdg
+CDN
+CFG
+CGI
+CI
 CLI
+Cloud Native Buildpacks
+CNN
+Cobra
+CockroachDB
 cold start
 commands
 container image
-customer demand
+controllers
+COSO
+COW
+CPU
+CSO
+CSPF
+CUDA
+data centers
 database
 DATABASE_URL
+DB
+den
 deploy
 deployment
-distributed systems
+dfw
+DMA
 DNS
 Docker
 Dockerfile
+DR
+DRL
+durable storage
+DX
 eBPF
-egress
+EC2
+ECS
 Elixir
 engineering
+EPYC
+EU
 events
+ewr
+eze
 failover
 Firecracker
 Flame
@@ -41,82 +80,98 @@ fly deploy
 Fly GPU
 fly launch
 Fly Machines
+Fly Machines API
 fly pg create
 Fly Postgres
-Fly Proxy
+Fly Volumes
 fly-proxy
 Fly.io
 fly.toml
 flyctl
 fra
 full-stack
-Golang
+GB
+generate_thumbnails
+Go
+GPL
+GPT
 GPU
 GPU Machine
+GraphQL
+Graylog
 gru
+GUI
+handle_info
 hardware
 health checks
 Heroku
 hiring
 hkg
+HTML
 HTTP
+HTTPS
+Hugo
 hypervisor
 inference
 infrastructure
-IPv4
+IP
 IPv6
 isolation
 Java
 jnb
-kernel
+JS
+JSON
+Kubernetes
 KVM
 L40S
 lax
 Linux
-LiveView
 load balancer
-load balancing
 logging
 logs
 LVM2
 Machine
-Machine API
-Machine migration
 Machines API
+Massivejs
 metrics
-microVM
+micro-vms
 migration
-network transfer
+Moby
+models
 networking
-Node.js
-observability
+NodeJS
+OAuth2
 OCI
-on-demand compute
 operations
 ord
-packet filtering
 packet filters
+pg-connection-string
 PgBouncer
-Phoenix
+PHP
 Postgres
 pricing
-private networking
-production
+proxy
 Rails
-region codes
 regions
-remote builder
-retrospective
+REST
 Rust
 scaling
+secrets
 serverless
+SQS
+SSL
 syd
-telemetry
 Terraform
-tracing
+TLS
+tokens
 UDP
+UI
+URL
+US
+UX
 VM
 volume
 volumes
 WireGuard
 XDP
+YAML

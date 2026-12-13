@@ -1,43 +1,24 @@
-# MLX LoRA Fine-Tuning Config for M3 Pro 18GB
-# Optimized for 7B models (Llama-3.1-7B, Qwen2.5-7B, Mistral-7B)
-
 model:
-  path: "mlx-community/Llama-3.2-1B-Instruct-4bit"  # 4-bit quantized, ~1.3 GB (already cached)
-  # Alternative: "mlx-community/Qwen2.5-7B-Instruct-4bit"
-  # Alternative: "mlx-community/Mistral-7B-Instruct-v0.3-4bit"
-  # Alternative: "mlx-community/Llama-3.1-7B-Instruct-4bit" (gated)
-
+  path: mlx-community/Qwen2.5-7B-Instruct-4bit
+  revision: c26a38f6a37d0a51b4e9a1eb3026530fa35d9fed
 data:
-  train_path: "eval/golden_set.jsonl"  # Uses golden set as training data
-  # For production: create separate train.jsonl with 100-500 examples
-  val_split: 0.1
-
+  examples_path: finetune/examples.json
+  split_policy: fixed 14 train / 2 validation / 4 heldout
 training:
-  max_seq_length: 1024        # Critical for 18GB: keep context short
-  batch_size: 1               # 1 sample per forward pass
-  gradient_accumulation_steps: 8  # Effective batch size = 8
-  learning_rate: 2.0e-4       # Standard LoRA LR
-  num_epochs: 3               # 3 epochs on ~20 examples = 60 steps
+  max_seq_length: 1024
+  batch_size: 1
+  gradient_accumulation_steps: 8
+  learning_rate: 0.0002
+  num_epochs: 3
   weight_decay: 0.01
   warmup_steps: 5
   log_every: 10
   seed: 42
-
 lora:
-  rank: 16                    # LoRA rank (16 = good balance)
-  alpha: 32                   # LoRA alpha (typically 2x rank)
-  dropout: 0.05               # Light dropout
-  layers: 16                  # Number of layers to adapt (out of 32)
-  # Targets: q_proj, k_proj, v_proj, o_proj in attention
-  # 16 layers = half the model, ~40M trainable params
-
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  layers: 16
 output:
-  dir: "finetune/output/lora-flyio-llama31-7b"
+  dir: finetune/output/lora-flyio-qwen25-7b
   save_every_epoch: true
-
-# Memory estimates for M3 Pro 18GB:
-# - Base model (4-bit): ~4.5 GB
-# - Activations (batch=1, seq=1024): ~2.5 GB
-# - Gradients + optimizer states (LoRA only): ~1.5 GB
-# - Total peak: ~8.5 GB (leaves ~9 GB headroom for OS/browser)
-# If OOM: reduce max_seq_length to 512, or layers to 8

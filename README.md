@@ -1,172 +1,110 @@
-# Brand Voice Evaluation & Fine-Tuning Harness
+# Brand Voice Evaluation & Fine-Tuning Pilot
 
-**Portfolio demo for "Brand-Voice Evaluation & Fine-Tuning Pilot" service.**  
-Target: B2B SaaS companies producing high-volume content who hate generic AI voice.
+A local, open-source demonstration of a $4,000 / two-week B2B SaaS voice pilot, using attributed Fly.io writing as reference material. No paid API keys, cloud accounts, or hosted compute are required. Fly.io is not a sponsor or client of this demo.
 
----
+## Quick start
 
-## What This Repo Demonstrates
+On an Apple Silicon Mac with 18 GB unified memory, Python 3.11, and sufficient free disk space:
 
-| Component | Purpose |
-|-----------|---------|
-| `eval/rubric.yaml` | 4-criterion rubric (concision, product_opinion, technical_specificity, anti_fluff) weighted for Fly.io voice |
-| `eval/golden_set.jsonl` | 20 evaluation cases from Fly.io blog (placeholder — replace with prospect's content) |
-| `eval/score.py` | Runs LLM-as-judge evaluation via local Ollama (calibrated, outputs JSON) |
-| `eval/report.py` | Generates baseline vs. fine-tuned comparison report (markdown) |
-| `finetune/train_lora.py` | MLX LoRA training optimized for M3 Pro 18GB (4-bit 7B models) |
-| `finetune/config.yaml` | Training hyperparameters (seq_len=1024, batch=1, grad_accum=8) |
-| `finetune/quantize.sh` | Exports merged GGUF for Ollama/vLLM serving |
-| `serve/ollama_modelfile` | Ollama modelfile with Fly.io system prompt |
-| `serve/vllm_config.yaml` | vLLM production serving config |
-
----
-
-## Quick Start (Mac M3 Pro 18GB)
-
-### 1. Install Dependencies
 ```bash
-# MLX, Ollama, llama.cpp
-pip install mlx-lm ollama pyyaml rich
-brew install ollama llama.cpp
+git clone https://github.com/maskeensingh/brand-voice-eval.git
+cd brand-voice-eval
+PYTHON=python3.11 ./run_demo.sh
 ```
 
-### 2. Pull Base Models (Ollama for judging, MLX for training)
+The runner installs pinned Python dependencies into `.venv`, verifies sources, downloads the publicly available Qwen2.5 7B 4-bit weights, generates a real baseline, trains for three epochs, reloads the adapter, generates tuned outputs, scores both, and writes `demo/comparison.md`. It waits for each stage and stops on errors. Initial model download is roughly 4–5 GB. No training or inference service is called. Existing hardware, electricity, and internet are not priced as zero-cost resources.
+
+For this workstation, Python is available at `/Users/maskeensingh/.pyenv/versions/3.11.5/bin/python3`. A clean clone can use any compatible Python 3.11 installation. Avoid other memory-heavy workloads during training. The measured MLX allocation in the report is not total system memory; 8.5 GB is not a guaranteed peak.
+
+## What is measured
+
+`baseline_outputs.json` and `tuned_outputs.json` contain actual local generations from the same 7B base, with and without adapters. Their `.meta.json` sidecars record prompt/output tokens, elapsed time, seed, model, adapter, truncation, and input hashes. Greedy decoding and identical source-grounded prompts isolate the adapter intervention. These are not hand-written marketing examples presented as model output. Prior unverified outputs are replaced by the measured run.
+
+Twenty cases are split into 14 training, 2 validation, and 4 held-out cases in `finetune/examples.json`. Splits are fixed before training. Training uses original demonstration paragraphs based on source summaries, not quotations or article bodies; validation cases never receive gradient updates. All twenty outputs are shown for inspection, but only the four held-out cases inform the improvement gate. Four cases are insufficient to establish production generalization. A real pilot needs a larger licensed corpus and independent blinded human review.
+
+The golden record is a citation card, not a reference blog post. Its word count is used for the requested concision proxy, so length scores depend on that artifact format. Targets are a small set of authored demonstrations, not examples approved by Fly.io. This limitation is explicit rather than hidden by an impressive score.
+
+## Layout
+
+- `eval/rubric.yaml`: four weighted criteria and descriptive levels.
+- `eval/golden_set.jsonl`: 20 citation cards; each line is its own JSON object.
+- `eval/fly_raw/`: title, URL, original summary, short excerpt, and source-matched terminology; no full articles.
+- `eval/verify_sources.py`: HTTP, excerpt, terminology, uniqueness, and format checks.
+- `eval/generate_outputs.py`: sequential local generation and provenance.
+- `eval/score_heuristic.py`: deterministic scoring, exact ID matching, empty-output rejection.
+- `eval/score_mlx.py`: optional local 7B judge; strict JSON scores; one model resident.
+- `eval/report.py`: measured comparison, held-out decision gate, and resource data.
+- `finetune/examples.json`: original training/validation targets and held-out prompts.
+- `finetune/train_lora.py`: response-masked training, accumulation, validation, checkpoints.
+- `finetune/config.yaml`: training settings.
+- `finetune/output/`: generated adapters, training metrics, and optional exports (not committed).
+- `serve/`: optional Ollama and Linux vLLM configs.
+- `tests/test_evaluation.py`: basic evaluator failure and scoring checks.
+
+## Rubric and limits
+
+| Criterion | Weight | Signal |
+|---|---:|---|
+| Concision | 30% | Word count relative to citation card; very short outputs penalized |
+| Product opinion | 25% | Unique opinion markers, so repetition does not increase the count |
+| Technical specificity | 25% | Source terminology and technical patterns with word boundaries |
+| Anti-fluff | 20% | Specified marketing phrases |
+
+A weighted score of 3.5 passes an individual case. Scores are proxies, not semantic judgments: keyword stuffing, irrelevant technical details, and confidently wrong claims can still score well. The historical Fly.io corpus itself includes marketing language and long posts. The rubric describes the desired writing contract, not a validated universal definition of Fly.io's voice. Do not tune thresholds to force a baseline of 2.9 or a positive result.
+
+A held-out gain over 0.15 supports further review, not automatic deployment. The report always requires human factuality, brand, and safety review before production. It makes no unmeasured 10× token or cost claim.
+
+## Sources and excerpts
+
+Each citation card links to its source; each source JSON stores at most 25 quoted words (currently shorter). Summaries are original. Short quotation is a project constraint, not a blanket legal guarantee. Source content and Fly.io trademarks remain their owners' property. All twenty sources are distinct Fly.io blog URLs. These are historical publications, not current product specifications or promises of availability. Source notes prevent invented current prices or compliance guarantees. Excerpts were selected from article bodies, not subscription banners. The repository does not distribute scraped full articles.
+
+The original topic labels included unsupported claims. Prompts now follow verified articles, covering Machines, packet processing, Docker, GPUs, Postgres, WireGuard, regions, pricing, migration, deployment, event scaling, FLAME, SOC2, secrets, CLI, Sprites, product retrospectives, logging, serverless architecture, and hiring. Dedicated Kubernetes comparisons, CI/CD, and multi-cloud case studies are not yet included; add verified sources before claiming complete topic coverage.
+
+Validate JSONL line by line (a whole JSONL file is not one JSON document):
+
 ```bash
-# Judge model (7B 4-bit ~4.5 GB)
-ollama pull llama3.1:7b-instruct-q4_K_M
-
-# Training base (MLX community 4-bit)
-# Auto-downloaded by mlx-lm on first run
+.venv/bin/python eval/verify_sources.py
+.venv/bin/python -c 'import json; [json.loads(x) for x in open("eval/golden_set.jsonl") if x.strip()]'
+.venv/bin/python -m unittest discover -s tests
 ```
 
-### 3. Prepare Training Data
+## Training
+
+Qwen2.5-7B-Instruct 4-bit, sequence limit 1024, microbatch 1, gradient accumulation 8, three epochs. The last 16 transformer blocks receive rank-16 adapters on q/k/v/o projections. `alpha=32` is converted to MLX's multiplier `scale=alpha/rank=2`. Model-native chat formatting is used consistently for training and generation. Prompt tokens are masked out of the loss, and no padded tokens contribute. Incomplete accumulation groups are averaged by their actual count and applied at each epoch boundary. Gradients and optimizer state are evaluated eagerly to avoid retaining computation graphs. Gradient checkpointing reduces activation memory.
+
+The AdamW optimizer uses configured weight decay and warmup counted in optimizer updates. The fixed seed governs shuffling, dropout, and generation. Validation loss and per-epoch adapters are saved. The full flattened set of trainable adapter tensors is exported; no incorrect assumption about the first sixteen layers is used. The run reloads the final adapter for evaluation. It does not choose checkpoints based on held-out performance.
+
+## Serving and optional GGUF export
+
+The primary completed local path is MLX, which needs no GGUF conversion:
+
 ```bash
-# Replace golden_set.jsonl with prospect's content (20-50 cases)
-# Format: {"input": "...", "expected_output": "...", "metadata": {}}
-cp eval/golden_set.jsonl finetune/train.jsonl
-# Edit finetune/train.jsonl with real examples
+.venv/bin/python -m mlx_lm generate \
+  --model mlx-community/Qwen2.5-7B-Instruct-4bit \
+  --adapter-path finetune/output/lora-flyio-qwen25-7b \
+  --max-tokens 256 --prompt 'Explain why idle VMs should stop.'
 ```
 
-### 4. Run Baseline Evaluation
+For GGUF, Qwen export goes through a fused HF-format model and llama.cpp. `mlx_lm.convert --quantize q4_k_m` does not produce GGUF, and vLLM cannot directly consume MLX adapters as PEFT adapters. The provided vLLM config therefore serves the fused GGUF without a second adapter.
+
 ```bash
-python eval/score.py \
-  --model llama3.1:7b-instruct-q4_K_M \
-  --judge-model llama3.1:7b-instruct-q4_K_M \
-  --set eval/golden_set.jsonl \
-  --output eval/baseline_results.json
+mkdir -p .third_party
+git clone --depth 1 https://github.com/ggml-org/llama.cpp .third_party/llama.cpp
+git -C .third_party/llama.cpp checkout "$(cat finetune/llama_cpp_revision.txt)"
+cmake -S .third_party/llama.cpp -B .third_party/llama.cpp/build -DGGML_METAL=ON -DLLAMA_CURL=OFF
+cmake --build .third_party/llama.cpp/build --target llama-quantize -j 4
+.venv/bin/python -m pip install -r requirements-export.txt
+bash finetune/quantize.sh
+ollama create flyio-qwen25-7b -f serve/ollama_modelfile
+ollama run flyio-qwen25-7b
 ```
 
-### 5. Fine-Tune LoRA (2-3 hours on M3 Pro 18GB)
-```bash
-# Edit finetune/config.yaml if needed (model, epochs, etc.)
-python finetune/train_lora.py --config finetune/config.yaml
-```
+Export temporarily materializes FP16 weights and requires more disk and memory than 4-bit inference. It is optional (`EXPORT_GGUF=1 ./run_demo.sh`) because the 18 GB training target is not a promise that FP16 conversion fits alongside other applications. Only the final model uses Q4_K_M. `vllm serve --config serve/vllm_config.yaml` requires a separate compatible Linux CUDA installation; the runner never provisions or pays for a host. See `demo/run_status.json` for what was actually executed.
 
-### 6. Export GGUF
-```bash
-chmod +x finetune/quantize.sh
-./finetune/quantize.sh
-# Output: finetune/output/gguf/flyio-llama31-7b-lora-q4_k_m.gguf
-```
+## Two-week pilot scope
 
-### 7. Serve & Evaluate Tuned Model
-```bash
-# Option A: Ollama (easiest)
-ollama create flyio-llama31-7b -f serve/ollama_modelfile
-ollama run flyio-llama31-7b  # Test interactively
+$4,000 is a proposed service fee, not a promised revenue outcome. Days 1–3: agree acceptance criteria, license original training examples, and define the held-out set. Days 4–5: measure prompted baseline and review failures. Days 6–8: adapt locally and compare with a stronger prompting baseline. Days 9–10: blinded human review, report, deployment configuration, and rollback handoff. Deliver a no-deploy recommendation when warranted. Excludes production hosting, extensive data labeling, ongoing monitoring, and guaranteed commercial uplift.
 
-# Option B: vLLM (production)
-# vllm serve --config-file serve/vllm_config.yaml  # Requires Linux GPU
+To extend to another voice, replace source cards and original training examples, redesign the rubric with the client, freeze held-out cases before training, and repeat the run. Never train on the client's evaluation answers.
 
-# Evaluate tuned model
-python eval/score.py \
-  --model flyio-llama31-7b \
-  --judge-model llama3.1:7b-instruct-q4_K_M \
-  --set eval/golden_set.jsonl \
-  --output eval/tuned_results.json
-```
-
-### 8. Generate Comparison Report
-```bash
-python eval/report.py \
-  --baseline eval/baseline_results.json \
-  --tuned eval/tuned_results.json \
-  --output demo/comparison.md
-```
-
-### 9. Deliver to Prospect
-```bash
-cat demo/comparison.md
-# Send this + GGUF + modelfile + runbook
-```
-
----
-
-## Memory Budget (M3 Pro 18GB Unified)
-
-| Component | Memory |
-|-----------|--------|
-| Base model (4-bit 7B) | ~4.5 GB |
-| Activations (batch=1, seq=1024) | ~2.5 GB |
-| LoRA gradients + optimizer | ~1.5 GB |
-| Ollama judge model (separate process) | ~4.5 GB |
-| **Total Peak** | **~13 GB** |
-| Headroom (OS, browser) | ~5 GB |
-
-**If OOM:** Reduce `max_seq_length` to 512 in config.yaml, or `lora.layers` to 8.
-
----
-
-## For Prospect Delivery
-
-### What You Give Them
-1. **`comparison.md`** — Executive summary, per-criterion scores, cost/latency table, verdict
-2. **`flyio-llama31-7b-lora-q4_k_m.gguf`** — Quantized model weights
-2. **`ollama_modelfile`** — Ready-to-serve Ollama config
-3. **`vllm_config.yaml`** — Production vLLM config
-4. **Runbook** — Deployment, monitoring, rollback procedure
-
-### Runbook Template
-```markdown
-## Deployment
-1. Copy GGUF to server
-2. `ollama create client-model -f ollama_modelfile`
-3. `ollama run client-model` (test)
-4. Configure reverse proxy (nginx) → localhost:11434
-
-## Monitoring
-- Log weighted_score on 10% of production outputs weekly
-- Alert if pass_rate drops >10% from baseline
-
-## Rollback
-- `ollama rm client-model`
-- `ollama create client-model -f base_modelfile` (base model modelfile)
-- Zero code changes (OpenAI-compatible API)
-```
-
----
-
-## Adapting for a New Prospect
-
-1. **Scrape their content** (blog, docs, support) → 20-50 pieces
-2. **Build golden_set.jsonl** — input=prompt, expected_output=their actual content
-3. **Identify 3 "perfect" examples** — define their voice
-4. **Adjust rubric.yaml** — tune criteria weights for their voice
-5. **Run pipeline** — same commands, new results
-
----
-
-## Service Scope (What You Sell)
-
-| Phase | Deliverable | Timeline |
-|-------|-------------|----------|
-| **Week 1** | Evaluation harness + baseline benchmark | 3 days |
-| **Week 2** | Fine-tuned 7B LoRA + comparison report + deployment package | 4 days |
-| **Total** | **$4,000 fixed** | **2 weeks** |
-
-**Go/No-Go:** If baseline ≥ tuned, you say so. Client pays for evaluation. Honest, referable.
-
----
-
-## License
-MIT — Use for your own client work. Attribution appreciated.
+Implementation references: [MLX LoRA documentation](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md), [MLX fuse implementation](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/fuse.py), and [llama.cpp](https://github.com/ggml-org/llama.cpp).

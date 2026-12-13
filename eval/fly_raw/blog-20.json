@@ -3,17 +3,28 @@
   "title": "Fly.io Is Hiring Full-Stack Developers",
   "url": "https://fly.io/blog/fly-io-is-hiring-full-stack-developers/",
   "summary": "This hiring post describes roles Fly.io was recruiting for and the engineering work associated with building its platform. It is a real company update; it does not support the placeholder claims about headcount or fundraising.",
-  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "excerpt": "Fly.io’s users interact with us almost entirely with flyctl , our CLI",
   "terminology": [
+    "Elixir",
     "Fly.io",
     "full-stack",
-    "Elixir",
-    "Phoenix",
-    "Rust",
-    "infrastructure",
-    "distributed systems",
-    "engineering",
     "hiring",
-    "Fly Machines"
-  ]
+    "Rust",
+    "CDN",
+    "CLI",
+    "data centers",
+    "Firecracker",
+    "flyctl",
+    "Go",
+    "GraphQL",
+    "hardware",
+    "HTML",
+    "micro-vms",
+    "Rails",
+    "UI",
+    "UX"
+  ],
+  "verified_http_status": 200,
+  "verified_at": "2026-12-13",
+  "source_kind": "blog"
 }

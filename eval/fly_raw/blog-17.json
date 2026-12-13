@@ -1,19 +1,32 @@
 {
   "id": "fly-17",
-  "title": "We Were Wrong About GPU",
+  "title": "We Were Wrong About GPUs",
   "url": "https://fly.io/blog/wrong-about-gpu/",
   "summary": "This post reflects on Fly.io’s GPU assumptions and what customer demand revealed after launch. It is an opinionated retrospective grounded in product usage and operational experience.",
-  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "excerpt": "A Fly Machine is a Docker/OCI container running inside a hardware-virtualized virtual",
   "terminology": [
-    "GPU",
-    "Fly GPU",
     "A100",
-    "L40S",
-    "inference",
-    "customer demand",
-    "pricing",
-    "Machine",
+    "Fly GPU",
+    "GPU",
     "hardware",
-    "retrospective"
-  ]
+    "inference",
+    "L40S",
+    "Machine",
+    "AI",
+    "API",
+    "BDF",
+    "CUDA",
+    "deployment",
+    "Docker",
+    "DX",
+    "Elixir",
+    "Firecracker",
+    "Fly Machines",
+    "Fly.io",
+    "GPT",
+    "GPU Machine"
+  ],
+  "verified_http_status": 200,
+  "verified_at": "2026-12-13",
+  "source_kind": "blog"
 }

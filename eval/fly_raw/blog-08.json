@@ -1,19 +1,26 @@
 {
   "id": "fly-08",
-  "title": "We Cut Bandwidth Prices, Go Nuts",
+  "title": "We cut bandwidth prices. Go nuts.",
   "url": "https://fly.io/blog/we-cut-bandwidth-prices-go-nuts/",
   "summary": "This pricing announcement discusses reduced bandwidth charges and the cost model for running applications on Fly.io. It gives users concrete billing details instead of making a broad no-egress-fees claim.",
-  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "excerpt": "If you shop around, you’ll find book stores-turned-hosting-providers who charge their captives",
   "terminology": [
     "bandwidth",
-    "egress",
     "pricing",
-    "Anycast",
-    "Fly Machines",
-    "network transfer",
     "regions",
-    "billing",
-    "IPv4",
-    "IPv6"
-  ]
+    "CDN",
+    "CNN",
+    "Docker",
+    "Elixir",
+    "Firecracker",
+    "Fly.io",
+    "GB",
+    "Go",
+    "scaling",
+    "volume",
+    "volumes"
+  ],
+  "verified_http_status": 200,
+  "verified_at": "2026-12-13",
+  "source_kind": "blog"
 }

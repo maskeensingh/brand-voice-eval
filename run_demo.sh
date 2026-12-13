@@ -1,62 +1,40 @@
 #!/bin/bash
-# One-shot demo runner for portfolio (uses Linear/Fly.io placeholder data)
-# Run from repo root: ./run_demo.sh
-
-set -e
-
-echo "=== Brand Voice Evaluation Demo ==="
-echo "Repo: $(pwd)"
-echo ""
-
-# 0. Check prerequisites
-echo "0. Checking prerequisites..."
-command -v ollama >/dev/null || { echo "Install ollama: brew install ollama"; exit 1; }
-command -v python3 >/dev/null || { echo "Python3 required"; exit 1; }
-pip show mlx-lm pyyaml rich >/dev/null 2>&1 || { echo "Install deps: pip install mlx-lm pyyaml rich"; exit 1; }
-echo "✓ Prerequisites OK"
-
-# 1. Pull judge model
-echo ""
-echo "1. Pulling judge model (llama3.1:7b-instruct-q4_K_M)..."
-ollama pull llama3.1:7b-instruct-q4_K_M
-
-# 2. Baseline evaluation
-echo ""
-echo "2. Running BASELINE evaluation (prompted Llama-3.1-7B)..."
-python eval/score.py \
-  --model llama3.1:7b-instruct-q4_K_M \
-  --judge-model llama3.1:7b-instruct-q4_K_M \
-  --set eval/golden_set.jsonl \
-  --output eval/baseline_results.json
-
-# 3. Fine-tune (this takes 2-3 hours)
-echo ""
-echo "3. Fine-tuning LoRA (2-3 hours on M3 Pro 18GB)..."
-echo "   This will run in background. Check finetune/output/ for progress."
-python finetune/train_lora.py --config finetune/config.yaml &
-TRAIN_PID=$!
-echo "   Training PID: $TRAIN_PID"
-echo "   Wait for completion, then run step 4-6 manually:"
-echo "   ./finetune/quantize.sh"
-echo "   ollama create flyio-llama31-7b -f serve/ollama_modelfile"
-echo "   python eval/score.py --model flyio-llama31-7b --judge-model llama3.1:7b-instruct-q4_K_M --set eval/golden_set.jsonl --output eval/tuned_results.json"
-echo "   python eval/report.py --baseline eval/baseline_results.json --tuned eval/tuned_results.json --output demo/comparison.md"
-
-# 4. Show baseline results immediately
-echo ""
-echo "4. Baseline results ready. Generating interim report..."
-python eval/report.py \
-  --baseline eval/baseline_results.json \
-  --tuned eval/baseline_results.json \
-  --output demo/baseline_only.md 2>/dev/null || true
-
-echo ""
-echo "=== Next Steps ==="
-echo "1. Wait for training to complete (check: ls -la finetune/output/lora-flyio-llama31-7b/adapters.safetensors)"
-echo "2. Run: ./finetune/quantize.sh"
-echo "3. Run: ollama create flyio-llama31-7b -f serve/ollama_modelfile"
-echo "4. Run: python eval/score.py --model flyio-llama31-7b --judge-model llama3.1:7b-instruct-q4_K_M --set eval/golden_set.jsonl --output eval/tuned_results.json"
-echo "5. Run: python eval/report.py --baseline eval/baseline_results.json --tuned eval/tuned_results.json --output demo/comparison.md"
-echo ""
-echo "Training running in background (PID: $TRAIN_PID)."
-echo "Tail logs: tail -f /tmp/mlx_train.log 2>/dev/null || echo 'No log file yet'"
+set -euo pipefail
+cd "$(dirname "$0")"
+PYTHON="${PYTHON:-python3}"
+if [ ! -x .venv/bin/python ]; then "$PYTHON" -m venv .venv; fi
+.venv/bin/python -m pip install -r requirements.txt --quiet
+PY=.venv/bin/python
+stage=starting
+trap '"$PY" eval/update_status.py "$stage" failed' ERR
+for stage in sources baseline training tuned scoring report; do
+ "$PY" eval/update_status.py "$stage" pending
+done
+stage=sources
+"$PY" eval/verify_sources.py
+"$PY" eval/update_status.py "$stage" complete
+stage=baseline
+"$PY" eval/generate_outputs.py --output eval/baseline_outputs.json
+"$PY" eval/update_status.py "$stage" complete
+stage=training
+"$PY" finetune/train_lora.py --config finetune/config.yaml
+"$PY" eval/update_status.py "$stage" complete
+stage=tuned
+"$PY" eval/generate_outputs.py --adapter finetune/output/lora-flyio-qwen25-7b --output eval/tuned_outputs.json
+"$PY" eval/update_status.py "$stage" complete
+stage=scoring
+for mode in baseline tuned; do
+ "$PY" eval/score_heuristic.py --outputs "eval/${mode}_outputs.json" --set eval/golden_set.jsonl --rubric eval/rubric.yaml --output "eval/${mode}_results.json"
+done
+"$PY" eval/update_status.py "$stage" complete
+stage=report
+"$PY" eval/report.py --baseline eval/baseline_results.json --tuned eval/tuned_results.json --output demo/comparison.md
+"$PY" eval/update_status.py "$stage" complete
+stage=gguf_export
+if [ "${EXPORT_GGUF:-0}" = 1 ]; then
+ bash finetune/quantize.sh
+ "$PY" eval/update_status.py "$stage" complete
+else
+ "$PY" eval/update_status.py "$stage" 'not requested; set EXPORT_GGUF=1'
+fi
+printf 'Completed. Read demo/comparison.md\n'

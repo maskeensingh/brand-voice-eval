@@ -1,19 +1,25 @@
 {
   "id": "fly-15",
-  "title": "Command Lines: flyctl and Fly",
+  "title": "Command Lines, Flyctl and Fly",
   "url": "https://fly.io/blog/command-lines-flyctl-and-fly/",
   "summary": "The post discusses Fly.io’s command-line interface and the role of command-line tools in deploying and managing applications. It provides a real source for the CLI/API evaluation topic.",
-  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "excerpt": "Integration. A command-line-driven service can be integrated into all modern workflows and",
   "terminology": [
-    "flyctl",
-    "CLI",
     "API",
-    "fly launch",
-    "fly deploy",
-    "fly.toml",
-    "Machines API",
-    "authentication",
-    "deployment",
-    "commands"
-  ]
+    "flyctl",
+    "Cobra",
+    "deploy",
+    "Docker",
+    "Go",
+    "GUI",
+    "Hugo",
+    "Kubernetes",
+    "Linux",
+    "metrics",
+    "Moby",
+    "operations"
+  ],
+  "verified_http_status": 200,
+  "verified_at": "2026-12-13",
+  "source_kind": "blog"
 }

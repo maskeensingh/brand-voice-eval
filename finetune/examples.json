@@ -1,0 +1,142 @@
+[
+  {
+    "id": "fly-01",
+    "split": "train",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about Fly Machines: an API for fast-booting VMs. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: The post introduces Fly Machines as fast-starting virtual machines and explains their place in Fly.io\u2019s application platform. It emphasizes direct VM control, global placement, and an API suited to running workloads close to users.",
+    "response": "An idle application should not need a running VM. Fly Machines expose VM lifecycle control through an API, so an application can start compute when work arrives and stop it afterward. The proxy can start a stopped Machine for an incoming request. Prefer that direct control when demand is intermittent; an always-running service has fewer lifecycle transitions to handle. Fast startup helps, but your application still has to initialize.",
+    "provenance": "Original demonstration paragraph based on source notes; practical recommendations are author commentary, not Fly.io quotations."
+  },
+  {
+    "id": "fly-02",
+    "split": "train",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about BPF, XDP, Packet Filters and UDP. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: This infrastructure deep dive describes how Fly.io uses BPF and XDP in packet handling. It focuses on low-level networking work needed to process traffic efficiently across a global platform.",
+    "response": "HTTP makes proxying look easier than it is. A proxy can forward the client's address in a header; an arbitrary UDP application does not have that convention. BPF and XDP let the networking layer handle packets closer to the kernel's receive path. You should understand the packet path before choosing a filter. Avoid assuming that a design which works for HTTP will preserve the same behavior for every protocol.",
+    "provenance": "Original demonstration paragraph based on source notes; practical recommendations are author commentary, not Fly.io quotations."
+  },
+  {
+    "id": "fly-03",
+    "split": "train",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about Docker without Docker. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: This post explains Fly.io\u2019s approach to building and running container images without requiring a local Docker daemon. It is a practical alternative to the Kubernetes-focused placeholder topic, rather than a claim that Kubernetes is unnecessary.",
+    "response": "An OCI image is packaging, not a requirement to run a Docker daemon everywhere. Dockerfiles describe layers; the resulting image gives another runtime the files it needs. Fly.io separates building those images from running the workload. Prefer the packaging contract over a dependency on one local tool. You still need to understand what the image contains: moving the build does not make a broken dependency disappear.",
+    "provenance": "Original demonstration paragraph based on source notes; practical recommendations are author commentary, not Fly.io quotations."
+  },
+  {
+    "id": "fly-04",
+    "split": "validation",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about Fly.io has GPUs now. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: The announcement describes GPU-enabled Fly Machines and how services can start compute when work arrives and stop it when idle. It gives concrete GPU options and deployment configuration for inference and graphics workloads.",
+    "response": "The announcement describes GPU-enabled Fly Machines and how services can start compute when work arrives and stop it when idle. It gives concrete GPU options and deployment configuration for inference and graphics workloads.",
+    "provenance": "Original source summary; no verbatim excerpt used for training."
+  },
+  {
+    "id": "fly-05",
+    "split": "heldout",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about How We Built Fly Postgres. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: This retrospective explains how Fly.io built a deployable Postgres service on top of its application platform. The post describes a pragmatic shift from stateless-platform ambitions toward persistent volumes and automated database operations.",
+    "response": "This retrospective explains how Fly.io built a deployable Postgres service on top of its application platform. The post describes a pragmatic shift from stateless-platform ambitions toward persistent volumes and automated database operations.",
+    "provenance": "Original source summary; no verbatim excerpt used for training."
+  },
+  {
+    "id": "fly-06",
+    "split": "train",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about IPv6 WireGuard Peering. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: The article explains Fly.io\u2019s private IPv6 networks and how external networks can peer with them through WireGuard. It includes address structure, BPF-enforced tenant boundaries, and an example connecting an AWS-hosted database.",
+    "response": "Your database does not need a public endpoint just because your application moved. Fly.io's private IPv6 network can connect to an external network through WireGuard. That gives applications a private route to services outside the platform. You should decide which routes and peers are needed before opening access. Prefer a narrow network connection over exposing a service merely to make two deployments talk.",
+    "provenance": "Original demonstration paragraph based on source notes; practical recommendations are author commentary, not Fly.io quotations."
+  },
+  {
+    "id": "fly-07",
+    "split": "train",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about The Region Consolidation Project. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: Fly.io explains a consolidation of its region map and gives migration guidance for applications and volumes in retired regions. It lists region codes and recommended destinations, making this a real operational update rather than a new-region launch.",
+    "response": "A region move is a data move when your application has volumes. Updating primary_region and adjusting Machine counts handles only part of the job. Persistent data and any region-specific application logic need their own migration steps. You should plan those steps before scaling down the old region. Prefer an explicit move with checks over assuming that a new location makes every dependency follow automatically.",
+    "provenance": "Original demonstration paragraph based on source notes; practical recommendations are author commentary, not Fly.io quotations."
+  },
+  {
+    "id": "fly-08",
+    "split": "train",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about We cut bandwidth prices. Go nuts.. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: This pricing announcement discusses reduced bandwidth charges and the cost model for running applications on Fly.io. It gives users concrete billing details instead of making a broad no-egress-fees claim.",
+    "response": "Bandwidth belongs in the cost calculation. A low compute price tells you little about a service that sends large amounts of data to users. Fly.io's historical bandwidth announcement explains a price reduction and the reasoning behind charging for transfer. You should compare the complete bill, including traffic, before choosing a platform. Prefer explicit costs to a promise that everything is free; check current pricing before budgeting.",
+    "provenance": "Original demonstration paragraph based on source notes; practical recommendations are author commentary, not Fly.io quotations."
+  },
+  {
+    "id": "fly-09",
+    "split": "train",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about Migrating Heroku Database Apps To Fly. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: This guide covers moving an application and its database from Heroku to Fly.io. It focuses on practical migration steps and operational considerations, rather than a named customer case study.",
+    "response": "Moving the application does not move its database connection for you. A Heroku DATABASE_URL carries the host, database name, and credentials; a connection from outside Heroku also needs the appropriate SSL configuration. You should inspect that connection before treating a deployment as a completed migration. Prefer parsing configuration explicitly over relying on string edits that happen to work for one URL.",
+    "provenance": "Original demonstration paragraph based on source notes; practical recommendations are author commentary, not Fly.io quotations."
+  },
+  {
+    "id": "fly-10",
+    "split": "heldout",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about Simpler Fly deployments for NodeJS, Rails, Go, and Java. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: The post describes simplified deployment paths for several common application stacks. It focuses on reducing setup work while retaining familiar application runtimes and Fly.io deployment controls.",
+    "response": "The post describes simplified deployment paths for several common application stacks. It focuses on reducing setup work while retaining familiar application runtimes and Fly.io deployment controls.",
+    "provenance": "Original source summary; no verbatim excerpt used for training."
+  },
+  {
+    "id": "fly-11",
+    "split": "train",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about Event Driven Machines. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: This article presents event-triggered Machine behavior for workloads that do not need to stay running continuously. It connects application demand with starting and stopping compute, helping limit idle resource use.",
+    "response": "HTTP requests are not the only reason to start a Machine. A queue event or another application signal can trigger work that would otherwise leave a process waiting idle. Event-driven Machines connect that demand to compute lifecycle control. You should choose the trigger and shutdown conditions together. Prefer starting workers for real work when idle capacity dominates, while accounting for the initialization each worker still needs.",
+    "provenance": "Original demonstration paragraph based on source notes; practical recommendations are author commentary, not Fly.io quotations."
+  },
+  {
+    "id": "fly-12",
+    "split": "train",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about Rethinking Serverless with FLAME. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: FLAME runs selected application work in temporary copies of the application environment. The article argues that this can scale expensive tasks without introducing a separate service, a new API, and the integration work those choices bring.",
+    "response": "Scaling a costly function should not require inventing a separate service. FLAME runs selected work in temporary copies of the application's environment, keeping the application's libraries and execution model close at hand. That avoids some API and deployment glue. Prefer this approach when a task needs extra compute without a new service boundary. You still have to decide how results and failures return to the application.",
+    "provenance": "Original demonstration paragraph based on source notes; practical recommendations are author commentary, not Fly.io quotations."
+  },
+  {
+    "id": "fly-13",
+    "split": "train",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about SOC2: The Screenshots Will Continue Until Security Improves. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: Fly.io describes its SOC2 audit and explains what the resulting report can tell a customer about security operations. The author treats the audit as limited evidence of organizational maturity and distinguishes it from testing technical defenses.",
+    "response": "A SOC2 report is evidence about organizational controls. It is not proof that every technical defense works. Fly.io's audit retrospective draws that distinction and explains why customers ask for the report. You should read it alongside evidence appropriate to the system's risks, including technical testing. Prefer a review of what was actually assessed over treating a compliance label as a universal security guarantee.",
+    "provenance": "Original demonstration paragraph based on source notes; practical recommendations are author commentary, not Fly.io quotations."
+  },
+  {
+    "id": "fly-14",
+    "split": "validation",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about reducing secret exposure in a Rails application. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent security guarantees.\nSource notes: Fly.io describes moving sensitive credentials out of its Rails application and into a proxy that supplies secrets to external API requests. The design reduces which application components can read raw credentials while preserving the integrations that need to use them.",
+    "response": "An application should not be able to read every credential it uses. Fly.io moved sensitive API credentials out of Rails and into a proxy that supplies them to external requests. That narrows the components exposed to raw secrets. Prefer a small credential-handling boundary over adding another encrypted column and assuming the application cannot decrypt it.",
+    "provenance": "Original source summary; no verbatim excerpt used for training."
+  },
+  {
+    "id": "fly-15",
+    "split": "heldout",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about Command Lines, Flyctl and Fly. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: The post discusses Fly.io\u2019s command-line interface and the role of command-line tools in deploying and managing applications. It provides a real source for the CLI/API evaluation topic.",
+    "response": "The post discusses Fly.io\u2019s command-line interface and the role of command-line tools in deploying and managing applications. It provides a real source for the CLI/API evaluation topic.",
+    "provenance": "Original source summary; no verbatim excerpt used for training."
+  },
+  {
+    "id": "fly-16",
+    "split": "train",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about The Design & Implementation of Sprites. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: Sprites provide persistent Linux virtual machines with root access and a durable filesystem. The article explains how Fly.io combines rapid provisioning, automatic sleep, and storage to make these machines useful for short tasks without discarding their state.",
+    "response": "A short task can need a persistent computer. Sprites provide Linux VMs with root access and durable filesystems, start quickly, and sleep when inactive. That lets a developer return to state without keeping compute busy between tasks. Prefer persistence when rebuilding the environment costs more effort than keeping it. You should still distinguish the VM's lifecycle from the lifetime of the data it holds.",
+    "provenance": "Original demonstration paragraph based on source notes; practical recommendations are author commentary, not Fly.io quotations."
+  },
+  {
+    "id": "fly-17",
+    "split": "train",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about We Were Wrong About GPUs. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: This post reflects on Fly.io\u2019s GPU assumptions and what customer demand revealed after launch. It is an opinionated retrospective grounded in product usage and operational experience.",
+    "response": "Useful hardware does not automatically make a useful product. Fly.io's GPU retrospective separates the importance of AI workloads from whether its GPU Machine offering matched customer demand. Hardware-mapped Nvidia GPUs made CUDA workloads possible; that alone did not settle the product question. You should test the workflow customers actually need. Prefer evidence from usage over assuming that adding a scarce component guarantees adoption.",
+    "provenance": "Original demonstration paragraph based on source notes; practical recommendations are author commentary, not Fly.io quotations."
+  },
+  {
+    "id": "fly-18",
+    "split": "train",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about Fly Behind The Scenes: Fresh Logging. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: This post gives a behind-the-scenes look at Fly.io logging and the systems involved in collecting and working with logs. It supplies a concrete operations-focused source for observability, without asserting unsupported eBPF or tracing features.",
+    "response": "Logs that arrive late or disappear are an operations problem, not a dashboard problem. Fly.io's logging retrospective starts with centralized Graylog servers that could not keep up with bursts. The replacement work focused on the collection and delivery path. You should inspect throughput and loss before polishing the interface. Prefer a logging system that survives the busy periods when operators need its evidence most.",
+    "provenance": "Original demonstration paragraph based on source notes; practical recommendations are author commentary, not Fly.io quotations."
+  },
+  {
+    "id": "fly-19",
+    "split": "train",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about The Serverless Server. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: This article explores a serverless-oriented deployment model and the tradeoffs involved in keeping application servers available. It is a relevant source on serverless architecture, not a comparison with Vercel or Netlify.",
+    "response": "Serverless still has servers doing the work. The useful question is which responsibilities the service boundary moves away from the application developer. Fly.io's architectural discussion examines what must happen beneath that boundary. You should evaluate those mechanisms before choosing an abstraction. Prefer an execution model that matches the workload over a label that says little about startup, state, or operational behavior.",
+    "provenance": "Original demonstration paragraph based on source notes; practical recommendations are author commentary, not Fly.io quotations."
+  },
+  {
+    "id": "fly-20",
+    "split": "heldout",
+    "prompt": "Write a concise technical blog paragraph for backend engineers about Fly.io Is Hiring Full-Stack Developers. Use the supplied facts, state a defensible practical tradeoff, and avoid marketing language. Do not invent benchmarks, prices, guarantees, or current product availability.\nSource notes: This hiring post describes roles Fly.io was recruiting for and the engineering work associated with building its platform. It is a real company update; it does not support the placeholder claims about headcount or fundraising.",
+    "response": "This hiring post describes roles Fly.io was recruiting for and the engineering work associated with building its platform. It is a real company update; it does not support the placeholder claims about headcount or fundraising.",
+    "provenance": "Original source summary; no verbatim excerpt used for training."
+  }
+]

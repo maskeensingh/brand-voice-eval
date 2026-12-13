@@ -3,17 +3,29 @@
   "title": "BPF, XDP, Packet Filters and UDP",
   "url": "https://fly.io/blog/bpf-xdp-packet-filters-and-udp/",
   "summary": "This infrastructure deep dive describes how Fly.io uses BPF and XDP in packet handling. It focuses on low-level networking work needed to process traffic efficiently across a global platform.",
-  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "excerpt": "Besides running over TCP, HTTP is proxy-friendly because its requests and responses",
   "terminology": [
+    "AF_PACKET",
+    "ALU",
+    "Anycast",
     "BPF",
+    "CFG",
+    "CSPF",
+    "deploy",
+    "DMA",
+    "DNS",
+    "Docker",
+    "Dockerfile",
     "eBPF",
-    "XDP",
-    "UDP",
-    "packet filters",
+    "events",
     "Linux",
     "networking",
-    "Anycast",
-    "load balancer",
-    "Rust"
-  ]
+    "packet filters",
+    "Rust",
+    "UDP",
+    "XDP"
+  ],
+  "verified_http_status": 200,
+  "verified_at": "2026-12-13",
+  "source_kind": "blog"
 }
