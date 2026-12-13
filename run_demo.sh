@@ -6,13 +6,18 @@ if [ ! -x .venv/bin/python ]; then "$PYTHON" -m venv .venv; fi
 .venv/bin/python -m pip install -r requirements.txt --quiet
 PY=.venv/bin/python
 stage=starting
-trap '"$PY" eval/update_status.py "$stage" failed' ERR
-for stage in sources baseline training tuned scoring report; do
+trap '"$PY" eval/update_status.py "$stage" failed; "$PY" eval/update_status.py background_jobs stopped' ERR
+"$PY" eval/update_status.py background_jobs running
+for stage in sources model_download baseline training tuned scoring report; do
  "$PY" eval/update_status.py "$stage" pending
 done
 stage=sources
 "$PY" eval/verify_sources.py
 "$PY" eval/update_status.py "$stage" complete
+stage=model_download
+"$PY" finetune/download_model.py
+"$PY" eval/update_status.py "$stage" complete
+export HF_HUB_OFFLINE=1
 stage=baseline
 "$PY" eval/generate_outputs.py --output eval/baseline_outputs.json
 "$PY" eval/update_status.py "$stage" complete
@@ -37,4 +42,5 @@ if [ "${EXPORT_GGUF:-0}" = 1 ]; then
 else
  "$PY" eval/update_status.py "$stage" 'not requested; set EXPORT_GGUF=1'
 fi
+"$PY" eval/update_status.py background_jobs complete
 printf 'Completed. Read demo/comparison.md\n'

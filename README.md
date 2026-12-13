@@ -4,7 +4,7 @@ A local, open-source demonstration of a $4,000 / two-week B2B SaaS voice pilot, 
 
 ## Current execution status
 
-The implementation is published and the 20 source references plus five local tests passed. The full run was attempted but blocked by Hugging Face CDN/DNS timeouts; an alternate download also failed. No 7B baseline, training, tuned score, or deployment has completed. `demo/comparison.md` records that status without invented metrics. No background training remains active. Re-run the command below when the model host is reachable.
+The implementation is published and the 20 source references plus seven local tests passed. The full run was attempted but blocked by Hugging Face CDN/DNS timeouts; an alternate download also failed. No 7B baseline, training, tuned score, or deployment has completed. `demo/comparison.md` records that status without invented metrics. A resumable download retry is underway; inference and training remain pending until checksum verification succeeds. Re-run the command below when the model host is reachable.
 
 ## Quick start
 
@@ -15,6 +15,8 @@ git clone https://github.com/maskeensingh/brand-voice-eval.git
 cd brand-voice-eval
 PYTHON=python3.11 ./run_demo.sh
 ```
+
+The runner saves model downloads in resumable byte ranges and verifies the pinned SHA256 before loading. If a network error interrupts downloading, rerun the same command to reuse completed ranges. Tokenizer and configuration files use the standard Hub client; after downloading, inference and training run with `HF_HUB_OFFLINE=1`.
 
 The runner installs pinned Python dependencies into `.venv`, verifies sources, downloads the publicly available Qwen2.5 7B 4-bit weights, generates a real baseline, trains for three epochs, reloads the adapter, generates tuned outputs, scores both, and writes `demo/comparison.md`. It waits for each stage and stops on errors. Initial model download is roughly 4–5 GB. No training or inference service is called. Existing hardware, electricity, and internet are not priced as zero-cost resources.
 
