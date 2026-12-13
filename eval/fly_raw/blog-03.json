@@ -1,0 +1,19 @@
+{
+  "id": "fly-03",
+  "title": "Docker Without Docker",
+  "url": "https://fly.io/blog/docker-without-docker/",
+  "summary": "This post explains Fly.io’s approach to building and running container images without requiring a local Docker daemon. It is a practical alternative to the Kubernetes-focused placeholder topic, rather than a claim that Kubernetes is unnecessary.",
+  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "terminology": [
+    "Docker",
+    "container image",
+    "flyctl",
+    "remote builder",
+    "BuildKit",
+    "OCI",
+    "Fly Machines",
+    "deployment",
+    "Linux",
+    "Dockerfile"
+  ]
+}

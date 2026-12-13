@@ -1,0 +1,19 @@
+{
+  "id": "fly-13",
+  "title": "BPF, XDP, Packet Filters and UDP",
+  "url": "https://fly.io/blog/bpf-xdp-packet-filters-and-udp/",
+  "summary": "This technical post covers packet filtering and UDP handling using Linux BPF and XDP. It is Fly.io’s closest technical match for the DDoS/network filtering prompt; it does not claim a dedicated DDoS product.",
+  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "terminology": [
+    "BPF",
+    "XDP",
+    "UDP",
+    "packet filtering",
+    "Linux",
+    "networking",
+    "Anycast",
+    "load balancing",
+    "Rust",
+    "kernel"
+  ]
+}

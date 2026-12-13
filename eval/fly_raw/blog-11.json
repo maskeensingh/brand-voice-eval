@@ -1,0 +1,19 @@
+{
+  "id": "fly-11",
+  "title": "Event-Driven Machines",
+  "url": "https://fly.io/blog/event-driven-machines/",
+  "summary": "This article presents event-triggered Machine behavior for workloads that do not need to stay running continuously. It connects application demand with starting and stopping compute, helping limit idle resource use.",
+  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "terminology": [
+    "Fly Machines",
+    "autostop",
+    "autostart",
+    "events",
+    "fly-proxy",
+    "HTTP",
+    "scaling",
+    "Machine API",
+    "regions",
+    "billing"
+  ]
+}

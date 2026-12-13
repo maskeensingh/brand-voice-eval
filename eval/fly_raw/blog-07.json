@@ -1,0 +1,20 @@
+{
+  "id": "fly-07",
+  "title": "The Region Consolidation Project",
+  "url": "https://fly.io/blog/the-region-consolidation-project/",
+  "summary": "Fly.io explains a consolidation of its region map and gives migration guidance for applications and volumes in retired regions. It lists region codes and recommended destinations, making this a real operational update rather than a new-region launch.",
+  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "terminology": [
+    "regions",
+    "region codes",
+    "Machine migration",
+    "volumes",
+    "ord",
+    "lax",
+    "syd",
+    "hkg",
+    "fra",
+    "jnb",
+    "gru"
+  ]
+}

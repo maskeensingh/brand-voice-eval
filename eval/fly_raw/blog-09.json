@@ -1,0 +1,19 @@
+{
+  "id": "fly-09",
+  "title": "Migrating Heroku Database Apps to Fly",
+  "url": "https://fly.io/blog/migrating-heroku-database-apps-to-fly/",
+  "summary": "This guide covers moving an application and its database from Heroku to Fly.io. It focuses on practical migration steps and operational considerations, rather than a named customer case study.",
+  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "terminology": [
+    "Heroku",
+    "Postgres",
+    "Fly Machines",
+    "flyctl",
+    "DATABASE_URL",
+    "migration",
+    "volumes",
+    "private networking",
+    "regions",
+    "deploy"
+  ]
+}

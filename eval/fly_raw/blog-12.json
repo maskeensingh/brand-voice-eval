@@ -1,0 +1,19 @@
+{
+  "id": "fly-12",
+  "title": "Rethinking Serverless with Flame",
+  "url": "https://fly.io/blog/rethinking-serverless-with-flame/",
+  "summary": "The post explores Flame, a library for launching Firecracker microVMs as lightweight, on-demand compute. It examines serverless execution through the lens of VM startup, isolation, and developer-controlled infrastructure.",
+  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "terminology": [
+    "Flame",
+    "Firecracker",
+    "microVM",
+    "serverless",
+    "Elixir",
+    "Fly Machines",
+    "cold start",
+    "KVM",
+    "Linux",
+    "on-demand compute"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "fly-02",
+  "title": "BPF, XDP, Packet Filters and UDP",
+  "url": "https://fly.io/blog/bpf-xdp-packet-filters-and-udp/",
+  "summary": "This infrastructure deep dive describes how Fly.io uses BPF and XDP in packet handling. It focuses on low-level networking work needed to process traffic efficiently across a global platform.",
+  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "terminology": [
+    "BPF",
+    "eBPF",
+    "XDP",
+    "UDP",
+    "packet filters",
+    "Linux",
+    "networking",
+    "Anycast",
+    "load balancer",
+    "Rust"
+  ]
+}

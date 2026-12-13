@@ -1,0 +1,19 @@
+{
+  "id": "fly-06",
+  "title": "IPv6 WireGuard Peering",
+  "url": "https://fly.io/blog/ipv6-wireguard-peering/",
+  "summary": "The article explains Fly.io’s private IPv6 networks and how external networks can peer with them through WireGuard. It includes address structure, BPF-enforced tenant boundaries, and an example connecting an AWS-hosted database.",
+  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "terminology": [
+    "IPv6",
+    "WireGuard",
+    "6PN",
+    "BPF",
+    "Terraform",
+    "AWS RDS",
+    "PgBouncer",
+    "flyctl",
+    "private networking",
+    "DNS"
+  ]
+}

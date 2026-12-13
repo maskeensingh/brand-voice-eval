@@ -1,0 +1,4 @@
+alpha: 32
+dropout: 0.05
+layers: 16
+rank: 16

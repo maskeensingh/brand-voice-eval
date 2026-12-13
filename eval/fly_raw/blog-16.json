@@ -1,0 +1,19 @@
+{
+  "id": "fly-16",
+  "title": "The Design and Implementation of Fly.io",
+  "url": "https://fly.io/blog/design-and-implementation/",
+  "summary": "This technical article discusses Fly.io’s platform design and implementation, including the infrastructure choices behind running customer workloads. It is the closest available source for the security and isolation prompt; specific guarantees should be checked against current security documentation.",
+  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "terminology": [
+    "Firecracker",
+    "microVM",
+    "KVM",
+    "Rust",
+    "Anycast",
+    "WireGuard",
+    "Linux",
+    "6PN",
+    "hypervisor",
+    "isolation"
+  ]
+}

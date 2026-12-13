@@ -1,0 +1,19 @@
+{
+  "id": "fly-08",
+  "title": "We Cut Bandwidth Prices, Go Nuts",
+  "url": "https://fly.io/blog/we-cut-bandwidth-prices-go-nuts/",
+  "summary": "This pricing announcement discusses reduced bandwidth charges and the cost model for running applications on Fly.io. It gives users concrete billing details instead of making a broad no-egress-fees claim.",
+  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "terminology": [
+    "bandwidth",
+    "egress",
+    "pricing",
+    "Anycast",
+    "Fly Machines",
+    "network transfer",
+    "regions",
+    "billing",
+    "IPv4",
+    "IPv6"
+  ]
+}

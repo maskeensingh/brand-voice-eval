@@ -1,0 +1,19 @@
+{
+  "id": "fly-10",
+  "title": "Simpler Fly Deployments for Node.js, Rails, Golang, and Java",
+  "url": "https://fly.io/blog/simpler-fly-deployments-nodejs-rails-golang-java/",
+  "summary": "The post describes simplified deployment paths for several common application stacks. It focuses on reducing setup work while retaining familiar application runtimes and Fly.io deployment controls.",
+  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "terminology": [
+    "Node.js",
+    "Rails",
+    "Golang",
+    "Java",
+    "flyctl",
+    "fly launch",
+    "fly deploy",
+    "Dockerfile",
+    "Buildpacks",
+    "fly.toml"
+  ]
+}

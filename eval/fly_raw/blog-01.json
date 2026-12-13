@@ -1,0 +1,19 @@
+{
+  "id": "fly-01",
+  "title": "Fly Machines, fast-booting VMs for applications",
+  "url": "https://fly.io/blog/fly-machines/",
+  "summary": "The post introduces Fly Machines as fast-starting virtual machines and explains their place in Fly.io’s application platform. It emphasizes direct VM control, global placement, and an API suited to running workloads close to users.",
+  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "terminology": [
+    "Fly Machines",
+    "Firecracker",
+    "microVM",
+    "VM",
+    "flyctl",
+    "Anycast",
+    "private networking",
+    "cold start",
+    "Machine API",
+    "Linux"
+  ]
+}

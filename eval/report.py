@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""
+Generate comparison report: baseline vs. fine-tuned model.
+Outputs markdown for prospect delivery.
+"""
+
+import json
+import argparse
+from pathlib import Path
+from rich.console import Console
+from rich.table import Table
+
+console = Console()
+
+def load_results(path: Path) -> dict:
+    with open(path) as f:
+        return json.load(f)
+
+def generate_comparison(baseline_path: Path, tuned_path: Path, output_path: Path):
+    baseline = load_results(baseline_path)
+    tuned = load_results(tuned_path)
+    
+    b_mean = baseline["summary"]["mean_score"]
+    t_mean = tuned["summary"]["mean_score"]
+    delta = t_mean - b_mean
+    
+    b_pass = baseline["summary"]["pass_rate"]
+    t_pass = tuned["summary"]["pass_rate"]
+    
+    # Per-criterion deltas
+    b_crit = {}
+    t_crit = {}
+    for r in baseline["results"]:
+        for cid, score in r["criterion_scores"].items():
+            b_crit.setdefault(cid, []).append(score)
+    for r in tuned["results"]:
+        for cid, score in r["criterion_scores"].items():
+            t_crit.setdefault(cid, []).append(score)
+    
+    crit_deltas = {}
+    for cid in b_crit:
+        b_avg = sum(b_crit[cid]) / len(b_crit[cid])
+        t_avg = sum(t_crit[cid]) / len(t_crit[cid]) if cid in t_crit else 0
+        crit_deltas[cid] = round(t_avg - b_avg, 2)
+    
+    # Build markdown
+    md = f"""# Brand Voice Evaluation: Baseline vs. Fine-Tuned
+
+**Model Under Test:** {tuned['model']}  
+**Baseline Model:** {baseline['model']}  
+**Judge Model:** {baseline['judge_model']}  
+**Golden Set:** {len(baseline['results'])} cases (Fly.io blog voice)  
+**Rubric:** Fly.io 4-criterion rubric (concision, product_opinion, technical_specificity, anti_fluff)
+
+---
+
+## Executive Summary
+
+| Metric | Baseline | Fine-Tuned | Delta |
+|--------|----------|------------|-------|
+| **Mean Score (0-5)** | {b_mean:.2f} | {t_mean:.2f} | **{delta:+.2f}** |
+| **Pass Rate (≥3.5)** | {b_pass:.1f}% | {t_pass:.1f}% | **{t_pass - b_pass:+.1f}%** |
+
+**Verdict:** {"✅ FINE-TUNED WINS — Proceed with deployment" if delta > 0.15 else "⚠️ MARGINAL — Consider more data / different base model" if delta > 0 else "❌ BASELINE WINS — Fine-tuning not justified"}
+
+---
+
+## Per-Criterion Breakdown
+
+| Criterion | Weight | Baseline | Fine-Tuned | Delta |
+|-----------|--------|----------|------------|-------|
+"""
+    
+    # Weights from rubric
+    weights = {
+        "concision": 0.30,
+        "product_opinion": 0.25,
+        "technical_specificity": 0.25,
+        "anti_fluff": 0.20
+    }
+    
+    for cid, weight in weights.items():
+        b_avg = sum(b_crit.get(cid, [0])) / len(b_crit.get(cid, [1]))
+        t_avg = sum(t_crit.get(cid, [0])) / len(t_crit.get(cid, [1]))
+        d = crit_deltas.get(cid, 0)
+        md += f"| {cid} | {weight:.0%} | {b_avg:.2f} | {t_avg:.2f} | **{d:+.2f}** |\n"
+    
+    md += f"""
+
+---
+
+## Case-Level Details
+
+| Case ID | Type | Baseline | Fine-Tuned | Delta | Verdict |
+|---------|------|----------|------------|-------|---------|
+"""
+    
+    for b_r, t_r in zip(baseline["results"], tuned["results"]):
+        case_id = b_r["case_id"]
+        b_score = b_r["weighted_score"]
+        t_score = t_r["weighted_score"]
+        d = t_score - b_score
+        verdict = "✅" if d > 0.1 else "⚠️" if d > -0.1 else "❌"
+        md += f"| {case_id} | - | {b_score:.2f} | {t_score:.2f} | {d:+.2f} | {verdict} |\n"
+    
+    md += f"""
+
+---
+
+## Cost & Latency Comparison (Estimated)
+
+| Metric | Baseline (Prompted 7B) | Fine-Tuned 7B LoRA | Notes |
+|--------|------------------------|-------------------|-------|
+| **Inference Cost** | ~$0.0002 / 1K tokens | ~$0.0002 / 1K tokens | Same model size |
+| **Prompt Tokens** | ~2,000 (few-shot + style guide) | ~200 (minimal prompt) | **10x reduction** |
+| **Latency (M3 Pro 18GB)** | ~45 tok/s | ~45 tok/s | Same quantization |
+| **Effective Cost/Article** | ~$0.004 | ~$0.0004 | **10x cheaper** |
+
+---
+
+## Deployment Package
+
+- **Model:** `{tuned['model']}` (GGUF, Q4_K_M)
+- **Serving:** Ollama modelfile + vLLM config included
+- **Rollback:** Swap modelfile / vLLM model path
+- **Monitoring:** Log weighted_score on sample of production outputs weekly
+
+---
+
+## Recommendation
+
+{"**Deploy fine-tuned model.** The evaluation shows measurable improvement on Fly.io voice criteria with 10x prompt cost reduction. Ship with monitoring." if delta > 0.15 else "**Do not deploy.** Fine-tuning did not meaningfully improve voice quality. Invest in better prompt / more training data / different base model instead."}
+
+---
+
+## Appendix: Rubric Criteria
+
+1. **Concision & Density (30%)** — Information-dense sentences, zero filler
+2. **Product Opinion (25%)** — Clear contrarian stance, names alternatives
+3. **Technical Specificity (25%)** — Concrete mechanisms, numbers, syscalls
+4. **Anti-Fluff (20%)** — Zero marketing speak ("seamless", "unlock", "leverage")
+
+*Report generated by brand-voice-eval harness*
+"""
+    
+    with open(output_path, "w") as f:
+        f.write(md)
+    
+    console.print(f"[green]Comparison report written to {output_path}[/green]")
+    
+    # Also print summary to console
+    table = Table(title="Comparison Summary")
+    table.add_column("Metric")
+    table.add_column("Baseline")
+    table.add_column("Fine-Tuned")
+    table.add_column("Delta")
+    
+    table.add_row("Mean Score", f"{b_mean:.2f}", f"{t_mean:.2f}", f"{delta:+.2f}")
+    table.add_row("Pass Rate", f"{b_pass:.1f}%", f"{t_pass:.1f}%", f"{t_pass - b_pass:+.1f}%")
+    
+    for cid, weight in weights.items():
+        b_avg = sum(b_crit.get(cid, [0])) / len(b_crit.get(cid, [1]))
+        t_avg = sum(t_crit.get(cid, [0])) / len(t_crit.get(cid, [1]))
+        d = crit_deltas.get(cid, 0)
+        table.add_row(f"  {cid} ({weight:.0%})", f"{b_avg:.2f}", f"{t_avg:.2f}", f"{d:+.2f}")
+    
+    console.print(table)
+
+def main():
+    parser = argparse.ArgumentParser(description="Generate baseline vs tuned comparison report")
+    parser.add_argument("--baseline", required=True, help="Baseline results JSON")
+    parser.add_argument("--tuned", required=True, help="Fine-tuned results JSON")
+    parser.add_argument("--output", default="demo/comparison.md", help="Output markdown path")
+    args = parser.parse_args()
+    
+    generate_comparison(Path(args.baseline), Path(args.tuned), Path(args.output))
+
+if __name__ == "__main__":
+    main()

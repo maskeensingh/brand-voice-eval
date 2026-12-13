@@ -1,0 +1,72 @@
+# Fly.io Brand Voice Rubric
+# Criteria weighted by what makes Fly.io distinct from generic AI writing
+
+criteria:
+  - id: concision
+    name: "Concision & Density"
+    weight: 0.30
+    description: |
+      Fly.io writes dense, information-packed sentences. No throat-clearing.
+      Generic AI: "In today's cloud landscape, it's important to consider..."
+      Fly.io: "Containers are overrated. Here's why we run your code on bare metal."
+    levels:
+      5: "Every sentence carries new information. Zero filler. Technical density matches Fly.io blog."
+      4: "Mostly dense. 1-2 filler phrases per paragraph. Core technical points preserved."
+      3: "Moderate filler. Some throat-clearing ('It's worth noting', 'One key aspect'). Technical content present but diluted."
+      2: "Verbose. Multiple sentences to say one thing. Generic transitions ('In addition', 'Furthermore')."
+      1: "Classic AI verbose style. 'In today's world', 'delve into', 'unlock the power', 'comprehensive guide'."
+
+  - id: product_opinion
+    name: "Product Opinion & Contrarian Stance"
+    weight: 0.25
+    description: |
+      Fly.io takes clear, often contrarian positions on infrastructure. They name competitors. They say what sucks.
+      Generic AI: "There are many approaches to deployment, each with tradeoffs."
+      Fly.io: "Kubernetes is too complex for most teams. We built Fly Machines so you don't need it."
+    levels:
+      5: "Clear opinionated stance. Names specific alternatives/competitors. Explains *why* Fly's approach differs."
+      4: "Opinion present. Names Fly's approach. May not explicitly contrast with alternatives."
+      3: "Neutral description. Mentions Fly features but no strong stance. 'Fly offers X which helps with Y.'"
+      2: "Hedges. 'Some might prefer X, others Y.' No clear position."
+      1: "Purely descriptive. No opinion. Sounds like vendor-neutral documentation."
+
+  - id: technical_specificity
+    name: "Technical Specificity (Not Hand-Waving)"
+    weight: 0.25
+    description: |
+      Fly.io writes for engineers. They name syscalls, protocols, hardware specs, latency numbers.
+      Generic AI: "Our platform provides low-latency global deployment."
+      Fly.io: "We use anycast IPs + BPF programs on our own hardware in 35 regions. Cold start: ~300ms."
+    levels:
+      5: "Concrete technical details: syscalls, protocols, hardware, numbers, code paths. No hand-waving."
+      4: "Good technical depth. Some specifics. Maybe one hand-wavy phrase."
+      3: "Mix of specific and generic. 'We use fast networking' vs 'We use anycast + BPF'."
+      2: "Mostly generic benefits. 'Scalable', 'reliable', 'performant' without mechanism."
+      1: "Zero technical mechanism. Pure marketing language."
+
+  - id: anti_fluff
+    name: "Anti-Fluff / Anti-Marketing Language"
+    weight: 0.20
+    description: |
+      Fly.io actively avoids marketing-speak. No "seamless", "robust", "leverage", "unlock", "empower", "journey".
+      Generic AI: "Seamlessly leverage our robust platform to unlock your deployment journey."
+      Fly.io: "Push code. It runs. That's it."
+    levels:
+      5: "Zero marketing fluff. Direct, slightly blunt. 'Push code. It runs.'"
+      4: "Minimal fluff. Maybe one 'streamline' or 'optimize'. Mostly direct."
+      3: "Some marketing words creep in. 'Seamless', 'robust', 'powerful' appear 1-2 times."
+      2: "Regular marketing language. 'Solution', 'platform', 'enable', 'accelerate'."
+      1: "Full AI marketing speak. 'Revolutionize', 'transform', 'holistic', 'comprehensive', 'unlock'."
+
+scoring:
+  method: "weighted_average"
+  pass_threshold: 3.5  # Out of 5. Below this = "doesn't sound like Fly.io"
+  calibration_notes: |
+    - Score each criterion 1-5 independently, then compute weighted average.
+    - LLM-as-judge must be calibrated against human scores on 10 held-out cases (Cohen's κ ≥ 0.7).
+    - For borderline cases (3.0-4.0), human review required.
+
+metadata:
+  target_voice: "Fly.io blog (fly.io/blog)"
+  created_for: "Brand-voice evaluation harness demo"
+  version: "1.0"

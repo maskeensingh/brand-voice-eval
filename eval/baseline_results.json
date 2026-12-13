@@ -1,0 +1,332 @@
+{
+  "model": "heuristic_baseline",
+  "judge_model": "heuristic",
+  "results": [
+    {
+      "case_id": "fly-01",
+      "criterion_scores": {
+        "concision": 3,
+        "product_opinion": 1,
+        "technical_specificity": 5,
+        "anti_fluff": 1
+      },
+      "weighted_score": 2.6,
+      "judge_reasoning": {
+        "concision": "Verbose: 127 words (ratio: 1.61)",
+        "product_opinion": "No opinion markers found - reads like neutral documentation",
+        "technical_specificity": "Very specific (11 technical terms)",
+        "anti_fluff": "Heavy fluff (8 instances)"
+      }
+    },
+    {
+      "case_id": "fly-02",
+      "criterion_scores": {
+        "concision": 2,
+        "product_opinion": 2,
+        "technical_specificity": 5,
+        "anti_fluff": 1
+      },
+      "weighted_score": 2.55,
+      "judge_reasoning": {
+        "concision": "Too wordy: 137 words (ratio: 1.90)",
+        "product_opinion": "Minimal opinion (1 markers)",
+        "technical_specificity": "Very specific (13 technical terms)",
+        "anti_fluff": "Heavy fluff (5 instances)"
+      }
+    },
+    {
+      "case_id": "fly-03",
+      "criterion_scores": {
+        "concision": 2,
+        "product_opinion": 1,
+        "technical_specificity": 5,
+        "anti_fluff": 1
+      },
+      "weighted_score": 2.3,
+      "judge_reasoning": {
+        "concision": "Too wordy: 148 words (ratio: 1.95)",
+        "product_opinion": "No opinion markers found - reads like neutral documentation",
+        "technical_specificity": "Very specific (15 technical terms)",
+        "anti_fluff": "Heavy fluff (6 instances)"
+      }
+    },
+    {
+      "case_id": "fly-04",
+      "criterion_scores": {
+        "concision": 2,
+        "product_opinion": 1,
+        "technical_specificity": 5,
+        "anti_fluff": 2
+      },
+      "weighted_score": 2.5,
+      "judge_reasoning": {
+        "concision": "Too wordy: 137 words (ratio: 1.83)",
+        "product_opinion": "No opinion markers found - reads like neutral documentation",
+        "technical_specificity": "Very specific (12 technical terms)",
+        "anti_fluff": "Noticeable fluff (3 instances)"
+      }
+    },
+    {
+      "case_id": "fly-05",
+      "criterion_scores": {
+        "concision": 2,
+        "product_opinion": 1,
+        "technical_specificity": 5,
+        "anti_fluff": 1
+      },
+      "weighted_score": 2.3,
+      "judge_reasoning": {
+        "concision": "Too wordy: 140 words (ratio: 1.82)",
+        "product_opinion": "No opinion markers found - reads like neutral documentation",
+        "technical_specificity": "Very specific (18 technical terms)",
+        "anti_fluff": "Heavy fluff (5 instances)"
+      }
+    },
+    {
+      "case_id": "fly-06",
+      "criterion_scores": {
+        "concision": 3,
+        "product_opinion": 2,
+        "technical_specificity": 4,
+        "anti_fluff": 1
+      },
+      "weighted_score": 2.6,
+      "judge_reasoning": {
+        "concision": "Verbose: 113 words (ratio: 1.59)",
+        "product_opinion": "Minimal opinion (1 markers)",
+        "technical_specificity": "High specificity (8 technical terms)",
+        "anti_fluff": "Heavy fluff (5 instances)"
+      }
+    },
+    {
+      "case_id": "fly-07",
+      "criterion_scores": {
+        "concision": 3,
+        "product_opinion": 1,
+        "technical_specificity": 5,
+        "anti_fluff": 3
+      },
+      "weighted_score": 3.0,
+      "judge_reasoning": {
+        "concision": "Verbose: 114 words (ratio: 1.44)",
+        "product_opinion": "No opinion markers found - reads like neutral documentation",
+        "technical_specificity": "Very specific (14 technical terms)",
+        "anti_fluff": "Some fluff (2 instances)"
+      }
+    },
+    {
+      "case_id": "fly-08",
+      "criterion_scores": {
+        "concision": 3,
+        "product_opinion": 1,
+        "technical_specificity": 5,
+        "anti_fluff": 3
+      },
+      "weighted_score": 3.0,
+      "judge_reasoning": {
+        "concision": "Verbose: 117 words (ratio: 1.62)",
+        "product_opinion": "No opinion markers found - reads like neutral documentation",
+        "technical_specificity": "Very specific (23 technical terms)",
+        "anti_fluff": "Some fluff (2 instances)"
+      }
+    },
+    {
+      "case_id": "fly-09",
+      "criterion_scores": {
+        "concision": 3,
+        "product_opinion": 1,
+        "technical_specificity": 5,
+        "anti_fluff": 2
+      },
+      "weighted_score": 2.8,
+      "judge_reasoning": {
+        "concision": "Verbose: 106 words (ratio: 1.47)",
+        "product_opinion": "No opinion markers found - reads like neutral documentation",
+        "technical_specificity": "Very specific (11 technical terms)",
+        "anti_fluff": "Noticeable fluff (4 instances)"
+      }
+    },
+    {
+      "case_id": "fly-10",
+      "criterion_scores": {
+        "concision": 3,
+        "product_opinion": 1,
+        "technical_specificity": 5,
+        "anti_fluff": 2
+      },
+      "weighted_score": 2.8,
+      "judge_reasoning": {
+        "concision": "Verbose: 112 words (ratio: 1.56)",
+        "product_opinion": "No opinion markers found - reads like neutral documentation",
+        "technical_specificity": "Very specific (14 technical terms)",
+        "anti_fluff": "Noticeable fluff (4 instances)"
+      }
+    },
+    {
+      "case_id": "fly-11",
+      "criterion_scores": {
+        "concision": 3,
+        "product_opinion": 1,
+        "technical_specificity": 5,
+        "anti_fluff": 3
+      },
+      "weighted_score": 3.0,
+      "judge_reasoning": {
+        "concision": "Verbose: 108 words (ratio: 1.57)",
+        "product_opinion": "No opinion markers found - reads like neutral documentation",
+        "technical_specificity": "Very specific (20 technical terms)",
+        "anti_fluff": "Some fluff (2 instances)"
+      }
+    },
+    {
+      "case_id": "fly-12",
+      "criterion_scores": {
+        "concision": 3,
+        "product_opinion": 1,
+        "technical_specificity": 5,
+        "anti_fluff": 2
+      },
+      "weighted_score": 2.8,
+      "judge_reasoning": {
+        "concision": "Verbose: 99 words (ratio: 1.41)",
+        "product_opinion": "No opinion markers found - reads like neutral documentation",
+        "technical_specificity": "Very specific (16 technical terms)",
+        "anti_fluff": "Noticeable fluff (3 instances)"
+      }
+    },
+    {
+      "case_id": "fly-13",
+      "criterion_scores": {
+        "concision": 3,
+        "product_opinion": 2,
+        "technical_specificity": 5,
+        "anti_fluff": 5
+      },
+      "weighted_score": 3.65,
+      "judge_reasoning": {
+        "concision": "Verbose: 92 words (ratio: 1.21)",
+        "product_opinion": "Minimal opinion (1 markers)",
+        "technical_specificity": "Very specific (15 technical terms)",
+        "anti_fluff": "Zero fluff detected"
+      }
+    },
+    {
+      "case_id": "fly-14",
+      "criterion_scores": {
+        "concision": 4,
+        "product_opinion": 1,
+        "technical_specificity": 4,
+        "anti_fluff": 3
+      },
+      "weighted_score": 3.05,
+      "judge_reasoning": {
+        "concision": "Good length: 95 words (ratio: 1.17)",
+        "product_opinion": "No opinion markers found - reads like neutral documentation",
+        "technical_specificity": "High specificity (6 technical terms)",
+        "anti_fluff": "Some fluff (2 instances)"
+      }
+    },
+    {
+      "case_id": "fly-15",
+      "criterion_scores": {
+        "concision": 3,
+        "product_opinion": 1,
+        "technical_specificity": 5,
+        "anti_fluff": 5
+      },
+      "weighted_score": 3.4,
+      "judge_reasoning": {
+        "concision": "Verbose: 99 words (ratio: 1.41)",
+        "product_opinion": "No opinion markers found - reads like neutral documentation",
+        "technical_specificity": "Very specific (14 technical terms)",
+        "anti_fluff": "Zero fluff detected"
+      }
+    },
+    {
+      "case_id": "fly-16",
+      "criterion_scores": {
+        "concision": 3,
+        "product_opinion": 1,
+        "technical_specificity": 5,
+        "anti_fluff": 4
+      },
+      "weighted_score": 3.2,
+      "judge_reasoning": {
+        "concision": "Verbose: 96 words (ratio: 1.22)",
+        "product_opinion": "No opinion markers found - reads like neutral documentation",
+        "technical_specificity": "Very specific (12 technical terms)",
+        "anti_fluff": "Minimal fluff (1 instance)"
+      }
+    },
+    {
+      "case_id": "fly-17",
+      "criterion_scores": {
+        "concision": 3,
+        "product_opinion": 2,
+        "technical_specificity": 5,
+        "anti_fluff": 3
+      },
+      "weighted_score": 3.25,
+      "judge_reasoning": {
+        "concision": "Verbose: 101 words (ratio: 1.49)",
+        "product_opinion": "Minimal opinion (1 markers)",
+        "technical_specificity": "Very specific (18 technical terms)",
+        "anti_fluff": "Some fluff (2 instances)"
+      }
+    },
+    {
+      "case_id": "fly-18",
+      "criterion_scores": {
+        "concision": 4,
+        "product_opinion": 2,
+        "technical_specificity": 4,
+        "anti_fluff": 5
+      },
+      "weighted_score": 3.7,
+      "judge_reasoning": {
+        "concision": "Good length: 79 words (ratio: 1.04)",
+        "product_opinion": "Minimal opinion (1 markers)",
+        "technical_specificity": "High specificity (6 technical terms)",
+        "anti_fluff": "Zero fluff detected"
+      }
+    },
+    {
+      "case_id": "fly-19",
+      "criterion_scores": {
+        "concision": 3,
+        "product_opinion": 1,
+        "technical_specificity": 5,
+        "anti_fluff": 5
+      },
+      "weighted_score": 3.4,
+      "judge_reasoning": {
+        "concision": "Verbose: 93 words (ratio: 1.29)",
+        "product_opinion": "No opinion markers found - reads like neutral documentation",
+        "technical_specificity": "Very specific (9 technical terms)",
+        "anti_fluff": "Zero fluff detected"
+      }
+    },
+    {
+      "case_id": "fly-20",
+      "criterion_scores": {
+        "concision": 3,
+        "product_opinion": 1,
+        "technical_specificity": 5,
+        "anti_fluff": 5
+      },
+      "weighted_score": 3.4,
+      "judge_reasoning": {
+        "concision": "Verbose: 100 words (ratio: 1.30)",
+        "product_opinion": "No opinion markers found - reads like neutral documentation",
+        "technical_specificity": "Very specific (10 technical terms)",
+        "anti_fluff": "Zero fluff detected"
+      }
+    }
+  ],
+  "summary": {
+    "mean_score": 2.96,
+    "min_score": 2.3,
+    "max_score": 3.7,
+    "pass_rate": 10.0
+  }
+}

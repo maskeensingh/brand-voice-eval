@@ -1,0 +1,19 @@
+{
+  "id": "fly-14",
+  "title": "Rails on Docker without Docker",
+  "url": "https://www.fly.io/ruby-dispatch/rails-on-docker-without-docker/",
+  "summary": "This tutorial explains how Fly.io can generate a Rails Dockerfile and deploy the application without requiring Docker on the developer’s machine. It walks through the platform’s build and release workflow, including the generated files and deployment steps.",
+  "excerpt": "Hi, it's us, Fly.io. We hate these things as much as anyone, but the marketing gods demand conversion metrics.",
+  "terminology": [
+    "Rails",
+    "Dockerfile",
+    "flyctl",
+    "fly launch",
+    "fly deploy",
+    "fly.toml",
+    "remote builder",
+    "TLS",
+    "load balancer",
+    "production"
+  ]
+}

@@ -1,0 +1,61 @@
+# vLLM Production Serving Config for Fine-Tuned Fly.io Model
+# Usage: vllm serve --config-file vllm_config.yaml
+
+model: "./finetune/output/gguf/flyio-llama31-7b-lora-q4_k_m.gguf"
+
+# Model loading
+tokenizer: "mlx-community/Llama-3.1-7B-Instruct-4bit"
+trust_remote_code: true
+load_format: "gguf"
+quantization: "gguf"
+
+# Serving
+host: "0.0.0.0"
+port: 8000
+api_key: null  # Set in production: "your-api-key"
+
+# Performance (M3 Pro / Apple Silicon)
+# Note: vLLM on Metal is experimental. For production on Linux GPU:
+# tensor_parallel_size: 1
+# gpu_memory_utilization: 0.85
+# max_num_batched_tokens: 4096
+# max_num_seqs: 16
+
+# For Apple Silicon (MLX backend preferred):
+# Use mlx-lm server instead: `mlx_lm.server --model ./finetune/output/lora-flyio-llama31-7b --port 8080`
+
+# OpenAI-compatible API
+enable_openai_completions: true
+enable_openai_chat: true
+
+# Request handling
+max_model_len: 4096
+max_tokens: 2048
+temperature: 0.3
+top_p: 0.9
+top_k: 40
+presence_penalty: 0.0
+frequency_penalty: 0.0
+
+# Logging
+log_level: "info"
+access_log: true
+request_log: true
+
+# Health
+health_check_interval: 30
+
+# Rate limiting (configure per deployment)
+# rate_limiter:
+#   requests_per_minute: 60
+#   tokens_per_minute: 100000
+
+# Monitoring
+metrics:
+  enabled: true
+  path: "/metrics"
+  port: 9090
+
+# Model swap (for rollback)
+# To rollback: update `model` path to base GGUF and reload
+# vLLM supports SIGHUP for graceful model reload
