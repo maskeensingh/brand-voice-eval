@@ -9,6 +9,6 @@ LLAMA_CPP="${LLAMA_CPP:-.third_party/llama.cpp}"
 [ -f "$LLAMA_CPP/convert_hf_to_gguf.py" ] || { echo 'Set LLAMA_CPP to a llama.cpp checkout; see README.'; exit 1; }
 [ -x "$LLAMA_CPP/build/bin/llama-quantize" ] || { echo 'Build llama-quantize first; see README.'; exit 1; }
 mkdir -p "$OUT/gguf"
-"$PY" -m mlx_lm fuse --model "$BASE" --adapter-path "$OUT" --save-path "$OUT/fused" --dequantize
+"$PY" finetune/export_fused.py --adapter "$OUT" --output "$OUT/fused"
 "$PY" "$LLAMA_CPP/convert_hf_to_gguf.py" "$OUT/fused" --outfile "$OUT/gguf/model-f16.gguf" --outtype f16
 "$LLAMA_CPP/build/bin/llama-quantize" "$OUT/gguf/model-f16.gguf" "$OUT/gguf/model-q4_k_m.gguf" Q4_K_M

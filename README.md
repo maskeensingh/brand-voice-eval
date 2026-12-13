@@ -99,7 +99,7 @@ ollama create flyio-qwen25-7b -f serve/ollama_modelfile
 ollama run flyio-qwen25-7b
 ```
 
-Export temporarily materializes FP16 weights and requires more disk and memory than 4-bit inference. It is optional (`EXPORT_GGUF=1 ./run_demo.sh`) because the 18 GB training target is not a promise that FP16 conversion fits alongside other applications. Only the final model uses Q4_K_M. `vllm serve --config serve/vllm_config.yaml` requires a separate compatible Linux CUDA installation; the runner never provisions or pays for a host. See `demo/run_status.json` for what was actually executed.
+The export script keeps the base in 4-bit memory and writes one fused FP16 module at a time into HF shards. This avoids holding the whole FP16 model in RAM. Intermediate files still require roughly 30 GB of disk, plus the final Q4_K_M model. Export remains optional (`EXPORT_GGUF=1 ./run_demo.sh`). `vllm serve --config serve/vllm_config.yaml` requires a separate compatible Linux CUDA installation; the runner never provisions or pays for a host. See `demo/run_status.json` for what was actually executed.
 
 ## Two-week pilot scope
 
