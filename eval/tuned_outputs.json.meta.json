@@ -1,0 +1,170 @@
+{
+  "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+  "revision": "c26a38f6a37d0a51b4e9a1eb3026530fa35d9fed",
+  "adapter": "finetune/output/lora-flyio-qwen25-7b",
+  "seed": 42,
+  "temperature": 0,
+  "runs": [
+    {
+      "id": "fly-01",
+      "split": "train",
+      "seconds": 11.04853504197672,
+      "prompt_tokens": 129,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-02",
+      "split": "train",
+      "seconds": 10.98935779184103,
+      "prompt_tokens": 120,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-03",
+      "split": "train",
+      "seconds": 11.029063832946122,
+      "prompt_tokens": 119,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-04",
+      "split": "validation",
+      "seconds": 10.999947792151943,
+      "prompt_tokens": 117,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-05",
+      "split": "heldout",
+      "seconds": 11.48669487494044,
+      "prompt_tokens": 120,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-06",
+      "split": "train",
+      "seconds": 11.285478790989146,
+      "prompt_tokens": 125,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-07",
+      "split": "train",
+      "seconds": 11.006160958204418,
+      "prompt_tokens": 122,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-08",
+      "split": "train",
+      "seconds": 11.017358249984682,
+      "prompt_tokens": 119,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-09",
+      "split": "train",
+      "seconds": 11.623866874957457,
+      "prompt_tokens": 118,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-10",
+      "split": "heldout",
+      "seconds": 11.50988516700454,
+      "prompt_tokens": 119,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-11",
+      "split": "train",
+      "seconds": 11.045525999972597,
+      "prompt_tokens": 115,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-12",
+      "split": "train",
+      "seconds": 11.559949000133201,
+      "prompt_tokens": 124,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-13",
+      "split": "train",
+      "seconds": 11.535148791968822,
+      "prompt_tokens": 128,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-14",
+      "split": "validation",
+      "seconds": 11.56093095894903,
+      "prompt_tokens": 118,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-15",
+      "split": "heldout",
+      "seconds": 11.011200999841094,
+      "prompt_tokens": 116,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-16",
+      "split": "train",
+      "seconds": 11.009616792201996,
+      "prompt_tokens": 126,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-17",
+      "split": "train",
+      "seconds": 10.996967375045642,
+      "prompt_tokens": 111,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-18",
+      "split": "train",
+      "seconds": 11.005104374838993,
+      "prompt_tokens": 126,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-19",
+      "split": "train",
+      "seconds": 10.987915500067174,
+      "prompt_tokens": 120,
+      "output_tokens": 320,
+      "truncated": true
+    },
+    {
+      "id": "fly-20",
+      "split": "heldout",
+      "seconds": 10.96832162514329,
+      "prompt_tokens": 115,
+      "output_tokens": 320,
+      "truncated": true
+    }
+  ],
+  "examples_sha256": "03fd0048364195c69617cd041f8353c73c96cc069298b49c1ee929a314b04178"
+}

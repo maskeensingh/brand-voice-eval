@@ -4,7 +4,11 @@ A local, open-source demonstration of a $4,000 / two-week B2B SaaS voice pilot, 
 
 ## Current execution status
 
-The implementation is published and the 20 source references plus seven local tests passed. The full run was attempted but blocked by Hugging Face CDN/DNS timeouts; an alternate download also failed. No 7B baseline, training, tuned score, or deployment has completed. `demo/comparison.md` records that status without invented metrics. A resumable download retry is underway; inference and training remain pending until checksum verification succeeds. Re-run the command below when the model host is reachable.
+The complete local pipeline has run successfully: verified Qwen2.5 7B weights, baseline generation, three training epochs, tuned generation, scoring, reporting, and Q4_K_M export. All seven implementation tests pass. The 20 source URLs and short excerpts were verified.
+
+**Quality result: do not deploy the tuned model.** Held-out mean score fell from **2.913 to 2.175**, and all 20 tuned outputs reached the 320-token generation cap. Spot checks show repeated sentences and contradictory recommendations. This demo demonstrates a working evaluation gate that rejects a failed fine-tuning run; it does not demonstrate a successful brand-voice model.
+
+Training took 76.3 seconds with 4.99 GB peak MLX allocations on this dataset (longest training sequence: 209 tokens). The exported GGUF also passed a local Ollama load-and-generate smoke test; this confirms runtime compatibility, not output quality. Its temporary server was stopped. See `demo/comparison.md` for measured scores and timings, `demo/serving_smoke.json` for the serving check, and `demo/artifacts.json` for local artifact hashes. API/cloud spend was $0. No performance or cost improvement is claimed.
 
 ## Quick start
 
@@ -45,7 +49,7 @@ The golden record is a citation card, not a reference blog post. Its word count 
 - `finetune/config.yaml`: training settings.
 - `finetune/output/`: generated adapters, training metrics, and optional exports (not committed).
 - `serve/`: optional Ollama and Linux vLLM configs.
-- `tests/test_evaluation.py`: basic evaluator failure and scoring checks.
+- `tests/`: evaluator guards, adapter-fusion export, resumable downloads, and checksum rejection checks.
 
 ## Rubric and limits
 

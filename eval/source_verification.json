@@ -4,139 +4,139 @@
     "url": "https://fly.io/blog/fly-machines/",
     "http_status": 200,
     "excerpt_words": 12,
-    "verified_at": "2026-12-13T10:44:27.274174+00:00"
+    "verified_at": "2026-12-13T13:57:50.274242+00:00"
   },
   {
     "id": "fly-02",
     "url": "https://fly.io/blog/bpf-xdp-packet-filters-and-udp/",
     "http_status": 200,
     "excerpt_words": 12,
-    "verified_at": "2026-12-13T10:44:30.857216+00:00"
+    "verified_at": "2026-12-13T13:57:52.359985+00:00"
   },
   {
     "id": "fly-03",
     "url": "https://fly.io/blog/docker-without-docker/",
     "http_status": 200,
     "excerpt_words": 12,
-    "verified_at": "2026-12-13T10:44:33.392177+00:00"
+    "verified_at": "2026-12-13T13:57:54.466807+00:00"
   },
   {
     "id": "fly-04",
     "url": "https://fly.io/blog/fly-io-has-gpus-now/",
     "http_status": 200,
     "excerpt_words": 12,
-    "verified_at": "2026-12-13T10:44:35.787473+00:00"
+    "verified_at": "2026-12-13T13:57:56.338020+00:00"
   },
   {
     "id": "fly-05",
     "url": "https://fly.io/blog/how-we-built-fly-postgres/",
     "http_status": 200,
     "excerpt_words": 12,
-    "verified_at": "2026-12-13T10:44:39.512053+00:00"
+    "verified_at": "2026-12-13T13:57:58.268759+00:00"
   },
   {
     "id": "fly-06",
     "url": "https://fly.io/blog/ipv6-wireguard-peering/",
     "http_status": 200,
     "excerpt_words": 12,
-    "verified_at": "2026-12-13T10:44:42.587836+00:00"
+    "verified_at": "2026-12-13T13:58:00.841190+00:00"
   },
   {
     "id": "fly-07",
     "url": "https://fly.io/blog/the-region-consolidation-project/",
     "http_status": 200,
     "excerpt_words": 12,
-    "verified_at": "2026-12-13T10:44:46.225173+00:00"
+    "verified_at": "2026-12-13T13:58:03.020909+00:00"
   },
   {
     "id": "fly-08",
     "url": "https://fly.io/blog/we-cut-bandwidth-prices-go-nuts/",
     "http_status": 200,
     "excerpt_words": 12,
-    "verified_at": "2026-12-13T10:44:48.851859+00:00"
+    "verified_at": "2026-12-13T13:58:04.826337+00:00"
   },
   {
     "id": "fly-09",
     "url": "https://fly.io/blog/migrating-heroku-database-apps-to-fly/",
     "http_status": 200,
     "excerpt_words": 12,
-    "verified_at": "2026-12-13T10:44:51.626236+00:00"
+    "verified_at": "2026-12-13T13:58:06.871877+00:00"
   },
   {
     "id": "fly-10",
     "url": "https://fly.io/blog/simpler-fly-deployments-nodejs-rails-golang-java/",
     "http_status": 200,
     "excerpt_words": 12,
-    "verified_at": "2026-12-13T10:44:54.717073+00:00"
+    "verified_at": "2026-12-13T13:58:09.437535+00:00"
   },
   {
     "id": "fly-11",
     "url": "https://fly.io/blog/event-driven-machines/",
     "http_status": 200,
     "excerpt_words": 12,
-    "verified_at": "2026-12-13T10:44:59.732008+00:00"
+    "verified_at": "2026-12-13T13:58:11.387877+00:00"
   },
   {
     "id": "fly-12",
     "url": "https://fly.io/blog/rethinking-serverless-with-flame/",
     "http_status": 200,
     "excerpt_words": 12,
-    "verified_at": "2026-12-13T10:45:01.937129+00:00"
+    "verified_at": "2026-12-13T13:58:14.386015+00:00"
   },
   {
     "id": "fly-13",
     "url": "https://fly.io/blog/soc2-the-screenshots-will-continue-until-security-improves/",
     "http_status": 200,
     "excerpt_words": 12,
-    "verified_at": "2026-12-13T10:45:03.950060+00:00"
+    "verified_at": "2026-12-13T13:58:16.505280+00:00"
   },
   {
     "id": "fly-14",
     "url": "https://fly.io/blog/tokenized-tokens/",
     "http_status": 200,
     "excerpt_words": 9,
-    "verified_at": "2026-12-13T10:45:06.803782+00:00"
+    "verified_at": "2026-12-13T13:58:18.294899+00:00"
   },
   {
     "id": "fly-15",
     "url": "https://fly.io/blog/command-lines-flyctl-and-fly/",
     "http_status": 200,
     "excerpt_words": 12,
-    "verified_at": "2026-12-13T10:45:08.511909+00:00"
+    "verified_at": "2026-12-13T13:58:20.140329+00:00"
   },
   {
     "id": "fly-16",
     "url": "https://fly.io/blog/design-and-implementation/",
     "http_status": 200,
     "excerpt_words": 12,
-    "verified_at": "2026-12-13T10:45:10.637365+00:00"
+    "verified_at": "2026-12-13T13:58:21.942063+00:00"
   },
   {
     "id": "fly-17",
     "url": "https://fly.io/blog/wrong-about-gpu/",
     "http_status": 200,
     "excerpt_words": 12,
-    "verified_at": "2026-12-13T10:45:12.538930+00:00"
+    "verified_at": "2026-12-13T13:58:23.758101+00:00"
   },
   {
     "id": "fly-18",
     "url": "https://fly.io/blog/fly-behind-the-scenes-fresh-logging/",
     "http_status": 200,
     "excerpt_words": 12,
-    "verified_at": "2026-12-13T10:45:14.853612+00:00"
+    "verified_at": "2026-12-13T13:58:25.744013+00:00"
   },
   {
     "id": "fly-19",
     "url": "https://fly.io/blog/the-serverless-server/",
     "http_status": 200,
     "excerpt_words": 12,
-    "verified_at": "2026-12-13T10:45:21.779571+00:00"
+    "verified_at": "2026-12-13T13:58:27.506292+00:00"
   },
   {
     "id": "fly-20",
     "url": "https://fly.io/blog/fks/",
     "http_status": 200,
     "excerpt_words": 8,
-    "verified_at": "2026-12-13T10:45:24.260448+00:00"
+    "verified_at": "2026-12-13T13:58:29.615696+00:00"
   }
 ]

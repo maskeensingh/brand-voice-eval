@@ -73,10 +73,20 @@ def main():
     for field in ["seconds", "prompt_tokens", "output_tokens"]:
         vals = [sum(r[field] for r in z["provenance"]["runs"]) / 20 for z in [b, t]]
         lines.append(f"| Mean {field} per case | {vals[0]:.2f} | {vals[1]:.2f} |")
+    caps = [
+        sum(bool(r.get("truncated")) for r in z["provenance"]["runs"]) for z in [b, t]
+    ]
+    lines.append(f"| Outputs reaching generation cap | {caps[0]}/20 | {caps[1]}/20 |")
+    lines += [
+        "",
+        "Token-limit outputs require review for incomplete or repetitive text; style scores alone cannot identify all such failures.",
+    ]
     metrics = json.loads(Path("demo/training_metrics.json").read_text())
     lines += [
         "",
         f"Training: {metrics['seconds']:.1f} seconds; peak MLX allocated memory {metrics['peak_memory_gb']:.2f} GB (excludes other applications and some OS allocations); {metrics['optimizer_updates']} optimizer updates over three epochs.",
+        "",
+        f"Longest training sequence: {metrics['max_train_sequence_tokens']} tokens; configured maximum: 1024. The measured memory figure applies to this dataset, not a full-length stress test.",
         "",
         "API and cloud spend: $0. Local electricity and existing hardware are not priced. Prompts are identical, so no prompt-token reduction is claimed. Timings are one run, with no statistical latency claim.",
         "",
@@ -88,6 +98,16 @@ def main():
         "",
         "$4,000 fixed scope, two weeks: agree a rubric and licensed data in days 1–3; baseline and data review in days 4–5; local adaptation in days 6–8; blinded review, report, and deployment handoff in days 9–10. No guaranteed score gain. Production rollout requires client acceptance, factuality review, and rollback checks.",
     ]
+    smoke_path = Path("demo/serving_smoke.json")
+    if smoke_path.exists():
+        smoke = json.loads(smoke_path.read_text())
+        if smoke.get("load_and_generate_passed"):
+            lines += [
+                "",
+                "## Serving verification",
+                "",
+                "The exported GGUF passed a local Ollama import and generation smoke test. The temporary localhost server was stopped. This is a runtime compatibility check, not approval of the tuned model's quality. See `demo/serving_smoke.json` and `demo/artifacts.json` for evidence.",
+            ]
     Path(a.output).parent.mkdir(parents=True, exist_ok=True)
     Path(a.output).write_text("\n".join(lines) + "\n")
 

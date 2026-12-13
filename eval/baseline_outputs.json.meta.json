@@ -1,0 +1,170 @@
+{
+  "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+  "revision": "c26a38f6a37d0a51b4e9a1eb3026530fa35d9fed",
+  "adapter": null,
+  "seed": 42,
+  "temperature": 0,
+  "runs": [
+    {
+      "id": "fly-01",
+      "split": "train",
+      "seconds": 4.095233999891207,
+      "prompt_tokens": 129,
+      "output_tokens": 108,
+      "truncated": false
+    },
+    {
+      "id": "fly-02",
+      "split": "train",
+      "seconds": 6.233292166842148,
+      "prompt_tokens": 120,
+      "output_tokens": 180,
+      "truncated": false
+    },
+    {
+      "id": "fly-03",
+      "split": "train",
+      "seconds": 4.7121223751455545,
+      "prompt_tokens": 119,
+      "output_tokens": 135,
+      "truncated": false
+    },
+    {
+      "id": "fly-04",
+      "split": "validation",
+      "seconds": 3.8585089577827603,
+      "prompt_tokens": 117,
+      "output_tokens": 107,
+      "truncated": false
+    },
+    {
+      "id": "fly-05",
+      "split": "heldout",
+      "seconds": 4.9474661659915,
+      "prompt_tokens": 120,
+      "output_tokens": 143,
+      "truncated": false
+    },
+    {
+      "id": "fly-06",
+      "split": "train",
+      "seconds": 5.298132125055417,
+      "prompt_tokens": 125,
+      "output_tokens": 154,
+      "truncated": false
+    },
+    {
+      "id": "fly-07",
+      "split": "train",
+      "seconds": 5.425211458932608,
+      "prompt_tokens": 122,
+      "output_tokens": 157,
+      "truncated": false
+    },
+    {
+      "id": "fly-08",
+      "split": "train",
+      "seconds": 3.6333070839755237,
+      "prompt_tokens": 119,
+      "output_tokens": 100,
+      "truncated": false
+    },
+    {
+      "id": "fly-09",
+      "split": "train",
+      "seconds": 4.799575709039345,
+      "prompt_tokens": 118,
+      "output_tokens": 137,
+      "truncated": false
+    },
+    {
+      "id": "fly-10",
+      "split": "heldout",
+      "seconds": 3.882422958035022,
+      "prompt_tokens": 119,
+      "output_tokens": 108,
+      "truncated": false
+    },
+    {
+      "id": "fly-11",
+      "split": "train",
+      "seconds": 4.267406582832336,
+      "prompt_tokens": 115,
+      "output_tokens": 120,
+      "truncated": false
+    },
+    {
+      "id": "fly-12",
+      "split": "train",
+      "seconds": 4.722027417039499,
+      "prompt_tokens": 124,
+      "output_tokens": 134,
+      "truncated": false
+    },
+    {
+      "id": "fly-13",
+      "split": "train",
+      "seconds": 5.212668874999508,
+      "prompt_tokens": 128,
+      "output_tokens": 150,
+      "truncated": false
+    },
+    {
+      "id": "fly-14",
+      "split": "validation",
+      "seconds": 4.233353957999498,
+      "prompt_tokens": 118,
+      "output_tokens": 119,
+      "truncated": false
+    },
+    {
+      "id": "fly-15",
+      "split": "heldout",
+      "seconds": 5.230305582983419,
+      "prompt_tokens": 116,
+      "output_tokens": 151,
+      "truncated": false
+    },
+    {
+      "id": "fly-16",
+      "split": "train",
+      "seconds": 5.151015582960099,
+      "prompt_tokens": 126,
+      "output_tokens": 141,
+      "truncated": false
+    },
+    {
+      "id": "fly-17",
+      "split": "train",
+      "seconds": 4.687583249993622,
+      "prompt_tokens": 111,
+      "output_tokens": 127,
+      "truncated": false
+    },
+    {
+      "id": "fly-18",
+      "split": "train",
+      "seconds": 6.297198374988511,
+      "prompt_tokens": 126,
+      "output_tokens": 179,
+      "truncated": false
+    },
+    {
+      "id": "fly-19",
+      "split": "train",
+      "seconds": 4.015899958088994,
+      "prompt_tokens": 120,
+      "output_tokens": 111,
+      "truncated": false
+    },
+    {
+      "id": "fly-20",
+      "split": "heldout",
+      "seconds": 5.618379709077999,
+      "prompt_tokens": 115,
+      "output_tokens": 163,
+      "truncated": false
+    }
+  ],
+  "examples_sha256": "03fd0048364195c69617cd041f8353c73c96cc069298b49c1ee929a314b04178"
+}

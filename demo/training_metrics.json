@@ -1,0 +1,52 @@
+{
+  "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+  "train_ids": [
+    "fly-01",
+    "fly-02",
+    "fly-03",
+    "fly-06",
+    "fly-07",
+    "fly-08",
+    "fly-09",
+    "fly-11",
+    "fly-12",
+    "fly-13",
+    "fly-16",
+    "fly-17",
+    "fly-18",
+    "fly-19"
+  ],
+  "validation_ids": [
+    "fly-04",
+    "fly-14"
+  ],
+  "heldout_ids": [
+    "fly-05",
+    "fly-10",
+    "fly-15",
+    "fly-20"
+  ],
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 4.885044642857143,
+      "validation_loss": 2.8486328125
+    },
+    {
+      "epoch": 2,
+      "train_loss": 3.8543526785714284,
+      "validation_loss": 1.4049072265625
+    },
+    {
+      "epoch": 3,
+      "train_loss": 3.1402064732142856,
+      "validation_loss": 1.3671875
+    }
+  ],
+  "max_train_sequence_tokens": 209,
+  "max_validation_sequence_tokens": 183,
+  "seconds": 76.30124208307825,
+  "peak_memory_gb": 4.99250671,
+  "optimizer_updates": 6,
+  "adapter_tensors": 128
+}

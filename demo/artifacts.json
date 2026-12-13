@@ -1,0 +1,25 @@
+{
+  "base_model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+  "revision": "c26a38f6a37d0a51b4e9a1eb3026530fa35d9fed",
+  "adapter_tensors": 128,
+  "artifacts": [
+    {
+      "path": "finetune/output/lora-flyio-qwen25-7b/adapters.safetensors",
+      "bytes": 23082752,
+      "sha256": "1b5196b7ff43695330ad1ac65380208ed30e1a455b5acfc4db6a530506ccfb4f",
+      "location": "generated locally; not committed to Git"
+    },
+    {
+      "path": "finetune/output/lora-flyio-qwen25-7b/adapter_config.json",
+      "bytes": 309,
+      "sha256": "7086c6628f2ec885e817fa4127e561a06fd6d5e1cd50643d913928000a1532c8",
+      "location": "generated locally; not committed to Git"
+    },
+    {
+      "path": "finetune/output/lora-flyio-qwen25-7b/gguf/model-q4_k_m.gguf",
+      "bytes": 4683073472,
+      "sha256": "47e52d7e4ffb0b95fb9a6b330ed47b2292564bfe52d53b56efdc6ba967ea1727",
+      "location": "generated locally; not committed to Git"
+    }
+  ]
+}
