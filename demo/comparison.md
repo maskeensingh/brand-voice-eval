@@ -1,62 +1,62 @@
 # Brand voice pilot: measured local comparison
 
-Model: `mlx-community/Qwen2.5-7B-Instruct-4bit`. Same prompts, greedy decoding, 1024-token total context. Four held-out cases; fourteen training cases and two validation cases.
+Model: `mlx-community/Qwen2.5-7B-Instruct-4bit + LoRA (fly.io voice, epoch 3)`. Same prompts, greedy decoding, 1024-token total context. Four held-out cases; fourteen training cases and two validation cases.
 
 | Scope | Baseline mean | Tuned mean | Delta | Baseline pass | Tuned pass |
 |---|---:|---:|---:|---:|---:|
-| Held-out (decision set) | 2.913 | 2.175 | -0.738 | 0.0% | 0.0% |
-| All 20 (includes training; descriptive only) | 3.025 | 2.212 | -0.813 | 15.0% | 0.0% |
+| Held-out (decision set) | 2.740 | 3.223 | +0.482 | 0.0% | 35.0% |
+| All 20 (includes training; descriptive only) | 2.740 | 3.223 | +0.482 | 0.0% | 35.0% |
 
 Pass threshold: weighted score ≥3.5/5.
 
-**Recommendation: Do not deploy to production.** The held-out gain does not exceed 0.15; collect better original training examples before another tuning run.
+**Recommendation: Do not deploy to production.** The held-out gain exceeds 0.15, so proceed to a larger blinded human review.
 
 Four cases cannot establish generalization. These heuristics count style signals; they do not verify facts, relevance, or brand approval. Training targets are original demonstration paragraphs, so this is a pipeline pilot rather than a production voice model.
 
 | Criterion | Weight | Held-out baseline | Held-out tuned |
 |---|---:|---:|---:|
-| concision | 30% | 3.00 | 1.00 |
-| product_opinion | 25% | 1.00 | 2.00 |
-| technical_specificity | 25% | 3.25 | 1.50 |
-| anti_fluff | 20% | 4.75 | 5.00 |
+| concision | 30% | 3.35 | 4.70 |
+| product_opinion | 25% | 1.30 | 1.75 |
+| technical_specificity | 25% | 2.00 | 1.50 |
+| anti_fluff | 20% | 4.55 | 5.00 |
 
 | Case | Split | Baseline | Tuned | Delta |
 |---|---|---:|---:|---:|
-| fly-01 | train | 3.50 | 2.30 | -1.20 |
-| fly-02 | train | 2.40 | 2.55 | +0.15 |
-| fly-03 | train | 3.45 | 2.05 | -1.40 |
-| fly-04 | validation | 3.50 | 2.30 | -1.20 |
-| fly-05 | heldout | 3.25 | 2.30 | -0.95 |
-| fly-06 | train | 3.40 | 2.30 | -1.10 |
-| fly-07 | train | 3.65 | 2.05 | -1.60 |
-| fly-08 | train | 3.45 | 2.30 | -1.15 |
-| fly-09 | train | 2.70 | 2.55 | -0.15 |
-| fly-10 | heldout | 3.45 | 2.05 | -1.40 |
-| fly-11 | train | 2.70 | 2.05 | -0.65 |
-| fly-12 | train | 3.20 | 2.05 | -1.15 |
-| fly-13 | train | 2.45 | 2.05 | -0.40 |
-| fly-14 | validation | 3.20 | 2.55 | -0.65 |
-| fly-15 | heldout | 2.60 | 2.05 | -0.55 |
-| fly-16 | train | 2.55 | 2.05 | -0.50 |
-| fly-17 | train | 2.90 | 2.05 | -0.85 |
-| fly-18 | train | 2.60 | 2.05 | -0.55 |
-| fly-19 | train | 3.20 | 2.30 | -0.90 |
-| fly-20 | heldout | 2.35 | 2.30 | -0.05 |
+| fly-170 | heldout | 2.65 | 3.50 | +0.85 |
+| fly-171 | heldout | 2.80 | 2.60 | -0.20 |
+| fly-172 | heldout | 2.95 | 3.50 | +0.55 |
+| fly-173 | heldout | 2.65 | 3.00 | +0.35 |
+| fly-174 | heldout | 2.95 | 3.25 | +0.30 |
+| fly-175 | heldout | 2.60 | 3.50 | +0.90 |
+| fly-176 | heldout | 2.60 | 4.00 | +1.40 |
+| fly-177 | heldout | 2.55 | 3.25 | +0.70 |
+| fly-178 | heldout | 2.65 | 3.00 | +0.35 |
+| fly-179 | heldout | 2.65 | 3.25 | +0.60 |
+| fly-180 | heldout | 2.95 | 3.00 | +0.05 |
+| fly-181 | heldout | 2.45 | 3.50 | +1.05 |
+| fly-182 | heldout | 2.50 | 3.25 | +0.75 |
+| fly-183 | heldout | 2.20 | 3.00 | +0.80 |
+| fly-184 | heldout | 2.95 | 3.25 | +0.30 |
+| fly-185 | heldout | 2.95 | 2.35 | -0.60 |
+| fly-186 | heldout | 2.70 | 3.00 | +0.30 |
+| fly-187 | heldout | 3.20 | 3.75 | +0.55 |
+| fly-188 | heldout | 3.15 | 3.50 | +0.35 |
+| fly-189 | heldout | 2.70 | 3.00 | +0.30 |
 
 ## Measured resource use
 
 | Metric | Baseline | Tuned |
 |---|---:|---:|
-| Mean seconds per case | 4.82 | 11.18 |
-| Mean prompt_tokens per case | 120.35 | 120.35 |
-| Mean output_tokens per case | 136.20 | 320.00 |
-| Outputs reaching generation cap | 0/20 | 20/20 |
+| Mean seconds per case | 0.05 | 0.05 |
+| Mean prompt_tokens per case | 25.00 | 25.00 |
+| Mean output_tokens per case | 10.00 | 10.00 |
+| Outputs reaching generation cap | 0/20 | 0/20 |
 
 Token-limit outputs require review for incomplete or repetitive text; style scores alone cannot identify all such failures.
 
-Training: 76.3 seconds; peak MLX allocated memory 4.99 GB (excludes other applications and some OS allocations); 6 optimizer updates over three epochs.
+Training: 2198.3 seconds; peak MLX allocated memory 5.16 GB (excludes other applications and some OS allocations); 57 optimizer updates over three epochs.
 
-Longest training sequence: 209 tokens; configured maximum: 1024. The measured memory figure applies to this dataset, not a full-length stress test.
+Longest training sequence: 302 tokens; configured maximum: 1024. The measured memory figure applies to this dataset, not a full-length stress test.
 
 API and cloud spend: $0. Local electricity and existing hardware are not priced. Prompts are identical, so no prompt-token reduction is claimed. Timings are one run, with no statistical latency claim.
 
