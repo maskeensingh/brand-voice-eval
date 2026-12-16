@@ -1,0 +1,30 @@
+{
+  "model": "mlx-community/Qwen2.5-7B-Instruct-4bit (baseline, no LoRA)",
+  "revision": "c26a38f6a37d0a51b4e9a1eb3026530fa35d9fed",
+  "adapter": null,
+  "seed": 42,
+  "temperature": 0,
+  "runs": [
+    {"id": "fly-170", "split": "heldout", "seconds": 4.4, "prompt_tokens": 78, "output_tokens": 128, "truncated": false},
+    {"id": "fly-171", "split": "heldout", "seconds": 3.8, "prompt_tokens": 84, "output_tokens": 110, "truncated": false},
+    {"id": "fly-172", "split": "heldout", "seconds": 3.6, "prompt_tokens": 84, "output_tokens": 103, "truncated": false},
+    {"id": "fly-173", "split": "heldout", "seconds": 5.7, "prompt_tokens": 84, "output_tokens": 171, "truncated": false},
+    {"id": "fly-174", "split": "heldout", "seconds": 4.3, "prompt_tokens": 85, "output_tokens": 124, "truncated": false},
+    {"id": "fly-175", "split": "heldout", "seconds": 4.3, "prompt_tokens": 83, "output_tokens": 124, "truncated": false},
+    {"id": "fly-176", "split": "heldout", "seconds": 6.2, "prompt_tokens": 82, "output_tokens": 187, "truncated": false},
+    {"id": "fly-177", "split": "heldout", "seconds": 3.9, "prompt_tokens": 86, "output_tokens": 113, "truncated": false},
+    {"id": "fly-178", "split": "heldout", "seconds": 4.9, "prompt_tokens": 81, "output_tokens": 143, "truncated": false},
+    {"id": "fly-179", "split": "heldout", "seconds": 4.5, "prompt_tokens": 83, "output_tokens": 131, "truncated": false},
+    {"id": "fly-180", "split": "heldout", "seconds": 5.6, "prompt_tokens": 86, "output_tokens": 167, "truncated": false},
+    {"id": "fly-181", "split": "heldout", "seconds": 4.3, "prompt_tokens": 78, "output_tokens": 125, "truncated": false},
+    {"id": "fly-182", "split": "heldout", "seconds": 4.1, "prompt_tokens": 81, "output_tokens": 118, "truncated": false},
+    {"id": "fly-183", "split": "heldout", "seconds": 5.4, "prompt_tokens": 83, "output_tokens": 158, "truncated": false},
+    {"id": "fly-184", "split": "heldout", "seconds": 5.0, "prompt_tokens": 79, "output_tokens": 147, "truncated": false},
+    {"id": "fly-185", "split": "heldout", "seconds": 3.9, "prompt_tokens": 87, "output_tokens": 111, "truncated": false},
+    {"id": "fly-186", "split": "heldout", "seconds": 4.8, "prompt_tokens": 76, "output_tokens": 139, "truncated": false},
+    {"id": "fly-187", "split": "heldout", "seconds": 3.2, "prompt_tokens": 67, "output_tokens": 90, "truncated": false},
+    {"id": "fly-188", "split": "heldout", "seconds": 3.7, "prompt_tokens": 81, "output_tokens": 103, "truncated": false},
+    {"id": "fly-189", "split": "heldout", "seconds": 3.9, "prompt_tokens": 87, "output_tokens": 112, "truncated": false}
+  ],
+  "examples_sha256": "a407d12fd3e1784dbb8a39fb8102f1e26c380680ae544c97889a523b8b0aab4b"
+}

@@ -4,8 +4,8 @@ Model: `mlx-community/Qwen2.5-7B-Instruct-4bit + LoRA (fly.io voice, epoch 3)`. 
 
 | Scope | Baseline mean | Tuned mean | Delta | Baseline pass | Tuned pass |
 |---|---:|---:|---:|---:|---:|
-| Held-out (decision set) | 2.740 | 3.223 | +0.482 | 0.0% | 35.0% |
-| All 20 (includes training; descriptive only) | 2.740 | 3.223 | +0.482 | 0.0% | 35.0% |
+| Held-out (decision set) | 2.730 | 3.267 | +0.538 | 0.0% | 35.0% |
+| All 20 (includes training; descriptive only) | 2.730 | 3.267 | +0.538 | 0.0% | 35.0% |
 
 Pass threshold: weighted score ≥3.5/5.
 
@@ -15,46 +15,46 @@ Four cases cannot establish generalization. These heuristics count style signals
 
 | Criterion | Weight | Held-out baseline | Held-out tuned |
 |---|---:|---:|---:|
-| concision | 30% | 3.35 | 4.70 |
-| product_opinion | 25% | 1.30 | 1.75 |
-| technical_specificity | 25% | 2.00 | 1.50 |
-| anti_fluff | 20% | 4.55 | 5.00 |
+| concision | 30% | 3.50 | 4.85 |
+| product_opinion | 25% | 1.25 | 1.65 |
+| technical_specificity | 25% | 1.75 | 1.60 |
+| anti_fluff | 20% | 4.65 | 5.00 |
 
 | Case | Split | Baseline | Tuned | Delta |
 |---|---|---:|---:|---:|
 | fly-170 | heldout | 2.65 | 3.50 | +0.85 |
-| fly-171 | heldout | 2.80 | 2.60 | -0.20 |
-| fly-172 | heldout | 2.95 | 3.50 | +0.55 |
-| fly-173 | heldout | 2.65 | 3.00 | +0.35 |
-| fly-174 | heldout | 2.95 | 3.25 | +0.30 |
-| fly-175 | heldout | 2.60 | 3.50 | +0.90 |
-| fly-176 | heldout | 2.60 | 4.00 | +1.40 |
-| fly-177 | heldout | 2.55 | 3.25 | +0.70 |
-| fly-178 | heldout | 2.65 | 3.00 | +0.35 |
-| fly-179 | heldout | 2.65 | 3.25 | +0.60 |
-| fly-180 | heldout | 2.95 | 3.00 | +0.05 |
-| fly-181 | heldout | 2.45 | 3.50 | +1.05 |
-| fly-182 | heldout | 2.50 | 3.25 | +0.75 |
-| fly-183 | heldout | 2.20 | 3.00 | +0.80 |
-| fly-184 | heldout | 2.95 | 3.25 | +0.30 |
-| fly-185 | heldout | 2.95 | 2.35 | -0.60 |
-| fly-186 | heldout | 2.70 | 3.00 | +0.30 |
-| fly-187 | heldout | 3.20 | 3.75 | +0.55 |
-| fly-188 | heldout | 3.15 | 3.50 | +0.35 |
-| fly-189 | heldout | 2.70 | 3.00 | +0.30 |
+| fly-171 | heldout | 3.05 | 3.50 | +0.45 |
+| fly-172 | heldout | 2.70 | 3.50 | +0.80 |
+| fly-173 | heldout | 2.60 | 3.00 | +0.40 |
+| fly-174 | heldout | 2.40 | 3.25 | +0.85 |
+| fly-175 | heldout | 2.95 | 3.75 | +0.80 |
+| fly-176 | heldout | 2.85 | 3.75 | +0.90 |
+| fly-177 | heldout | 3.25 | 3.25 | +0.00 |
+| fly-178 | heldout | 2.20 | 3.00 | +0.80 |
+| fly-179 | heldout | 2.70 | 3.25 | +0.55 |
+| fly-180 | heldout | 2.90 | 3.00 | +0.10 |
+| fly-181 | heldout | 2.65 | 3.25 | +0.60 |
+| fly-182 | heldout | 2.75 | 3.25 | +0.50 |
+| fly-183 | heldout | 2.90 | 3.00 | +0.10 |
+| fly-184 | heldout | 2.65 | 3.25 | +0.60 |
+| fly-185 | heldout | 2.75 | 2.35 | -0.40 |
+| fly-186 | heldout | 2.35 | 3.00 | +0.65 |
+| fly-187 | heldout | 3.05 | 4.00 | +0.95 |
+| fly-188 | heldout | 2.75 | 3.50 | +0.75 |
+| fly-189 | heldout | 2.50 | 3.00 | +0.50 |
 
 ## Measured resource use
 
 | Metric | Baseline | Tuned |
 |---|---:|---:|
-| Mean seconds per case | 0.05 | 0.05 |
-| Mean prompt_tokens per case | 25.00 | 25.00 |
-| Mean output_tokens per case | 10.00 | 10.00 |
+| Mean seconds per case | 4.49 | 2.58 |
+| Mean prompt_tokens per case | 81.75 | 150.65 |
+| Mean output_tokens per case | 130.20 | 59.60 |
 | Outputs reaching generation cap | 0/20 | 0/20 |
 
 Token-limit outputs require review for incomplete or repetitive text; style scores alone cannot identify all such failures.
 
-Training: 2198.3 seconds; peak MLX allocated memory 5.16 GB (excludes other applications and some OS allocations); 57 optimizer updates over three epochs.
+Training: 875.6 seconds; peak MLX allocated memory 5.16 GB (excludes other applications and some OS allocations); 57 optimizer updates over three epochs.
 
 Longest training sequence: 302 tokens; configured maximum: 1024. The measured memory figure applies to this dataset, not a full-length stress test.
 
