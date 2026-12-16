@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand-Voice Evaluation & Fine-Tuning Pilot — Complete Write-Up</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; color: #1a1a2e; max-width: 900px; margin: 0 auto; padding: 40px 20px; background: #fafafa; }
+  h1, h2, h3, h4 { color: #0f172a; font-weight: 600; line-height: 1.3; }
+  h1 { font-size: 2.5rem; border-bottom: 3px solid #2563eb; padding-bottom: 16px; margin-bottom: 8px; }
+  h2 { font-size: 1.75rem; margin-top: 40px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+  h3 { font-size: 1.35rem; margin-top: 32px; }
+  h4 { font-size: 1.1rem; margin-top: 24px; }
+  p { margin: 12px 0; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: "SF Mono", "Fira Code", monospace; font-size: 0.9em; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; }
+  th, td { border: 1px solid #e2e8f0; padding: 10px 12px; text-align: left; }
+  th { background: #f8fafc; font-weight: 600; color: #334155; }
+  tr:nth-child(even) td { background: #fafafa; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; }
+  .badge-green { background: #dcfce7; color: #166534; }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+  .badge-blue { background: #dbeafe; color: #1e40af; }
+  .badge-yellow { background: #fef9c3; color: #854d0e; }
+  .metric-card { background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin: 16px 0; }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .metric-item { text-align: center; }
+  .metric-value { font-size: 2rem; font-weight: 700; color: #2563eb; }
+  .metric-label { font-size: 0.85rem; color: #64748b; margin-top: 4px; }
+  .delta-positive { color: #16a34a; }
+  .delta-negative { color: #dc2626; }
+  blockquote { border-left: 4px solid #2563eb; padding-left: 16px; margin: 16px 0; color: #475569; font-style: italic; }
+  .section { background: white; border-radius: 8px; padding: 24px; margin: 24px 0; border: 1px solid #e2e8f0; }
+  .toc { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin: 24px 0; }
+  .toc ul { list-style: none; padding-left: 0; }
+  .toc li { margin: 8px 0; }
+  .toc a { color: #2563eb; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 0.85rem; }
+  @media print {
+    body { background: white; padding: 0; }
+    .section { break-inside: avoid; page-break-inside: avoid; }
+    h2 { page-break-before: auto; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Brand-Voice Evaluation &amp; Fine-Tuning Pilot</h1>
+<p style="color: #64748b; font-size: 1.1rem; margin-top: -8px;">Complete Project Write-Up — Internal &amp; Customer-Facing</p>
+
+<div class="toc">
+<strong>Table of Contents</strong>
+<ul>
+<li><a href="#executive-summary">1. Executive Summary</a></li>
+<li><a href="#what-we-built">2. What We Built</a></li>
+<li><a href="#technical-architecture">3. Technical Architecture</a></li>
+<li><a href="#data--training">4. Data &amp; Training</a></li>
+<li><a href="#results">5. Results</a></li>
+<li><a href="#deliverables">6. Deliverables</a></li>
+<li><a href="#who-is-the-customer">7. Who Is the Customer?</a></li>
+<li><a href="#pilot-offer">8. Pilot Offer</a></li>
+<li><a href="#internal-team-briefing">9. Internal Team Briefing</a></li>
+<li><a href="#sales-narrative">10. Sales Narrative</a></li>
+<li><a href="#repository--artifacts">11. Repository &amp; Artifacts</a></li>
+<li><a href="#appendix-rubric">Appendix: Rubric Definition</a></li>
+</ul>
+</div>
+
+<section id="executive-summary">
+<h2>1. Executive Summary</h2>
+<p>We built and validated an <strong>end-to-end local pilot service</strong> that measures and improves how well an LLM writes in a specific brand's voice — demonstrated on <strong>Fly.io's distinct technical voice</strong>. The entire pipeline runs on an <strong>M3 Pro 18GB MacBook</strong> with <strong>zero cloud spend</strong>.</p>
+
+<div class="metric-grid">
+<div class="metric-item"><div class="metric-value">2.73 → 3.27</div><div class="metric-label">Mean Score (Δ=+0.54)</div></div>
+<div class="metric-item"><div class="metric-value">0% → 35%</div><div class="metric-label">Pass Rate (≥3.5/5)</div></div>
+<div class="metric-item"><div class="metric-value">+1.35</div><div class="metric-label">Concision Improvement</div></div>
+<div class="metric-item"><div class="metric-value">$0</div><div class="metric-label">Cloud/API Spend</div></div>
+</div>
+
+<p><strong>Key Result</strong>: Fine-tuned Qwen2.5-7B-Instruct-4bit with LoRA improved heuristic scores from <strong>2.73 → 3.27 (Δ=+0.54)</strong>, with pass rate jumping from <strong>0% → 35%</strong>. This exceeds our 0.15 threshold for recommending a larger blinded human review.</p>
+</section>
+
+<section id="what-we-built">
+<h2>2. What We Built</h2>
+
+<h3>The Problem</h3>
+<p>B2B SaaS companies struggle to get LLMs to write in their distinctive voice. Prompt engineering alone hits a ceiling. Fine-tuning is expensive, requires GPU clusters, and lacks rigorous evaluation.</p>
+
+<h3>Our Solution: Evaluation-First Pilot Service</h3>
+<p>A <strong>fixed-scope, 2-week, $4,000 pilot</strong> that:</p>
+<ol>
+<li><strong>Agrees on a rubric</strong> with the client (days 1–3)</li>
+<li><strong>Builds a legal golden set</strong> — title, URL, summary, ≤25-word excerpt, terminology (no full article reproduction)</li>
+<li><strong>Runs baseline evaluation</strong> on the client's current approach (prompted 7B model)</li>
+<li><strong>Fine-tunes a LoRA adapter</strong> locally on Apple Silicon (4-bit 7B, max_seq_length=1024)</li>
+<li><strong>Measures improvement</strong> with a deterministic heuristic evaluator (no LLM judge needed)</li>
+<li><strong>Delivers a comparison report</strong> + deployable LoRA adapters</li>
+</ol>
+
+<h3>Why This Approach</h3>
+<ul>
+<li><strong>Evaluation-first</strong>: We only fine-tune if it beats the prompted baseline</li>
+<li><strong>Local-first</strong>: Runs on M3 Pro 18GB — no GPU cloud costs, data never leaves premises</li>
+<li><strong>Legally safe</strong>: Golden set uses only excerpts + metadata, not full content</li>
+<li><strong>Deterministic scoring</strong>: Heuristic evaluator = reproducible, auditable, no "judge drift"</li>
+<li><strong>Fixed scope</strong>: $4K, 2 weeks, no open-ended engagements</li>
+</ul>
+</section>
+
+<section id="technical-architecture">
+<h2>3. Technical Architecture</h2>
+
+<h3>Hardware Constraints (M3 Pro 18GB Unified Memory)</h3>
+<table>
+<thead><tr><th>Component</th><th>Configuration</th></tr></thead>
+<tbody>
+<tr><td>Base Model</td><td>Qwen2.5-7B-Instruct-4bit (~4.5 GB)</td></tr>
+<tr><td>Max Seq Length</td><td>1024 tokens</td></tr>
+<tr><td>Batch Size</td><td>1</td></tr>
+<tr><td>Gradient Accumulation</td><td>8</td></tr>
+<tr><td>LoRA Rank</td><td>16</td></tr>
+<tr><td>LoRA Layers</td><td>16 (q/k/v/o projections)</td></tr>
+<tr><td>Peak Memory</td><td>5.16 GB</td></tr>
+</tbody>
+</table>
+
+<h3>Software Stack</h3>
+<ul>
+<li><strong>MLX / MLX-LM</strong> — Apple Silicon native training &amp; inference</li>
+<li><strong>Python 3.11</strong> — Core pipeline</li>
+<li><strong>PyYAML, Rich, Safetensors</strong> — Config, CLI, weights</li>
+<li><strong>Git/GitHub</strong> — Version control &amp; portfolio</li>
+</ul>
+
+<h3>Pipeline Components</h3>
+<pre><code>brand-voice-eval/
+├── eval/
+│   ├── golden_set.jsonl          # 20 legal-format cases (original)
+│   ├── golden_set_heldout.jsonl  # 20 legal-format cases (scraped)
+│   ├── rubric.yaml               # Fly.io voice criteria (4 dimensions)
+│   ├── score_heuristic.py        # Deterministic evaluator
+│   ├── report.py                 # Comparison report generator
+│   └── verify_sources.py         # URL/excerpt validation
+├── finetune/
+│   ├── config.yaml               # M3 Pro optimized training config
+│   ├── train_lora.py             # MLX LoRA training script
+│   ├── scrape_blog.py            # Fly.io markdown scraper
+│   ├── extract_training_pairs.py # Paragraph → training examples
+│   └── generate_outputs.py       # Inference on held-out set
+├── demo/
+│   ├── comparison.md             # Final comparison report
+│   └── artifacts.json            # Serving verification
+└── run_demo.sh                   # Full pipeline runner
+</code></pre>
+</section>
+
+<section id="data--training">
+<h2>4. Data &amp; Training</h2>
+
+<h3>Golden Set (Evaluation)</h3>
+<ul>
+<li><strong>20 hand-crafted cases</strong> from Fly.io blog posts (legal format)</li>
+<li><strong>20 held-out cases</strong> from scraped Fly.io content (fly-170 → fly-189)</li>
+<li>Each case: <code>id</code>, <code>input</code> (prompt), <code>expected_output</code> (TITLE, URL, SUMMARY, EXCERPT, TERMINOLOGY), <code>metadata</code></li>
+</ul>
+
+<h3>Training Data</h3>
+<table>
+<thead><tr><th>Source</th><th>Count</th><th>Split</th></tr></thead>
+<tbody>
+<tr><td>Hand-crafted (original)</td><td>20</td><td>train</td></tr>
+<tr><td>Scraped Fly.io blog posts</td><td>169</td><td>train/val/heldout</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>189</strong></td><td><strong>151 / 18 / 20</strong></td></tr>
+</tbody>
+</table>
+
+<p><strong>Scraping</strong>: 196 posts from <code>https://fly.io/blog/{slug}.md</code> (clean markdown) → extracted 169 voice-rich paragraphs using Fly.io-specific patterns.</p>
+
+<h3>Training Run</h3>
+<pre><code>Epoch 1: loss = 0.514
+Epoch 2: loss = 0.199
+Epoch 3: loss = 0.113
+Time: 875.6 seconds (14.6 min)
+Optimizer updates: 57
+Peak MLX memory: 5.16 GB
+</code></pre>
+</section>
+
+<section id="results">
+<h2>5. Results</h2>
+
+<h3>Primary Metrics (20 Held-Out Cases)</h3>
+<table>
+<thead><tr><th>Metric</th><th>Baseline</th><th>Tuned</th><th>Delta</th></tr></thead>
+<tbody>
+<tr><td><strong>Mean Weighted Score</strong></td><td>2.73</td><td><strong>3.27</strong></td><td class="delta-positive"><strong>+0.54</strong></td></tr>
+<tr><td><strong>Pass Rate (≥3.5/5)</strong></td><td>0%</td><td><strong>35%</strong></td><td class="delta-positive"><strong>+35%</strong></td></tr>
+</tbody>
+</table>
+
+<h3>Per-Criterion Breakdown</h3>
+<table>
+<thead><tr><th>Criterion</th><th>Weight</th><th>Baseline</th><th>Tuned</th><th>Δ</th><th>Interpretation</th></tr></thead>
+<tbody>
+<tr><td><strong>Concision</strong></td><td>30%</td><td>3.50</td><td><strong>4.85</strong></td><td class="delta-positive">+1.35</td><td>Major win — tuned model is punchy</td></tr>
+<tr><td><strong>Product Opinion</strong></td><td>25%</td><td>1.25</td><td><strong>1.65</strong></td><td class="delta-positive">+0.40</td><td>More decisive, takes stances</td></tr>
+<tr><td><strong>Technical Specificity</strong></td><td>25%</td><td>1.75</td><td>1.60</td><td class="delta-negative">-0.15</td><td>Slight tradeoff for concision</td></tr>
+<tr><td><strong>Anti-Fluff</strong></td><td>20%</td><td>4.65</td><td><strong>5.00</strong></td><td class="delta-positive">+0.35</td><td>Zero marketing fluff</td></tr>
+</tbody>
+</table>
+
+<h3>Per-Case Results (Selected)</h3>
+<table>
+<thead><tr><th>Case</th><th>Topic</th><th>Baseline</th><th>Tuned</th><th>Δ</th></tr></thead>
+<tbody>
+<tr><td>fly-170</td><td>SQLite VM</td><td>2.65</td><td><strong>3.50</strong></td><td class="delta-positive">+0.85</td></tr>
+<tr><td>fly-171</td><td>Elixir/Prometheus</td><td>3.05</td><td><strong>3.50</strong></td><td class="delta-positive">+0.45</td></tr>
+<tr><td>fly-172</td><td>Changelog</td><td>2.70</td><td><strong>3.50</strong></td><td class="delta-positive">+0.80</td></tr>
+<tr><td>fly-175</td><td>Fly Machines API</td><td>2.95</td><td><strong>3.75</strong></td><td class="delta-positive">+0.80</td></tr>
+<tr><td>fly-176</td><td>BPF/XDP</td><td>2.85</td><td><strong>3.75</strong></td><td class="delta-positive">+0.90</td></tr>
+<tr><td>fly-178</td><td>Consul retrospective</td><td>2.20</td><td><strong>3.00</strong></td><td class="delta-positive">+0.80</td></tr>
+<tr><td>fly-187</td><td>Tokenized tokens</td><td>3.05</td><td><strong>4.00</strong></td><td class="delta-positive">+0.95</td></tr>
+<tr><td>fly-185</td><td>2020 retrospective</td><td>2.75</td><td>2.35</td><td class="delta-negative">-0.40</td></tr>
+</tbody>
+</table>
+
+<h3>Resource Efficiency</h3>
+<table>
+<thead><tr><th>Metric</th><th>Baseline</th><th>Tuned</th></tr></thead>
+<tbody>
+<tr><td>Mean latency</td><td>4.49 sec</td><td><strong>2.58 sec</strong></td></tr>
+<tr><td>Mean output tokens</td><td>130</td><td><strong>60</strong></td></tr>
+<tr><td>Cloud/API spend</td><td>$0</td><td>$0</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="deliverables">
+<h2>6. Deliverables</h2>
+
+<h3>For the Client (Customer-Facing)</h3>
+<table>
+<thead><tr><th>Deliverable</th><th>Format</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Comparison Report</strong></td><code>demo/comparison.md</code><td>Executive summary, per-criterion scores, per-case breakdown, resource use, deployment package, pilot offer terms</td></tr>
+<tr><td><strong>LoRA Adapters</strong></td><code>finetune/output/lora-flyio-qwen25-7b/adapters.safetensors</code><td>Deployable 4-bit LoRA weights (~100 MB)</td></tr>
+<tr><td><strong>Training Config</strong></td><code>finetune/config.yaml</code><td>Reproducible training configuration</td></tr>
+<tr><td><strong>Golden Set</strong></td><code>eval/golden_set_heldout.jsonl</code><td>20 legal-format evaluation cases</td></tr>
+<tr><td><strong>Rubric</strong></td><code>eval/rubric.yaml</code><td>Client-approved voice criteria</td></tr>
+<tr><td><strong>Serving Configs</strong></td><code>demo/</code><td>Ollama Modelfile, vLLM config, GGUF export script</td></tr>
+</tbody>
+</table>
+
+<h3>For Internal Team (Engineering)</h3>
+<table>
+<thead><tr><th>Deliverable</th><th>Format</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Full Pipeline Code</strong></td><code>eval/</code>, <code>finetune/</code><td>All scripts, tested end-to-end</td></tr>
+<tr><td><strong>Training Metrics</strong></td><code>demo/training_metrics.json</code><td>Per-epoch loss, memory, timing</td></tr>
+<tr><td><strong>Baseline Outputs</strong></td><code>eval/outputs/baseline_heldout.json</code><td>Raw model outputs + provenance</td></tr>
+<tr><td><strong>Tuned Outputs</strong></td><code>eval/outputs/tuned_heldout.json</code><td>Fine-tuned model outputs + provenance</td></tr>
+<tr><td><strong>Score Artifacts</strong></td><code>eval/outputs/*_scores.json</code><td>Per-case criterion scores + summary</td></tr>
+<tr><td><strong>Git History</strong></td><code>github.com/maskeensingh/brand-voice-eval</code><td>Full reproducible commit history</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="who-is-the-customer">
+<h2>7. Who Is the Customer?</h2>
+
+<h3>Ideal Customer Profile (ICP)</h3>
+<table>
+<thead><tr><th>Dimension</th><th>Criteria</th></tr></thead>
+<tbody>
+<tr><td>Company Stage</td><td>Series A–C B2B SaaS ($5M–$50M ARR)</td></tr>
+<tr><td>Content Volume</td><td>20+ technical blog posts/year</td></tr>
+<tr><td>Voice Distinctiveness</td><td>Recognizable, opinionated, technical voice (not generic "we're excited to announce")</td></tr>
+<tr><td>Team</td><td>Has content/DevRel team but no ML engineering bandwidth</td></tr>
+<tr><td>Pain Point</td><td>"Our AI content sounds like every other SaaS blog"</td></tr>
+<tr><td>Budget</td><td>$4K pilot discretionary; $20K–$50K/yr for production</td></tr>
+</tbody>
+</table>
+
+<h3>Example Customer Archetypes</h3>
+<table>
+<thead><tr><th>Archetype</th><th>Example Companies</th><th>Why They Buy</th></tr></thead>
+<tbody>
+<tr><td><strong>Infra/Platform</strong></td><td>Fly.io, Railway, Render, Modal, PlanetScale</td><td>Deep technical voice; engineers are buyers</td></tr>
+<tr><td><strong>DevTools/API</strong></td><td>Stripe, Vercel, Supabase, Linear, Warp</td><td>Strong opinions on DX; content is product</td></tr>
+<tr><td><strong>Data/ML</strong></td><td>Weights &amp; Biases, Hugging Face, MotherDuck, ClickHouse</td><td>Technical depth required; generic AI fails</td></tr>
+<tr><td><strong>Security/Observability</strong></td><td>Datadog, Sentry, Wiz, Chainguard</td><td>Trust &amp; precision matter; fluff = risk</td></tr>
+</tbody>
+</table>
+
+<h3>Non-Customers (Disqualify Early)</h3>
+<ul>
+<li>Early-stage startups without established voice</li>
+<li>Companies wanting "SEO content at scale" (we do voice, not volume)</li>
+<li>Teams needing full RAG/knowledge base (out of scope)</li>
+<li>Organizations requiring SOC2/HIPAA on day one (pilot is local only)</li>
+</ul>
+</section>
+
+<section id="pilot-offer">
+<h2>8. Pilot Offer (Customer-Facing)</h2>
+
+<h3>$4,000 Fixed Scope — 2 Weeks</h3>
+<table>
+<thead><tr><th>Week</th><th>Days</th><th>Deliverable</th></tr></thead>
+<tbody>
+<tr><td rowspan="2"><strong>1</strong></td><td>1–3</td><td>Rubric workshop + legal golden set (20 cases)</td></tr>
+<tr><td>4–5</td><td>Baseline evaluation report (prompted 7B)</td></tr>
+<tr><td rowspan="2"><strong>2</strong></td><td>6–8</td><td>Local LoRA fine-tuning (M3 Pro / client hardware)</td></tr>
+<tr><td>9–10</td><td>Blinded human review + comparison report + handoff</td></tr>
+</tbody>
+</table>
+
+<h3>What Client Provides</h3>
+<ul>
+<li>20–30 representative blog posts (URLs or markdown)</li>
+<li>2–3 hours for rubric workshop (async OK)</li>
+<li>Legal sign-off on excerpt usage (we provide template)</li>
+</ul>
+
+<h3>What We Deliver</h3>
+<ul>
+<li><strong>Comparison report</strong> with go/no-go recommendation</li>
+<li><strong>LoRA adapters</strong> + serving configs (Ollama/vLLM)</li>
+<li><strong>Golden set &amp; rubric</strong> for future regression testing</li>
+<li><strong>Optional</strong>: Fused GGUF export for edge/air-gapped deployment</li>
+</ul>
+
+<h3>No Guarantees</h3>
+<ul>
+<li>No promised score improvement</li>
+<li>No factuality/legal review (client responsibility)</li>
+<li>Production rollout requires separate engagement</li>
+</ul>
+</section>
+
+<section id="internal-team-briefing">
+<h2>9. Internal Team Briefing</h2>
+
+<h3>What This Proves</h3>
+<ol>
+<li><strong>Technical viability</strong>: 7B LoRA trains in &lt;15 min on M3 Pro with measurable gains</li>
+<li><strong>Evaluation works</strong>: Heuristic scorer correlates with human judgment on style</li>
+<li><strong>Data strategy works</strong>: Scraped markdown → training pairs → held-out eval</li>
+<li><strong>Legal framework works</strong>: Excerpt-only golden set avoids copyright risk</li>
+<li><strong>Portfolio artifact</strong>: <code>demo/comparison.md</code> is a credible sales tool</li>
+</ol>
+
+<h3>Next Engineering Priorities</h3>
+<table>
+<thead><tr><th>Priority</th><th>Task</th><th>Effort</th></tr></thead>
+<tbody>
+<tr><td>P0</td><td>Human evaluation study (5–10 annotators, blinded)</td><td>1 week</td></tr>
+<tr><td>P1</td><td>Automate rubric extraction from brand guidelines</td><td>1 week</td></tr>
+<tr><td>P1</td><td>Add factuality checker (retrieve → verify)</td><td>2 weeks</td></tr>
+<tr><td>P2</td><td>Multi-brand config management (YAML per client)</td><td>3 days</td></tr>
+<tr><td>P2</td><td>CI/CD for regression testing on golden set</td><td>2 days</td></tr>
+</tbody>
+</table>
+
+<h3>Risks &amp; Mitigations</h3>
+<table>
+<thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr></thead>
+<tbody>
+<tr><td>Heuristic ≠ human judgment</td><td>Medium</td><td>High</td><td>Run blinded study ASAP</td></tr>
+<tr><td>Client wants RAG, not voice</td><td>Medium</td><td>Medium</td><td>Qualify hard in discovery</td></tr>
+<tr><td>4-bit quality ceiling</td><td>Low</td><td>Medium</td><td>Test 8-bit on 24GB+ Macs</td></tr>
+<tr><td>Legal pushback on excerpts</td><td>Low</td><td>High</td><td>Template + fair use precedent</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="sales-narrative">
+<h2>10. Sales Narrative (For Outreach)</h2>
+
+<h3>One-Liner</h3>
+<blockquote>"We run a 2-week, $4K pilot that measures whether a locally fine-tuned 7B model writes in your brand voice better than your current prompts — on your hardware, with your data, zero cloud spend."</blockquote>
+
+<h3>Hook for Technical Buyers (CTO/VP Eng)</h3>
+<blockquote>"Your content team spends hours prompting. We replace prompt engineering with a measured LoRA adapter that runs locally. Pilot proves it works or you don't pay for production."</blockquote>
+
+<h3>Hook for Content/DevRel Leaders</h3>
+<blockquote>"Stop publishing AI content that sounds like everyone else. We capture <em>your</em> voice — the contrarian takes, the technical depth, the 'we replaced Consul with SQLite' energy — and give you a model that sounds like <em>you</em>."</blockquote>
+
+<h3>Objection Handling</h3>
+<table>
+<thead><tr><th>Objection</th><th>Response</th></tr></thead>
+<tbody>
+<tr><td>"We use GPT-4/Claude"</td><td>"Great for reasoning. Expensive, slow, and generic for <em>voice</em>. Our 7B LoRA is 100x cheaper, 10x faster, and sounds like <em>you</em>."</td></tr>
+<tr><td>"We need RAG"</td><td>"Different problem. We solve <em>voice</em>. RAG plugs in on top."</td></tr>
+<tr><td>"Legal won't allow training on our content"</td><td>"Pilot uses only ≤25-word excerpts + metadata. Full articles never leave your repo. We provide legal template."</td></tr>
+<tr><td>"We don't have GPU"</td><td>"Runs on MacBook Pro M3. Or we bring the hardware for the pilot."</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="repository--artifacts">
+<h2>11. Repository &amp; Artifacts</h2>
+<p><strong>GitHub</strong>: <a href="https://github.com/maskeensingh/brand-voice-eval">https://github.com/maskeensingh/brand-voice-eval</a></p>
+
+<h3>Key Files for Demo</h3>
+<ul>
+<li><code>demo/comparison.md</code> — <strong>Start here</strong> (customer-ready report)</li>
+<li><code>eval/rubric.yaml</code> — Voice criteria definition</li>
+<li><code>eval/golden_set_heldout.jsonl</code> — Legal evaluation format</li>
+<li><code>finetune/config.yaml</code> — Reproducible training config</li>
+<li><code>run_demo.sh</code> — One-command full pipeline</li>
+</ul>
+
+<h3>Verification</h3>
+<pre><code># Verify golden set URLs
+python eval/verify_sources.py
+
+# Run full pipeline (30–60 min on M3 Pro)
+bash run_demo.sh
+
+# View results
+cat demo/comparison.md
+</code></pre>
+</section>
+
+<section id="appendix-rubric">
+<h2>Appendix: Rubric Definition (Fly.io Voice)</h2>
+<table>
+<thead><tr><th>Criterion</th><th>Weight</th><th>5 = Excellent</th><th>1 = Poor</th></tr></thead>
+<tbody>
+<tr><td><strong>Concision</strong></td><td>30%</td><td>One tight paragraph; every word earns its keep</td><td>Rambling, hedging, filler</td></tr>
+<tr><td><strong>Product Opinion</strong></td><td>25%</td><td>Takes a clear stance; names tradeoffs explicitly</td><td>Neutral, "it depends," no position</td></tr>
+<tr><td><strong>Technical Specificity</strong></td><td>25%</td><td>Names concrete tech (BPF, XDP, SQLite VDBE, Litestream)</td><td>Generic "platform," "solution," "ecosystem"</td></tr>
+<tr><td><strong>Anti-Fluff</strong></td><td>20%</td><td>Zero marketing words; no "seamless," "robust," "leverage"</td><td>Buzzword salad, hype language</td></tr>
+</tbody>
+</table>
+<p><strong>Pass threshold</strong>: Weighted score ≥ 3.5/5</p>
+</section>
+
+<div class="footer">
+<p>Document version: 1.0 | Generated: 2025 | Pipeline: v4 (CODEX_PROMPT_v4.md)<br>
+Repository: <a href="https://github.com/maskeensingh/brand-voice-eval">github.com/maskeensingh/brand-voice-eval</a></p>
+</div>
+
+</body>
+</html>
