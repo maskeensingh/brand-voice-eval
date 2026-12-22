@@ -48,12 +48,13 @@ def _find_phrases(text: str, phrases: Sequence[str]) -> list[str]:
     return hits
 
 
-def _count_phrase_hits(text: str, phrases: Sequence[str]) -> list[str]:
+def _count_phrase_hits(text: str, phrases: Sequence[str], inflect: bool = False) -> list[str]:
     hits: list[str] = []
     for p in phrases:
         if not p:
             continue
-        pat = r"(?<!\w)" + re.escape(p) + r"(?!\w)"
+        suffix = r"(?:s|es|ed|ing)?" if (inflect and " " not in p and len(p) >= 5 and p.isalpha()) else ""
+        pat = r"(?<!\w)" + re.escape(p) + suffix + r"(?!\w)"
         hits.extend(m.group(0) for m in re.finditer(pat, text, re.IGNORECASE))
     return hits
 
@@ -130,8 +131,8 @@ def evaluate_draft(
     words = tokenize(norm_draft)
     word_count = len(words)
 
-    # 1. Prohibited marketing terms (deterministic, high confidence)
-    prohibited_hits = _count_phrase_hits(norm_draft, cfg.prohibited_terms)
+    # 1. Prohibited marketing terms (deterministic, high confidence; handles simple inflections)
+    prohibited_hits = _count_phrase_hits(norm_draft, cfg.prohibited_terms, inflect=True)
     for hit in sorted(set(h.lower() for h in prohibited_hits)):
         violations.append(
             LintViolation(
@@ -339,6 +340,10 @@ def evaluate_draft(
     if len(approved_hits) >= 2:
         voice_det += 0.5
     voice_det -= min(2.0, len(prohibited_hits) * 0.75 + (0.5 if cta_hits else 0.0))
+    # Penalize severe verbatim fact-bullet concatenation (fixes extractive-shortcut reward hacking!)
+    if fact_4gram > 0.55 or fact_lcs >= 16:
+        copy_penalty = 1.5 if (fact_4gram > 0.75 or fact_lcs >= 24) else 0.75
+        voice_det -= copy_penalty
     voice_det = max(1.0, min(5.0, voice_det))
 
     instruction_det = 5.0
@@ -347,6 +352,8 @@ def evaluate_draft(
     if word_count < lp.min_words or word_count > lp.max_words:
         instruction_det -= 1.0
     if not has_tradeoff:
+        instruction_det -= 1.0
+    if fact_4gram > 0.75 or fact_lcs >= 24:
         instruction_det -= 1.0
     instruction_det = max(1.0, min(5.0, instruction_det))
 

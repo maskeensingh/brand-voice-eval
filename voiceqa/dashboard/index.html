@@ -26,6 +26,7 @@
     <nav class="tabs" aria-label="Dashboard sections">
       <button class="tab active" data-tab="linter" type="button">Linter</button>
       <button class="tab" data-tab="benchmarks" type="button">Benchmarks</button>
+      <button class="tab" data-tab="review" type="button">Blind Review</button>
       <button class="tab" data-tab="history" type="button">History</button>
       <button class="tab" data-tab="config" type="button">Brand Config</button>
     </nav>
@@ -36,7 +37,13 @@
         <div class="card">
           <div class="card-header">
             <h2>Draft &amp; Supporting Facts</h2>
-            <button id="load-sample-btn" class="btn btn-secondary" type="button">Load sample draft</button>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <label class="btn btn-secondary" style="cursor:pointer;">
+                Upload .md
+                <input id="md-upload-input" type="file" accept=".md,.markdown,.txt" hidden />
+              </label>
+              <button id="load-sample-btn" class="btn btn-secondary" type="button">Load sample draft</button>
+            </div>
           </div>
           <form id="lint-form">
             <div class="field">
@@ -131,6 +138,33 @@
           <button id="refresh-benchmarks" class="btn btn-secondary" type="button">Refresh</button>
         </div>
         <div id="benchmarks-container"></div>
+      </div>
+      <div class="card compare-card">
+        <div class="card-header">
+          <h2>Real-World QA Stress Test (36 Independent Cases)</h2>
+          <span class="meta-text">Precision / Recall / FPR / FNR across 6 B2B SaaS formats</span>
+        </div>
+        <div id="stress-test-container"></div>
+      </div>
+    </section>
+
+    <!-- BLIND REVIEW TAB -->
+    <section id="tab-review" class="tab-panel" hidden>
+      <div class="card">
+        <div class="card-header">
+          <h2>Blind Multi-Reviewer Calibration</h2>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <label for="rater-id-input" class="sr-only">Reviewer ID</label>
+            <input id="rater-id-input" type="text" placeholder="Reviewer ID (e.g. alice)" style="width:190px;" />
+            <button id="refresh-calibration-btn" class="btn btn-secondary" type="button">Calibration Stats</button>
+          </div>
+        </div>
+        <p class="meta-text">
+          Rate anonymized A/B/C drafts strictly against the task and supplied facts.
+          Answer keys remain hidden. No calibration claim is made until n &ge; 10 and QWK &ge; 0.70.
+        </p>
+        <div id="calibration-status-box" class="item-card" style="margin:12px 0;"></div>
+        <div id="review-pack-container"></div>
       </div>
     </section>
 

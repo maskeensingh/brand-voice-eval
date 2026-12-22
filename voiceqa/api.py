@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -9,20 +11,27 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from starlette.middleware import Middleware
 from starlette.middleware.errors import ServerErrorMiddleware
 from starlette.middleware.exceptions import ExceptionMiddleware
 from starlette.types import ASGIApp
 
+from .cli import extract_markdown_sections
 from .config import BRANDS_DIR, list_brands, load_brand, save_brand_config
 from .dataset import validate_dataset
 from .evaluator import evaluate_draft
-from .judge import measure_judge_calibration
+from .judge import (
+    REVIEWER_INSTRUCTIONS,
+    analyze_multi_reviewer_calibration,
+    measure_judge_calibration,
+)
 from .providers import DeterministicRuleRewriter
 from .storage import DEFAULT_DB_PATH, Storage
 
 DASHBOARD_DIR = Path(__file__).resolve().parent / "dashboard"
+ALLOWED_UPLOAD_EXTS = {".md", ".markdown", ".txt"}
+MAX_UPLOAD_BYTES = 512 * 1024  # 512 KB hard cap for local document ingestion
 
 
 class _CompatFastAPI(FastAPI):
@@ -56,13 +65,31 @@ class _CompatFastAPI(FastAPI):
 
 class LintRequest(BaseModel):
     brand: str = "meridian-cloud"
-    draft: str = Field(min_length=1)
-    facts: list[str] = Field(default_factory=list)
-    task: str = "Write clear technical copy matching the brand voice."
-    forbidden_claims: list[str] = Field(default_factory=list)
+    draft: str = Field(min_length=1, max_length=50000)
+    facts: list[str] = Field(default_factory=list, max_length=100)
+    task: str = Field(default="Write clear technical copy matching the brand voice.", max_length=2000)
+    forbidden_claims: list[str] = Field(default_factory=list, max_length=50)
     include_rewrite: bool = True
     save_history: bool = True
-    tenant_id: str = "default"
+    tenant_id: str = Field(default="default", pattern=r"^[a-zA-Z0-9_-]{1,64}$")
+
+
+class UploadDocumentRequest(BaseModel):
+    brand: str = "meridian-cloud"
+    filename: str = Field(min_length=1, max_length=200)
+    content: str = Field(min_length=1, max_length=MAX_UPLOAD_BYTES)
+    facts: list[str] = Field(default_factory=list, max_length=100)
+    tenant_id: str = Field(default="default", pattern=r"^[a-zA-Z0-9_-]{1,64}$")
+
+    @field_validator("filename")
+    @classmethod
+    def check_filename(cls, v: str) -> str:
+        safe = Path(v).name
+        if not safe or safe != Path(safe).name or safe.startswith("."):
+            raise ValueError("Invalid filename.")
+        if Path(safe).suffix.lower() not in ALLOWED_UPLOAD_EXTS:
+            raise ValueError(f"Unsupported file extension; allowed: {sorted(ALLOWED_UPLOAD_EXTS)}")
+        return safe
 
 
 class BrandCreateRequest(BaseModel):
@@ -84,14 +111,16 @@ class BrandCreateRequest(BaseModel):
 
 
 class HumanRatingRequest(BaseModel):
-    benchmark_id: str
-    case_id: str
-    candidate_label: str
-    rater_id: str
+    benchmark_id: str = Field(min_length=1, max_length=120, pattern=r"^[a-zA-Z0-9_-]+$")
+    case_id: str = Field(min_length=1, max_length=64)
+    candidate_label: str = Field(pattern=r"^[A-Z]$")
+    rater_id: str = Field(min_length=1, max_length=64)
     score: int = Field(ge=1, le=5)
+    criterion_scores: dict[str, int] = Field(default_factory=dict)
     factuality_ok: bool = True
-    notes: str = ""
-    tenant_id: str = "default"
+    copied_facts_verbatim: bool = False
+    notes: str = Field(default="", max_length=1000)
+    tenant_id: str = Field(default="default", pattern=r"^[a-zA-Z0-9_-]{1,64}$")
 
 
 class CalibrationRequest(BaseModel):
@@ -245,6 +274,9 @@ def create_app(
 
     @app.post("/api/ratings", status_code=201)
     def submit_human_rating(req: HumanRatingRequest) -> dict[str, Any]:
+        for ck, cv in req.criterion_scores.items():
+            if not (1 <= int(cv) <= 5):
+                raise HTTPException(status_code=400, detail=f"Invalid criterion score for '{ck}': {cv}")
         try:
             rid = store.save_human_rating(
                 benchmark_id=req.benchmark_id,
@@ -252,13 +284,136 @@ def create_app(
                 candidate_label=req.candidate_label,
                 rater_id=req.rater_id,
                 score=req.score,
+                criterion_scores=req.criterion_scores,
                 factuality_ok=req.factuality_ok,
+                copied_facts_verbatim=req.copied_facts_verbatim,
                 notes=req.notes,
                 tenant_id=req.tenant_id,
             )
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         return {"rating_id": rid}
+
+    @app.post("/api/lint/upload")
+    def lint_uploaded_document(req: UploadDocumentRequest) -> dict[str, Any]:
+        """Safely lint an uploaded Markdown or plain-text document section by section."""
+        try:
+            brand = load_brand(req.brand, brands_dir=brands_dir)
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        if len(req.content.encode("utf-8")) > MAX_UPLOAD_BYTES:
+            raise HTTPException(status_code=413, detail="Uploaded document exceeds 512 KB limit.")
+        sections = extract_markdown_sections(req.content)
+        if not sections:
+            raise HTTPException(status_code=400, detail="No substantive prose sections found in document.")
+        results = []
+        blocking_errors = 0
+        warnings = 0
+        for line_no, heading, prose in sections:
+            res = evaluate_draft(
+                brand=brand,
+                draft=prose,
+                facts=req.facts,
+                include_rewrite=False,
+            )
+            high_errs = [v for v in res["violations"] if v["severity"] == "error" and v["confidence"] == "high"]
+            warns = [v for v in res["violations"] if not (v["severity"] == "error" and v["confidence"] == "high")]
+            blocking_errors += len(high_errs)
+            warnings += len(warns)
+            results.append(
+                {
+                    "line": line_no,
+                    "heading": heading,
+                    "overall_score": res["overall_score"],
+                    "voice_score": res["voice_score"],
+                    "factuality_score": res["factuality_score"],
+                    "passed": res["passed"],
+                    "violations": res["violations"],
+                    "factuality": res["factuality"],
+                }
+            )
+        return {
+            "filename": req.filename,
+            "brand": brand.config.slug,
+            "sections_checked": len(results),
+            "blocking_errors": blocking_errors,
+            "warnings": warnings,
+            "passed": blocking_errors == 0,
+            "sections": results,
+        }
+
+    @app.get("/api/review-pack/{benchmark_id}")
+    def get_review_pack(benchmark_id: str) -> dict[str, Any]:
+        """Return anonymized blind packet and rating instructions (NEVER the answer key)."""
+        if not re.fullmatch(r"[a-zA-Z0-9_-]+", benchmark_id):
+            raise HTTPException(status_code=400, detail="Invalid benchmark_id.")
+        pack_path = (
+            Path(__file__).resolve().parents[1]
+            / "eval"
+            / "benchmarks"
+            / benchmark_id
+            / "blind_human_eval_pack.json"
+        )
+        if not pack_path.exists():
+            raise HTTPException(status_code=404, detail=f"Review pack not found for '{benchmark_id}'.")
+        packets = json.loads(pack_path.read_text(encoding="utf-8"))
+        return {
+            "benchmark_id": benchmark_id,
+            "instructions": REVIEWER_INSTRUCTIONS,
+            "packets": packets,
+            "note": "Candidates A/B/C are randomly shuffled and blinded. Answer key is withheld.",
+        }
+
+    @app.get("/api/calibration/{benchmark_id}")
+    def get_calibration_report(
+        benchmark_id: str,
+        unblind: bool = Query(default=False),
+        threshold: float = Query(default=0.70, ge=0.0, le=1.0),
+        tenant_id: str = Query(default="default"),
+    ) -> dict[str, Any]:
+        if not re.fullmatch(r"[a-zA-Z0-9_-]+", benchmark_id):
+            raise HTTPException(status_code=400, detail="Invalid benchmark_id.")
+        ratings = store.list_human_ratings(benchmark_id=benchmark_id, tenant_id=tenant_id)
+        bench_dir = Path(__file__).resolve().parents[1] / "eval" / "benchmarks" / benchmark_id
+        key_path = bench_dir / "blind_human_eval_key.json"
+        answer_key = json.loads(key_path.read_text(encoding="utf-8")) if key_path.exists() else None
+        judge_by_item: dict[tuple[str, str], dict[str, int]] = {}
+        if answer_key and bench_dir.exists():
+            # Map judge scores back onto blinded (case_id, label) pairs
+            cond_eval: dict[str, dict[str, dict[str, Any]]] = {}
+            for cond_file in bench_dir.glob("*_evaluated.json"):
+                cond_name = cond_file.name.replace("_evaluated.json", "")
+                cond_eval[cond_name] = {
+                    r["id"]: r["eval"].get("judge") or {}
+                    for r in json.loads(cond_file.read_text(encoding="utf-8"))
+                }
+            for cid, lmap in answer_key.items():
+                for label, cond_name in lmap.items():
+                    j = cond_eval.get(cond_name, {}).get(cid) or {}
+                    if "weighted_score" in j:
+                        entry = {"overall": j["weighted_score"]}
+                        for ck, cv in (j.get("scores") or {}).items():
+                            entry[ck] = int(cv)
+                        judge_by_item[(cid, label)] = entry
+        return analyze_multi_reviewer_calibration(
+            ratings=ratings,
+            judge_by_item=judge_by_item or None,
+            answer_key=answer_key if unblind else None,
+            threshold=threshold,
+        )
+
+    @app.get("/api/stress-test")
+    def get_stress_test_report() -> dict[str, Any]:
+        report_path = (
+            Path(__file__).resolve().parents[1]
+            / "eval"
+            / "stress_test"
+            / "results"
+            / "qa_stress_report.json"
+        )
+        if not report_path.exists():
+            raise HTTPException(status_code=404, detail="Stress test report not generated yet.")
+        return json.loads(report_path.read_text(encoding="utf-8"))
 
     @app.post("/api/calibrate")
     def calibrate(req: CalibrationRequest) -> dict[str, Any]:

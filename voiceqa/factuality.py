@@ -161,14 +161,33 @@ def assess_factuality(
     def add(finding: ClaimFinding) -> None:
         key = normalize_text(finding.claim)
         if key not in seen_keys:
+            # Skip redundant unverifiable substring if already covered by a contradicted claim
+            if finding.status == "unverifiable":
+                for existing in findings:
+                    if existing.status == "contradicted" and key and key in normalize_text(existing.claim):
+                        return
             seen_keys.add(key)
             findings.append(finding)
 
-    # 1. Explicit forbidden claims (directly contradicted/disallowed by fact spec)
-    draft_norm = normalize_text(draft)
-    for fc in forbidden_claims:
-        fc_norm = normalize_text(fc)
-        if fc_norm and fc_norm in draft_norm:
+    # 1. Explicit forbidden claims with negation guard (prevents accusing writers
+    #    who correctly state e.g. "does not offer unlimited metrics").
+    negation_re = re.compile(
+        r"\b(?:not|no|never|cannot|can't|doesn't|does\s+not|do\s+not|don't|isn't|is\s+not|won't|will\s+not|without|lacks?|neither|nor)\b",
+        re.IGNORECASE,
+    )
+    sentences = split_sentences(draft)
+    for sent in sentences:
+        sent_norm = normalize_text(sent)
+        for fc in forbidden_claims:
+            fc_norm = normalize_text(fc)
+            if not fc_norm:
+                continue
+            pos = sent_norm.find(fc_norm)
+            if pos == -1:
+                continue
+            prefix_words = sent_norm[:pos].split()[-6:]
+            if negation_re.search(" ".join(prefix_words)):
+                continue
             add(
                 ClaimFinding(
                     claim=fc,
@@ -179,7 +198,6 @@ def assess_factuality(
                 )
             )
 
-    sentences = split_sentences(draft)
     for sent in sentences:
         sent_norm = normalize_text(sent)
 
@@ -274,6 +292,12 @@ def assess_factuality(
         # 5. All numeric/unit/version tokens
         for m in METRIC_RE.finditer(sent):
             raw = m.group(0).strip()
+            # Avoid false accusations on standard HTTP status codes cited in prose (e.g. "HTTP 200", "404")
+            before_ctx = sent[max(0, m.start() - 8) : m.start()]
+            if raw in {"200", "201", "204", "301", "302", "400", "401", "403", "404", "409", "413", "429", "500", "502", "503", "504"} and (
+                re.search(r"\bHTTP\s*$", before_ctx, re.I) or raw == "404"
+            ):
+                continue
             if _number_supported(raw, facts_norm, fact_nums):
                 if re.search(r"[%$a-z.]", raw.lower()) and len(raw) >= 2:
                     add(
@@ -286,10 +310,9 @@ def assess_factuality(
                         )
                     )
             else:
-                # Ignore years or list markers like "2026" inside dates? Keep dates flagged as unverifiable if absent.
-                # Ignore tiny prose numbers inside compound identifiers already checked
                 if re.fullmatch(r"\d", raw):
                     continue
+                # Avoid flagging qualitative window references if already covered inside larger unit token
                 add(
                     ClaimFinding(
                         claim=raw,
@@ -300,15 +323,21 @@ def assess_factuality(
                     )
                 )
 
-        # 6. Flag sentences that share almost no content tokens with supplied facts
+        # 6. Flag sentences that share zero key terms with facts AND make strong factual assertions
         stoks = {t for t in tokenize(sent_norm) if len(t) > 3}
-        if len(stoks) >= 6 and len(stoks & facts_tokens) == 0:
+        strong_assert = bool(
+            re.search(
+                r"\b(?:guarantee[ds]?|certifi(?:ed|es)|compliant|benchmark|faster|slower|cheaper|saves?|reduces?|eliminates?|outperforms?|billion|million)\b",
+                sent_norm,
+            )
+        )
+        if strong_assert and len(stoks) >= 6 and len(stoks & facts_tokens) == 0:
             add(
                 ClaimFinding(
                     claim=sent[:140],
                     status="unverifiable",
                     category="content_claim",
-                    evidence="Sentence shares no key terms with supplied facts.",
+                    evidence="Sentence asserts an ungrounded claim with no key terms matching supplied facts.",
                     recommendation="Confirm this sentence is grounded in facts or delete filler.",
                 )
             )

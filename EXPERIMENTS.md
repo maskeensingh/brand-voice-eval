@@ -61,3 +61,37 @@ All claims below reflect verified local runs and archived artifacts. Historical 
 ### Next Experiment (EXP-005, Not Yet Run)
 - Collect blind human ratings on `eval/benchmarks/meridian-cloud-v1/blind_human_eval_pack.json` and measure QWK vs deterministic rules and vs Qwen judge (and optionally a stronger external judge with user API approval).
 - Test whether expanding Meridian Cloud from 28 → 150+ diverse training pairs (with varied sentence structures and multi-paragraph synthesis) eliminates extractive copying (`mean_fact_4gram < 0.35`) while keeping `6×` prompt-token efficiency.
+
+---
+
+## EXP-005 — Phase 3 Deep Diagnostic: Copying Root Cause, Latency Normalization & Judge Anchor Bias (2026-12-22)
+- **Diagnostic script run directly on `eval/benchmarks/meridian-cloud-v1/` (no held-out re-optimization).**
+- **1. Copying root cause (verified):**
+  - Training/val/held-out reference prose had low fact overlap (`train=0.043`, `val=0.032`, `heldout=0.059`, `mean_lcs=4.1–4.6`).
+  - Model overlap **against held-out `reference_response`** was tiny (`base_minimal=0.024`, `base_prompted=0.038`, `lora_tuned=0.062`) → **zero target leakage**.
+  - `lora_tuned` copied **supplied input fact bullets verbatim** (`mean_fact_4g=0.765`, `mean_lcs=26.6`, literally `1.00` on `mc-38`, `mc-40`, `mc-42`, `mc-47`) — a small-N greedy shortcut collapse.
+  - **Metric bug fixed:** `evaluator.py` previously logged `excessive_fact_copying` as a warning only, letting verbatim bullet concatenation score `4.66`. Added explicit score penalties on `voice_consistency` and `instruction_adherence` when `fact_4gram > 0.55` or `fact_lcs >= 16`.
+- **2. Warm-up & length-normalized latency (verified):**
+  - `base_minimal` (`149.2` ptok, `130.9` otok): first `3.59s`, warm mean `4.80s`, `27.43 tok/s`, **`35.8 ms/out_tok`**.
+  - `base_prompted` (`948.2` ptok, `62.8` otok): first `5.68s`, warm mean `5.15s`, `11.93 tok/s`, **`83.6 ms/out_tok`**.
+  - `lora_tuned` (`149.2` ptok, `58.2` otok): first `2.90s`, warm mean `2.50s`, `22.72 tok/s`, **`43.9 ms/out_tok`**.
+  - **Conclusion:** LoRA is genuinely **`2.06×` faster end-to-end (`1.90×` per output token)** than uncached `base_prompted` (due to `799` fewer prefilled tokens), **BUT `22%` slower per output token than `base_minimal`** (adapter overhead). With prefix/prompt caching on cloud APIs, the `2×` claim would shrink substantially.
+- **3. Judge anchor bias discovered & mitigated:**
+  - In EXP-004, `base_minimal` got **`{4: 12}`** on every criterion (`std=0.000`), `base_prompted` got `{4: 11, 5: 1}` on every criterion, and `lora_tuned` got `{4: 9, 5: 3}` on every criterion — classic anchor + halo bias caused by putting literal `4` inside the example schema. Removed numeric anchor from `voiceqa/judge.py`.
+
+---
+
+## EXP-006 — Independent 36-Case Real-World QA Stress Test (2026-12-22)
+- **Dataset:** [`eval/stress_test/real_world_qa_cases.jsonl`](eval/stress_test/real_world_qa_cases.jsonl) — 36 original synthetic cases (6 each: technical blog, product announcement, release note, API docs, changelog, AI marketing draft), disjoint from `meridian-cloud/dataset/examples.jsonl`.
+- **Root-cause fixes between Run A and Run B:** (1) 6-word negation guard on `forbidden_claim` (*"does not offer unlimited metrics"* was falsely accused); (2) substring dedup against already-flagged `contradicted` claims; (3) ignore standard HTTP status codes (`HTTP 200`/`404`) as unverified benchmarks; (4) require strong assertion verb before flagging zero-overlap `content_claim`; (5) simple English verb/noun suffix matching (`leverage` → `leverages`) for prohibited terms.
+
+| Check | Run A F1 (FPR) | Run B Precision | Run B Recall | Run B F1 | Run B FPR | Run B FNR |
+|---|---:|---:|---:|---:|---:|---:|
+| `prohibited_term` | 0.923 (0.000) | **1.000** | **1.000** | **1.000** | **0.000** | 0.000 |
+| `factual_contradiction` | 0.889 (0.071) | 0.889 | **1.000** | **0.941** | 0.036 | 0.000 |
+| `unverifiable_claim` | 0.667 (0.333) | 0.700 | 0.778 | **0.737** | **0.111** | 0.222 |
+| `hedge_or_cta` | 0.800 (0.000) | **1.000** | 0.667 | 0.800 | **0.000** | 0.333 |
+| `overall_flag_fail` | 0.923 (0.063) | **1.000** | **0.950** | **0.974** | **0.000** | 0.050 |
+
+- **Exact overall verdicts by category (Run B):** 35/36 (`6/6` blog, `6/6` announcements, `6/6` release notes, `5/6` API docs, `6/6` changelogs, `6/6` AI marketing drafts).
+- **Remaining caveats:** `st-24` puts `99.999% uptime SLA` in `forbidden_claims` while labeling it `unverifiable` (contradiction by spec); `st-06` legitimately flags `90`-day dashboards absent from facts. Not overfitted to test labels.

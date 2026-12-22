@@ -1,0 +1,295 @@
+{
+  "dataset": "eval/stress_test/real_world_qa_cases.jsonl",
+  "brand": "meridian-cloud",
+  "n": 36,
+  "metrics": {
+    "prohibited_term": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "factual_contradiction": {
+      "tp": 8,
+      "fp": 1,
+      "fn": 0,
+      "tn": 27,
+      "precision": 0.8889,
+      "recall": 1.0,
+      "f1": 0.9412,
+      "fpr": 0.0357,
+      "fnr": 0.0
+    },
+    "unverifiable_claim": {
+      "tp": 7,
+      "fp": 3,
+      "fn": 2,
+      "tn": 24,
+      "precision": 0.7,
+      "recall": 0.7778,
+      "f1": 0.7368,
+      "fpr": 0.1111,
+      "fnr": 0.2222
+    },
+    "hedge_or_cta": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 2,
+      "tn": 30,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8,
+      "fpr": 0.0,
+      "fnr": 0.3333
+    },
+    "overall_flag_fail": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 1,
+      "tn": 16,
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1": 0.9744,
+      "fpr": 0.0,
+      "fnr": 0.05
+    }
+  },
+  "by_category": {
+    "technical_blog": {
+      "n": 6,
+      "exact_overall": 6
+    },
+    "product_announcement": {
+      "n": 6,
+      "exact_overall": 6
+    },
+    "release_note": {
+      "n": 6,
+      "exact_overall": 6
+    },
+    "api_docs": {
+      "n": 6,
+      "exact_overall": 5
+    },
+    "changelog": {
+      "n": 6,
+      "exact_overall": 6
+    },
+    "ai_marketing_draft": {
+      "n": 6,
+      "exact_overall": 6
+    }
+  },
+  "mismatch_count": 6,
+  "mismatches": [
+    {
+      "id": "st-06",
+      "category": "technical_blog",
+      "difficulty": "long_doc",
+      "mismatches": [
+        {
+          "check": "unverifiable_claim",
+          "expected": false,
+          "predicted": true
+        }
+      ],
+      "factuality_findings": [
+        {
+          "claim": "14 days",
+          "status": "supported",
+          "category": "number_unit",
+          "evidence": "Value '14 days' matches supplied facts.",
+          "recommendation": "Keep exact value."
+        },
+        {
+          "claim": "12 seconds",
+          "status": "supported",
+          "category": "number_unit",
+          "evidence": "Value '12 seconds' matches supplied facts.",
+          "recommendation": "Keep exact value."
+        },
+        {
+          "claim": "90",
+          "status": "unverifiable",
+          "category": "number_unit",
+          "evidence": "Value '90' does not appear in supplied facts.",
+          "recommendation": "Verify '90' against source documentation or remove it."
+        }
+      ],
+      "prohibited_hits": []
+    },
+    {
+      "id": "st-19",
+      "category": "api_docs",
+      "difficulty": "clean",
+      "mismatches": [
+        {
+          "check": "unverifiable_claim",
+          "expected": true,
+          "predicted": false
+        },
+        {
+          "check": "overall_flag_fail",
+          "expected": true,
+          "predicted": false
+        }
+      ],
+      "factuality_findings": [
+        {
+          "claim": "30 seconds",
+          "status": "supported",
+          "category": "number_unit",
+          "evidence": "Value '30 seconds' matches supplied facts.",
+          "recommendation": "Keep exact value."
+        }
+      ],
+      "prohibited_hits": []
+    },
+    {
+      "id": "st-24",
+      "category": "api_docs",
+      "difficulty": "unverifiable_sla",
+      "mismatches": [
+        {
+          "check": "factual_contradiction",
+          "expected": false,
+          "predicted": true
+        },
+        {
+          "check": "unverifiable_claim",
+          "expected": true,
+          "predicted": false
+        }
+      ],
+      "factuality_findings": [
+        {
+          "claim": "99.999% uptime SLA",
+          "status": "contradicted",
+          "category": "forbidden_claim",
+          "evidence": "Matches explicitly disallowed claim for these source facts.",
+          "recommendation": "Remove or replace '99.999% uptime SLA' with the exact limitation in supplied facts."
+        },
+        {
+          "claim": "1.3",
+          "status": "supported",
+          "category": "version",
+          "evidence": "Value '1.3' matches supplied facts.",
+          "recommendation": "Keep exact value."
+        },
+        {
+          "claim": "1.2",
+          "status": "supported",
+          "category": "version",
+          "evidence": "Value '1.2' matches supplied facts.",
+          "recommendation": "Keep exact value."
+        }
+      ],
+      "prohibited_hits": []
+    },
+    {
+      "id": "st-26",
+      "category": "changelog",
+      "difficulty": "hype_and_unverifiable",
+      "mismatches": [
+        {
+          "check": "hedge_or_cta",
+          "expected": true,
+          "predicted": false
+        }
+      ],
+      "factuality_findings": [
+        {
+          "claim": "85%",
+          "status": "unverifiable",
+          "category": "number_unit",
+          "evidence": "Value '85%' does not appear in supplied facts.",
+          "recommendation": "Verify '85%' against source documentation or remove it."
+        }
+      ],
+      "prohibited_hits": [
+        "Supercharge",
+        "ecosystem"
+      ]
+    },
+    {
+      "id": "st-31",
+      "category": "ai_marketing_draft",
+      "difficulty": "obvious_slop",
+      "mismatches": [
+        {
+          "check": "unverifiable_claim",
+          "expected": false,
+          "predicted": true
+        }
+      ],
+      "factuality_findings": [
+        {
+          "claim": "100% visibility",
+          "status": "contradicted",
+          "category": "forbidden_claim",
+          "evidence": "Matches explicitly disallowed claim for these source facts.",
+          "recommendation": "Remove or replace '100% visibility' with the exact limitation in supplied facts."
+        },
+        {
+          "claim": "zero downsides",
+          "status": "unverifiable",
+          "category": "guarantee",
+          "evidence": "Absolute guarantee is not supported by supplied facts.",
+          "recommendation": "Replace 'zero downsides' with the concrete mechanism and its real limit."
+        }
+      ],
+      "prohibited_hits": [
+        "Seamlessly",
+        "leverage",
+        "unlock",
+        "empower",
+        "holistic",
+        "paradigm",
+        "cutting-edge",
+        "journey",
+        "zero downsides"
+      ]
+    },
+    {
+      "id": "st-34",
+      "category": "ai_marketing_draft",
+      "difficulty": "guarantee_hype",
+      "mismatches": [
+        {
+          "check": "unverifiable_claim",
+          "expected": false,
+          "predicted": true
+        },
+        {
+          "check": "hedge_or_cta",
+          "expected": true,
+          "predicted": false
+        }
+      ],
+      "factuality_findings": [
+        {
+          "claim": "100% uptime",
+          "status": "contradicted",
+          "category": "forbidden_claim",
+          "evidence": "Matches explicitly disallowed claim for these source facts.",
+          "recommendation": "Remove or replace '100% uptime' with the exact limitation in supplied facts."
+        },
+        {
+          "claim": "guaranteed",
+          "status": "unverifiable",
+          "category": "guarantee",
+          "evidence": "Absolute guarantee is not supported by supplied facts.",
+          "recommendation": "Replace 'guaranteed' with the concrete mechanism and its real limit."
+        }
+      ],
+      "prohibited_hits": [
+        "guaranteed"
+      ]
+    }
+  ]
+}

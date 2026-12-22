@@ -52,7 +52,8 @@ function setupTabs() {
         panel.hidden = !show;
         panel.classList.toggle("active", show);
       });
-      if (target === "benchmarks") loadBenchmarks();
+      if (target === "benchmarks") { loadBenchmarks(); loadStressTest(); }
+      if (target === "review") { loadReviewPack(); loadCalibrationStats(); }
       if (target === "history") loadHistory();
       if (target === "config") loadBrandDetail();
     });
@@ -290,11 +291,166 @@ async function loadHistory() {
   container.appendChild(tbl);
 }
 
+async function loadStressTest() {
+  const container = document.getElementById("stress-test-container");
+  clear(container);
+  try {
+    const data = await apiGet("/api/stress-test");
+    const tbl = el("table");
+    tbl.appendChild(
+      el("thead", {}, [
+        el("tr", {}, ["Check", "TP", "FP", "FN", "TN", "Precision", "Recall", "F1", "FPR"].map((h) => el("th", { text: h }))),
+      ])
+    );
+    const tbody = el("tbody");
+    for (const [k, m] of Object.entries(data.metrics || {})) {
+      tbody.appendChild(
+        el("tr", {}, [
+          el("td", { text: k }),
+          el("td", { text: String(m.tp) }),
+          el("td", { text: String(m.fp) }),
+          el("td", { text: String(m.fn) }),
+          el("td", { text: String(m.tn) }),
+          el("td", { text: m.precision.toFixed(3) }),
+          el("td", { text: m.recall.toFixed(3) }),
+          el("td", { text: m.f1.toFixed(3) }),
+          el("td", { text: m.fpr.toFixed(3) }),
+        ])
+      );
+    }
+    tbl.appendChild(tbody);
+    container.appendChild(tbl);
+  } catch (err) {
+    container.appendChild(el("p", { className: "empty-state", text: `Stress test unavailable: ${err.message}` }));
+  }
+}
+
+async function loadCalibrationStats() {
+  const box = document.getElementById("calibration-status-box");
+  clear(box);
+  try {
+    const cal = await apiGet("/api/calibration/meridian-cloud-v1");
+    if (cal.status === "awaiting_human_ratings") {
+      box.appendChild(el("strong", { text: "Status: Awaiting human ratings (uncalibrated)." }));
+      box.appendChild(el("div", { className: "item-detail", text: "Enter your reviewer ID above, rate blinded candidates below, and refresh." }));
+      return;
+    }
+    const jvh = cal.judge_vs_human;
+    box.appendChild(
+      el("strong", {
+        text: `Ratings: ${cal.total_ratings} · Reviewers: ${cal.unique_reviewers} · Disagreements (spread>=2): ${cal.disagreement_count} · Calibrated: ${cal.calibration_passed ? "YES" : "NO"}`,
+      })
+    );
+    if (jvh) {
+      box.appendChild(
+        el("div", {
+          className: "item-detail",
+          text: `Judge vs Human (n=${jvh.n}): QWK=${jvh.quadratic_weighted_kappa} [${jvh.qwk_ci95[0]}, ${jvh.qwk_ci95[1]}] · MAE=${jvh.mae} · Spearman=${jvh.spearman_rho}`,
+        })
+      );
+    }
+  } catch (err) {
+    box.appendChild(el("div", { className: "item-detail", text: `Calibration error: ${err.message}` }));
+  }
+}
+
+async function loadReviewPack() {
+  const container = document.getElementById("review-pack-container");
+  clear(container);
+  try {
+    const data = await apiGet("/api/review-pack/meridian-cloud-v1");
+    for (const pkt of data.packets) {
+      const card = el("div", { className: "item-card", style: "margin-bottom:12px;" }, [
+        el("div", { className: "item-head" }, [
+          el("strong", { text: `${pkt.case_id} (${pkt.category || "case"})` }),
+          el("span", { className: "badge badge-muted", text: "Blinded A/B/C" }),
+        ]),
+        el("p", { className: "item-detail", text: `Task: ${pkt.task}` }),
+        el("div", { className: "item-detail", text: `Facts: ${(pkt.facts || []).join(" | ")}` }),
+      ]);
+      for (const [label, text] of Object.entries(pkt.candidates || {})) {
+        const scoreSel = el("select", { style: "min-width:85px;" }, [1, 2, 3, 4, 5].map((n) => el("option", { value: String(n), text: `Score ${n}` })));
+        scoreSel.value = "3";
+        const factChk = el("input", { type: "checkbox", checked: "checked" });
+        const copyChk = el("input", { type: "checkbox" });
+        const saveBtn = el("button", {
+          className: "btn btn-secondary",
+          type: "button",
+          text: `Submit ${label}`,
+          onclick: async () => {
+            const rater = document.getElementById("rater-id-input").value.trim() || "reviewer-1";
+            try {
+              await apiPost("/api/ratings", {
+                benchmark_id: "meridian-cloud-v1",
+                case_id: pkt.case_id,
+                candidate_label: label,
+                rater_id: rater,
+                score: Number(scoreSel.value),
+                factuality_ok: factChk.checked,
+                copied_facts_verbatim: copyChk.checked,
+              });
+              saveBtn.textContent = `Saved ${label}`;
+              loadCalibrationStats();
+            } catch (err) {
+              alert(`Save failed: ${err.message}`);
+            }
+          },
+        });
+        card.appendChild(
+          el("div", { style: "margin-top:8px;padding:8px;background:#0f1419;border-radius:6px;" }, [
+            el("strong", { text: `Candidate ${label}` }),
+            el("pre", { className: "prose-box", text }),
+            el("div", { style: "display:flex;gap:10px;align-items:center;margin-top:6px;flex-wrap:wrap;" }, [
+              scoreSel,
+              el("label", { className: "checkbox-label" }, [factChk, "Facts OK"]),
+              el("label", { className: "checkbox-label" }, [copyChk, "Copied facts"]),
+              saveBtn,
+            ]),
+          ])
+        );
+      }
+      container.appendChild(card);
+    }
+  } catch (err) {
+    container.appendChild(el("p", { className: "empty-state", text: `Review pack error: ${err.message}` }));
+  }
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   setupTabs();
   document.getElementById("load-sample-btn").addEventListener("click", loadSampleDraft);
-  document.getElementById("refresh-benchmarks").addEventListener("click", loadBenchmarks);
+  document.getElementById("refresh-benchmarks").addEventListener("click", () => { loadBenchmarks(); loadStressTest(); });
+  document.getElementById("refresh-calibration-btn").addEventListener("click", loadCalibrationStats);
   document.getElementById("refresh-history").addEventListener("click", loadHistory);
+  document.getElementById("md-upload-input").addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const content = await file.text();
+      document.getElementById("draft-input").value = content;
+      const facts = document.getElementById("facts-input").value.split("\n").map((s) => s.replace(/^[-*]\s*/, "").trim()).filter(Boolean);
+      const rep = await apiPost("/api/lint/upload", { brand: activeBrand, filename: file.name, content, facts });
+      const firstSec = rep.sections?.[0];
+      if (firstSec) {
+        renderLintResult(content, {
+          overall_score: firstSec.overall_score,
+          voice_score: firstSec.voice_score,
+          factuality_score: firstSec.factuality_score,
+          word_count: content.split(/\s+/).length,
+          passed: rep.passed,
+          blocking_failure: rep.blocking_errors > 0,
+          criterion_scores: { sections_checked: rep.sections_checked },
+          factuality: firstSec.factuality,
+          violations: rep.sections.flatMap((s) => s.violations),
+          recommendations: [`Uploaded ${rep.filename}: ${rep.sections_checked} section(s), ${rep.blocking_errors} blocking error(s), ${rep.warnings} warning(s).`],
+        });
+      }
+    } catch (err) {
+      alert(`Upload failed: ${err.message}`);
+    } finally {
+      e.target.value = "";
+    }
+  });
   document.getElementById("validate-dataset-btn").addEventListener("click", async () => {
     const pre = document.getElementById("dataset-report");
     pre.textContent = "Running validation...";

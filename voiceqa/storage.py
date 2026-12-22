@@ -68,12 +68,27 @@ class Storage:
                     candidate_label TEXT NOT NULL,
                     rater_id TEXT NOT NULL,
                     score INTEGER NOT NULL,
+                    criterion_scores_json TEXT NOT NULL DEFAULT '{}',
                     factuality_ok INTEGER NOT NULL,
+                    copied_facts_verbatim INTEGER NOT NULL DEFAULT 0,
                     notes TEXT NOT NULL DEFAULT '',
                     created_at TEXT NOT NULL
                 );
                 """
             )
+            # Safe idempotent migration for pre-existing local DBs
+            cols = {
+                row["name"]
+                for row in conn.execute("PRAGMA table_info(human_ratings)").fetchall()
+            }
+            if "criterion_scores_json" not in cols:
+                conn.execute(
+                    "ALTER TABLE human_ratings ADD COLUMN criterion_scores_json TEXT NOT NULL DEFAULT '{}'"
+                )
+            if "copied_facts_verbatim" not in cols:
+                conn.execute(
+                    "ALTER TABLE human_ratings ADD COLUMN copied_facts_verbatim INTEGER NOT NULL DEFAULT 0"
+                )
 
     def save_lint_run(
         self,
@@ -204,6 +219,8 @@ class Storage:
         score: int,
         factuality_ok: bool,
         notes: str = "",
+        criterion_scores: dict[str, int] | None = None,
+        copied_facts_verbatim: bool = False,
         tenant_id: str = "default",
     ) -> str:
         if not 1 <= score <= 5:
@@ -214,8 +231,9 @@ class Storage:
                 """
                 INSERT INTO human_ratings (
                     id, tenant_id, benchmark_id, case_id, candidate_label,
-                    rater_id, score, factuality_ok, notes, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    rater_id, score, criterion_scores_json, factuality_ok,
+                    copied_facts_verbatim, notes, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     rating_id,
@@ -225,7 +243,9 @@ class Storage:
                     candidate_label,
                     rater_id,
                     score,
+                    json.dumps(criterion_scores or {}),
                     int(bool(factuality_ok)),
+                    int(bool(copied_facts_verbatim)),
                     notes,
                     _now(),
                 ),
@@ -244,4 +264,11 @@ class Storage:
                 """,
                 (tenant_id, benchmark_id),
             ).fetchall()
-        return [dict(r) for r in rows]
+        out = []
+        for r in rows:
+            item = dict(r)
+            item["criterion_scores"] = json.loads(item.pop("criterion_scores_json", "{}") or "{}")
+            item["factuality_ok"] = bool(item["factuality_ok"])
+            item["copied_facts_verbatim"] = bool(item.get("copied_facts_verbatim", 0))
+            out.append(item)
+        return out

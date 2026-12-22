@@ -1,7 +1,7 @@
 # Project Progress — VoiceQA (`brand-voice-eval`)
 
 **Last updated:** 2026-12-22
-**Current milestone:** Technical Integrity Rebuild (Phase 1) + Brand Voice QA MVP (Phase 2) complete locally.
+**Current milestone:** Phase Three complete locally (independent validation, 36-case stress test, multi-reviewer blind calibration workflow, MVP upload hardening, and GTM kit). Phase 1+2 pushed to `origin/main` at commit `684710b`.
 
 ---
 
@@ -50,6 +50,16 @@
 - **`lora-meridian-v1` deployment as production voice model** — **NOT approved**: tied strong prompting (`4.66` vs `4.66`) while heavily copying supplied fact bullets (`mean_fact_4gram = 0.765` vs `0.290`).
 - **Uncalibrated Qwen2.5-7B-judge as sole scorer** — **NOT approved**: gave `4.00 [4.00, 4.00]` on every `base_minimal` output despite real errors/truncations.
 - **GGUF / `flyio-pilot-smoke`** — remains from failed Dec 13 run; **do not deploy**.
+
+## Phase Three Completed Tasks
+
+- **Verified Git Push (Phase 1+2):** Audited for secrets/large files/copyright; gitignored third-party excerpt artifacts (`eval/outputs/*_heldout.jsonl`, `archive/2026-12-16_leaked_run/tuned_heldout.json`); committed & pushed `684710b` (`62` files) to `origin/main`. Old 33 GB model folder preserved untouched.
+- **Diagnostic Audit (EXP-005):** Proved `lora_tuned`'s `0.765` fact-4gram overlap is input-bullet copying (not target leakage: `vs_ref_4g=0.062`); normalized latency (`2.06×` faster than uncached `base_prompted`, `22%` slower per output token than `base_minimal`); discovered & removed judge schema anchor `4`.
+- **Extractive-copying penalty:** Updated `voiceqa/evaluator.py` so verbatim bullet concatenation can no longer score `4.66 / PASS`.
+- **36-Case Independent Stress Test (EXP-006):** Built `eval/stress_test/real_world_qa_cases.jsonl` + `voiceqa/qa_eval.py`. Fixed 4 root-cause NLP bugs (negation guard on forbidden claims, substring dedup, HTTP status code guard, prohibited-term inflections), raising `overall_flag_fail` F1 from `0.923 → 0.974` (`FPR = 0.000`) and `unverifiable_claim` FPR from `0.333 → 0.111`.
+- **Multi-Reviewer Blind Calibration:** Upgraded `voiceqa/judge.py`, `voiceqa/storage.py` (auto-migrating SQLite columns), `voiceqa/api.py` (`/api/review-pack/{id}` withholding answer key, `/api/calibration/{id}` with inter-rater QWK, disagreement spread `>=2`, per-criterion QWK + bootstrap 95% CIs), and dashboard **Blind Review** tab.
+- **MVP Upload Hardening:** Added `POST /api/lint/upload` (512 KB cap, extension allowlist, basename sanitization, section-by-section linting) + dashboard `.md` upload button + Stress Test metrics table.
+- **Commercial Validation Kit:** Created [`GTM_KIT.md`](GTM_KIT.md) (ICP, competitor matrix grounded in live web research, 20 public DevTools/Infra SaaS orgs, 15-min discovery script, draft outreach template, 5-min demo script, pilot terms) and [`roi_calculator.py`](roi_calculator.py) (editable assumptions, zero fabricated customer data).
 
 ## Pending Tasks / Next Highest-Priority Action
 
