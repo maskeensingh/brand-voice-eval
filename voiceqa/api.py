@@ -7,12 +7,13 @@ import re
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 from starlette.middleware import Middleware
+from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.middleware.errors import ServerErrorMiddleware
 from starlette.middleware.exceptions import ExceptionMiddleware
 from starlette.types import ASGIApp
@@ -27,11 +28,33 @@ from .judge import (
     measure_judge_calibration,
 )
 from .providers import DeterministicRuleRewriter
+from .report_export import (
+    build_review_report_data,
+    render_review_report_markdown,
+    serialize_review_report_json,
+)
+from .security import (
+    ALLOWED_UPLOAD_EXTS,
+    MAX_UPLOAD_BYTES,
+    safe_resolve_within,
+    sanitize_filename,
+)
 from .storage import DEFAULT_DB_PATH, Storage
 
 DASHBOARD_DIR = Path(__file__).resolve().parent / "dashboard"
-ALLOWED_UPLOAD_EXTS = {".md", ".markdown", ".txt"}
-MAX_UPLOAD_BYTES = 512 * 1024  # 512 KB hard cap for local document ingestion
+
+
+class _SecurityHeadersMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request: Request, call_next):  # type: ignore[no-untyped-def]
+        response: Response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; "
+            "img-src 'self' data:; object-src 'none'; base-uri 'self'"
+        )
+        return response
 
 
 class _CompatFastAPI(FastAPI):
@@ -84,12 +107,27 @@ class UploadDocumentRequest(BaseModel):
     @field_validator("filename")
     @classmethod
     def check_filename(cls, v: str) -> str:
-        safe = Path(v).name
-        if not safe or safe != Path(safe).name or safe.startswith("."):
-            raise ValueError("Invalid filename.")
-        if Path(safe).suffix.lower() not in ALLOWED_UPLOAD_EXTS:
-            raise ValueError(f"Unsupported file extension; allowed: {sorted(ALLOWED_UPLOAD_EXTS)}")
-        return safe
+        return sanitize_filename(v, ALLOWED_UPLOAD_EXTS)
+
+
+class ReferenceUploadRequest(BaseModel):
+    filename: str = Field(min_length=1, max_length=200)
+    content: str = Field(min_length=1, max_length=MAX_UPLOAD_BYTES)
+    tenant_id: str = Field(default="default", pattern=r"^[a-zA-Z0-9_-]{1,64}$")
+
+    @field_validator("filename")
+    @classmethod
+    def check_filename(cls, v: str) -> str:
+        return sanitize_filename(v, ALLOWED_UPLOAD_EXTS)
+
+
+class ExportReportRequest(BaseModel):
+    brand: str = "meridian-cloud"
+    draft: str = Field(min_length=1, max_length=50000)
+    facts: list[str] = Field(default_factory=list, max_length=100)
+    forbidden_claims: list[str] = Field(default_factory=list, max_length=50)
+    format: str = Field(default="markdown", pattern=r"^(markdown|json)$")
+    include_rewrite: bool = True
 
 
 class BrandCreateRequest(BaseModel):
@@ -141,6 +179,7 @@ def create_app(
             "prohibited terminology, and factual grounding against supplied evidence."
         ),
     )
+    app.add_middleware(_SecurityHeadersMiddleware)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["http://127.0.0.1:8000", "http://localhost:8000"],
@@ -154,6 +193,8 @@ def create_app(
         return {
             "status": "ok",
             "version": "0.1.0",
+            "auth_enabled": False,
+            "deployment_mode": "local_only_do_not_expose_publicly",
             "brands_count": len(list_brands(brands_dir)),
             "db_path": str(store.db_path),
         }
@@ -414,6 +455,77 @@ def create_app(
         if not report_path.exists():
             raise HTTPException(status_code=404, detail="Stress test report not generated yet.")
         return json.loads(report_path.read_text(encoding="utf-8"))
+
+    @app.post("/api/brands/{slug}/references", status_code=201)
+    def upload_brand_reference(slug: str, req: ReferenceUploadRequest) -> dict[str, Any]:
+        try:
+            brand = load_brand(slug, brands_dir=brands_dir)
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        if len(req.content.encode("utf-8")) > MAX_UPLOAD_BYTES:
+            raise HTTPException(status_code=413, detail="Reference file exceeds 512 KB cap.")
+        refs_dir = safe_resolve_within(brand.brand_dir, f"references/{req.tenant_id}")
+        refs_dir.mkdir(parents=True, exist_ok=True)
+        target = safe_resolve_within(refs_dir, req.filename)
+        target.write_text(req.content, encoding="utf-8")
+        return {
+            "brand": slug,
+            "tenant_id": req.tenant_id,
+            "filename": req.filename,
+            "bytes": len(req.content.encode("utf-8")),
+        }
+
+    @app.get("/api/brands/{slug}/references")
+    def list_brand_references(
+        slug: str,
+        tenant_id: str = Query(default="default", pattern=r"^[a-zA-Z0-9_-]{1,64}$"),
+    ) -> dict[str, Any]:
+        try:
+            brand = load_brand(slug, brands_dir=brands_dir)
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        refs_dir = safe_resolve_within(brand.brand_dir, f"references/{tenant_id}")
+        if not refs_dir.exists():
+            return {"brand": slug, "tenant_id": tenant_id, "references": []}
+        items = [
+            {"filename": p.name, "bytes": p.stat().st_size}
+            for p in sorted(refs_dir.iterdir())
+            if p.is_file() and p.suffix.lower() in ALLOWED_UPLOAD_EXTS
+        ]
+        return {"brand": slug, "tenant_id": tenant_id, "references": items}
+
+    @app.post("/api/report/export")
+    def export_review_report(req: ExportReportRequest) -> Response:
+        try:
+            brand = load_brand(req.brand, brands_dir=brands_dir)
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        evaluation = evaluate_draft(
+            brand=brand,
+            draft=req.draft,
+            facts=req.facts,
+            forbidden_claims=req.forbidden_claims,
+            rewrite_provider=DeterministicRuleRewriter(),
+            include_rewrite=req.include_rewrite,
+        )
+        data = build_review_report_data(
+            brand_slug=brand.config.slug,
+            brand_version=brand.config.version,
+            draft=req.draft,
+            facts=req.facts,
+            evaluation=evaluation,
+        )
+        if req.format == "json":
+            return PlainTextResponse(
+                content=serialize_review_report_json(data),
+                media_type="application/json",
+                headers={"Content-Disposition": f'attachment; filename="{brand.config.slug}-review.json"'},
+            )
+        return PlainTextResponse(
+            content=render_review_report_markdown(data),
+            media_type="text/markdown; charset=utf-8",
+            headers={"Content-Disposition": f'attachment; filename="{brand.config.slug}-review.md"'},
+        )
 
     @app.post("/api/calibrate")
     def calibrate(req: CalibrationRequest) -> dict[str, Any]:

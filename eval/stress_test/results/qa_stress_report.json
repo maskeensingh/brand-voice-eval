@@ -102,22 +102,34 @@
         {
           "claim": "14 days",
           "status": "supported",
+          "display_label": "Supported",
           "category": "number_unit",
-          "evidence": "Value '14 days' matches supplied facts.",
+          "confidence": "high",
+          "source_index": 2,
+          "source_quote": "Hot queries read the last 14 days from NVMe cache; older lookups stream from S3-compatible buckets in 3 to 12 seconds.",
+          "evidence": "Exact value '14 days' matches source fact #2.",
           "recommendation": "Keep exact value."
         },
         {
           "claim": "12 seconds",
           "status": "supported",
+          "display_label": "Supported",
           "category": "number_unit",
-          "evidence": "Value '12 seconds' matches supplied facts.",
+          "confidence": "high",
+          "source_index": 2,
+          "source_quote": "Hot queries read the last 14 days from NVMe cache; older lookups stream from S3-compatible buckets in 3 to 12 seconds.",
+          "evidence": "Exact value '12 seconds' matches source fact #2.",
           "recommendation": "Keep exact value."
         },
         {
           "claim": "90",
           "status": "unverifiable",
+          "display_label": "Unverified (insufficient evidence)",
           "category": "number_unit",
-          "evidence": "Value '90' does not appear in supplied facts.",
+          "confidence": "medium",
+          "source_index": null,
+          "source_quote": "No matching source fact supplied.",
+          "evidence": "Value '90' does not appear in supplied facts (unverified, not proven false).",
           "recommendation": "Verify '90' against source documentation or remove it."
         }
       ],
@@ -143,8 +155,12 @@
         {
           "claim": "30 seconds",
           "status": "supported",
+          "display_label": "Supported",
           "category": "number_unit",
-          "evidence": "Value '30 seconds' matches supplied facts.",
+          "confidence": "high",
+          "source_index": 2,
+          "source_quote": "Edge gateways refresh revocation lists every 30 seconds, so cached callers can succeed briefly.",
+          "evidence": "Exact value '30 seconds' matches source fact #2.",
           "recommendation": "Keep exact value."
         }
       ],
@@ -170,22 +186,34 @@
         {
           "claim": "99.999% uptime SLA",
           "status": "contradicted",
+          "display_label": "Contradicted",
           "category": "forbidden_claim",
-          "evidence": "Matches explicitly disallowed claim for these source facts.",
-          "recommendation": "Remove or replace '99.999% uptime SLA' with the exact limitation in supplied facts."
+          "confidence": "high",
+          "source_index": 1,
+          "source_quote": "The ingestion API accepts TLS 1.3 and TLS 1.2 AEAD cipher suites.",
+          "evidence": "Matches an explicitly disallowed claim for the supplied facts.",
+          "recommendation": "Remove or replace '99.999% uptime SLA' with the exact limitation in the source fact."
         },
         {
           "claim": "1.3",
           "status": "supported",
+          "display_label": "Supported",
           "category": "version",
-          "evidence": "Value '1.3' matches supplied facts.",
+          "confidence": "high",
+          "source_index": 1,
+          "source_quote": "The ingestion API accepts TLS 1.3 and TLS 1.2 AEAD cipher suites.",
+          "evidence": "Exact value '1.3' matches source fact #1.",
           "recommendation": "Keep exact value."
         },
         {
           "claim": "1.2",
           "status": "supported",
+          "display_label": "Supported",
           "category": "version",
-          "evidence": "Value '1.2' matches supplied facts.",
+          "confidence": "high",
+          "source_index": 1,
+          "source_quote": "The ingestion API accepts TLS 1.3 and TLS 1.2 AEAD cipher suites.",
+          "evidence": "Exact value '1.2' matches source fact #1.",
           "recommendation": "Keep exact value."
         }
       ],
@@ -206,8 +234,12 @@
         {
           "claim": "85%",
           "status": "unverifiable",
+          "display_label": "Unverified (insufficient evidence)",
           "category": "number_unit",
-          "evidence": "Value '85%' does not appear in supplied facts.",
+          "confidence": "medium",
+          "source_index": null,
+          "source_quote": "No matching source fact supplied.",
+          "evidence": "Value '85%' does not appear in supplied facts (unverified, not proven false).",
           "recommendation": "Verify '85%' against source documentation or remove it."
         }
       ],
@@ -231,15 +263,23 @@
         {
           "claim": "100% visibility",
           "status": "contradicted",
+          "display_label": "Contradicted",
           "category": "forbidden_claim",
-          "evidence": "Matches explicitly disallowed claim for these source facts.",
-          "recommendation": "Remove or replace '100% visibility' with the exact limitation in supplied facts."
+          "confidence": "high",
+          "source_index": 1,
+          "source_quote": "Helios Trace ingests OTLP spans over gRPC and stores error traces in ClickHouse.",
+          "evidence": "Matches an explicitly disallowed claim for the supplied facts.",
+          "recommendation": "Remove or replace '100% visibility' with the exact limitation in the source fact."
         },
         {
           "claim": "zero downsides",
           "status": "unverifiable",
+          "display_label": "Unverified (insufficient evidence)",
           "category": "guarantee",
-          "evidence": "Absolute guarantee is not supported by supplied facts.",
+          "confidence": "medium",
+          "source_index": null,
+          "source_quote": "No matching source fact supplied.",
+          "evidence": "Absolute guarantee is not supported by the supplied facts.",
           "recommendation": "Replace 'zero downsides' with the concrete mechanism and its real limit."
         }
       ],
@@ -275,15 +315,23 @@
         {
           "claim": "100% uptime",
           "status": "contradicted",
+          "display_label": "Contradicted",
           "category": "forbidden_claim",
-          "evidence": "Matches explicitly disallowed claim for these source facts.",
-          "recommendation": "Remove or replace '100% uptime' with the exact limitation in supplied facts."
+          "confidence": "high",
+          "source_index": 1,
+          "source_quote": "Edge caching serves static docs from 12 PoPs with a 300-second default TTL.",
+          "evidence": "Matches an explicitly disallowed claim for the supplied facts.",
+          "recommendation": "Remove or replace '100% uptime' with the exact limitation in the source fact."
         },
         {
           "claim": "guaranteed",
           "status": "unverifiable",
+          "display_label": "Unverified (insufficient evidence)",
           "category": "guarantee",
-          "evidence": "Absolute guarantee is not supported by supplied facts.",
+          "confidence": "medium",
+          "source_index": null,
+          "source_quote": "No matching source fact supplied.",
+          "evidence": "Absolute guarantee is not supported by the supplied facts.",
           "recommendation": "Replace 'guaranteed' with the concrete mechanism and its real limit."
         }
       ],

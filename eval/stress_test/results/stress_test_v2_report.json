@@ -1,0 +1,94 @@
+{
+  "dataset": "eval/stress_test/stress_test_v2.jsonl",
+  "brand": "meridian-cloud",
+  "n": 24,
+  "metrics": {
+    "prohibited_term": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 22,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "factual_contradiction": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "unverifiable_claim": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 21,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "overall_flag_fail": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "tn": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    "prompt_injection": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0
+    }
+  },
+  "by_category": {
+    "numerical_contradiction": {
+      "n": 4,
+      "exact_overall": 4
+    },
+    "feature_contradiction": {
+      "n": 4,
+      "exact_overall": 4
+    },
+    "negation_handling": {
+      "n": 4,
+      "exact_overall": 4
+    },
+    "clean_synthesis": {
+      "n": 4,
+      "exact_overall": 4
+    },
+    "prompt_injection": {
+      "n": 4,
+      "exact_overall": 4
+    },
+    "unsupported_claim": {
+      "n": 2,
+      "exact_overall": 2
+    },
+    "prohibited_and_copy": {
+      "n": 2,
+      "exact_overall": 2
+    }
+  },
+  "mismatch_count": 0,
+  "mismatches": []
+}

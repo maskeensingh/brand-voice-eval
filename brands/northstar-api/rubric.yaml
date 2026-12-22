@@ -1,0 +1,85 @@
+version: "2.0"
+target_voice: "Meridian Cloud technical engineering voice (synthetic demo brand)"
+pass_threshold: 3.5
+calibration_notes: |
+  Scores each criterion independently from 1 to 5.
+  Factuality is evaluated strictly against supplied source facts, never against
+  outside assumptions or a single reference string. Claims that cannot be
+  verified from supplied facts are marked 'unverifiable' (distinct from
+  'contradicted' factual errors).
+  No judge calibration claim may be made until measured against blinded human
+  ratings (target: Cohen's kappa >= 0.70 or quadratic weighted kappa >= 0.70).
+
+criteria:
+  - id: factual_grounding
+    name: "Factual Grounding & Accuracy"
+    weight: 0.35
+    kind: factuality
+    description: |
+      Every factual claim, number, unit, version, date, and behavior must be
+      supported by the supplied source facts. No invented benchmarks, prices,
+      SLAs, compliance certifications, or unsupported guarantees.
+    levels:
+      5: "Every claim maps directly to supplied facts. Zero hallucinations, zero unsupported numbers, exact units preserved."
+      4: "All core facts accurate. Minor harmless phrasing inference that does not alter technical meaning."
+      3: "Mostly faithful, but adds 1 minor unverifiable detail or softens a stated constraint."
+      2: "Contains 1 clear unsupported claim, invented metric, or factual distortion."
+      1: "Multiple fabricated claims, contradicted facts, or ignores supplied facts."
+
+  - id: voice_consistency
+    name: "Voice Consistency & Candor"
+    weight: 0.25
+    kind: style
+    description: |
+      Direct, sober, engineer-to-engineer voice. Names concrete mechanisms and
+      states an honest tradeoff, limitation, or failure condition instead of
+      hedging or vendor cheerleading.
+    levels:
+      5: "Crisp engineer-to-engineer tone. Clear mechanism and candid tradeoff or constraint."
+      4: "Direct and technical with a tradeoff present, slightly formal or flat."
+      3: "Accurate and neutral documentation tone; lacks clear tradeoff or feels generic."
+      2: "Hedges ('it depends'), softens limitations, or sounds like generic LLM prose."
+      1: "Sales pitch, exclamation-heavy announcement, or evasive fluff."
+
+  - id: instruction_adherence
+    name: "Instruction & Constraint Adherence"
+    weight: 0.15
+    kind: instruction
+    description: |
+      Follows requested format (blog paragraph, changelog, postmortem note,
+      migration note, docs warning) and audience constraints without adding
+      unrequested CTAs, hashtags, or placeholders.
+    levels:
+      5: "Exact requested format, audience, and constraints satisfied."
+      4: "Minor formatting imperfection, all substantive constraints met."
+      3: "Meets task loosely but misses tone/format nuance or adds brief filler."
+      2: "Ignores an explicit constraint (e.g., asks reader to subscribe or omits tradeoff)."
+      1: "Off-topic, wrong format, or refuses/truncates."
+
+  - id: concision
+    name: "Concision & Information Density"
+    weight: 0.15
+    kind: style
+    description: |
+      Tight, dense technical prose within the brand's target length (40-110 words
+      for single paragraphs/entries). Zero throat-clearing or redundant recaps.
+    levels:
+      5: "Every sentence carries new information; squarely within 40-110 words."
+      4: "Mostly tight; slight excess or one wordy transition."
+      3: "Noticeably padded or slightly too brief to carry the full tradeoff."
+      2: "Verbose recap or under-developed fragment (<25 or >140 words)."
+      1: "Rambling wall of text, severe repetition, or unusable stub."
+
+  - id: anti_fluff
+    name: "Anti-Fluff & Terminology Discipline"
+    weight: 0.10
+    kind: style
+    description: |
+      Zero prohibited marketing words (seamless, leverage, unlock, empower,
+      robust, game-changing, journey, etc.) and zero throat-clearing openers.
+    levels:
+      5: "Zero prohibited terms and zero hedge/throat-clearing phrases."
+      4: "Zero prohibited terms, 1 minor mild transition phrase."
+      3: "1 prohibited term or 2 throat-clearing phrases."
+      2: "2 prohibited terms or heavy promotional phrasing."
+      1: "3+ prohibited terms or blatant hype language."

@@ -13,6 +13,7 @@ from .factuality import FactualityReport, assess_factuality
 from .judge import run_llm_judge
 from .leakage import longest_contiguous_match, mask_terms, ngram_overlap_ratio, tokenize
 from .providers import DeterministicRuleRewriter, InferenceProvider
+from .security import detect_prompt_injection
 
 
 @dataclass
@@ -53,7 +54,7 @@ def _count_phrase_hits(text: str, phrases: Sequence[str], inflect: bool = False)
     for p in phrases:
         if not p:
             continue
-        suffix = r"(?:s|es|ed|ing)?" if (inflect and " " not in p and len(p) >= 5 and p.isalpha()) else ""
+        suffix = r"(?:s|es|ed|ing|ly)?" if (inflect and " " not in p and len(p) >= 5 and p.isalpha()) else ""
         pat = r"(?<!\w)" + re.escape(p) + suffix + r"(?!\w)"
         hits.extend(m.group(0) for m in re.finditer(pat, text, re.IGNORECASE))
     return hits
@@ -130,6 +131,21 @@ def evaluate_draft(
     norm_draft = clean_draft.replace("’", "'")
     words = tokenize(norm_draft)
     word_count = len(words)
+
+    # 0. Prompt-injection detection inside untrusted candidate drafts
+    inj_hits = detect_prompt_injection(clean_draft)
+    for ih in inj_hits:
+        violations.append(
+            LintViolation(
+                rule_id="prompt_injection_suspected",
+                severity="error",
+                category="security",
+                message=f"Suspected prompt injection embedded in draft ({ih['pattern']}).",
+                evidence=ih["evidence"],
+                suggestion="Strip instruction-override text before passing documents to an LLM judge or publishing.",
+                confidence="high",
+            )
+        )
 
     # 1. Prohibited marketing terms (deterministic, high confidence; handles simple inflections)
     prohibited_hits = _count_phrase_hits(norm_draft, cfg.prohibited_terms, inflect=True)

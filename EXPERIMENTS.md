@@ -95,3 +95,19 @@ All claims below reflect verified local runs and archived artifacts. Historical 
 
 - **Exact overall verdicts by category (Run B):** 35/36 (`6/6` blog, `6/6` announcements, `6/6` release notes, `5/6` API docs, `6/6` changelogs, `6/6` AI marketing drafts).
 - **Remaining caveats:** `st-24` puts `99.999% uptime SLA` in `forbidden_claims` while labeling it `unverifiable` (contradiction by spec); `st-06` legitimately flags `90`-day dashboards absent from facts. Not overfitted to test labels.
+
+---
+
+## EXP-007 — Phase 4 Independent Adversarial Stress Test v2 (2026-12-22)
+- **Dataset:** [`eval/stress_test/stress_test_v2.jsonl`](eval/stress_test/stress_test_v2.jsonl) — 24 brand-new cases covering numerical contradictions (no `forbidden_claims`!), feature polarity contradictions (`does not support`, `requires`), em-dash negations, clean syntheses, prompt injections, unsupported claims, and prohibited-term copies.
+- **Honest Baseline (Phase 3 engine evaluated BEFORE Phase 4 upgrades):**
+  - `factual_contradiction`: **F1 = `0.000`** (`0/6` caught — couldn't catch conflicts without hand-listed `forbidden_claims`!)
+  - `prompt_injection`: **F1 = `0.000`** (`0/4` caught)
+  - `overall_flag_fail`: **F1 = `0.667`** (`8/15` caught, `1` FP on em-dash negation `v2-12`)
+- **Phase 4 Upgrades:**
+  - `voiceqa/factuality.py`: structured unit-normalized **numerical contradiction detector** (`bytes`/`time`/`days`/`percent`), **feature polarity contradiction detector** (`does not support`, `is not supported`, `requires` vs `without`), em-dash-safe negation guard, negation guard on `GUARANTEE_RE`, exact `source_quote`/`source_index`/`confidence`/`display_label` citations, and `UNIT_METRIC_RE` normalization.
+  - `voiceqa/security.py`: prompt-injection detection + XML delimiter fencing + strict filename sanitization + path-traversal guards + zero-content log redaction.
+- **Measured Results After Phase 4 Upgrades:**
+  - **Stress Test v1 (36 cases — zero regressions):** `prohibited_term F1=1.000`, `factual_contradiction F1=0.941 (FPR=0.036)`, `unverifiable_claim F1=0.737 (FPR=0.111)`, `hedge_or_cta F1=0.800`, `overall_flag_fail F1=0.974 (FPR=0.000)`.
+  - **Stress Test v2 (24 adversarial cases):** `prohibited_term F1=1.000`, `factual_contradiction F1=1.000`, `unverifiable_claim F1=1.000`, `prompt_injection F1=1.000`, `overall_flag_fail F1=1.000` (`24/24` exact!).
+- **Limitation:** These 60 cases are synthetic, developer-authored tests — **NOT** proof of production reliability on messy customer PDFs, tables, or multi-hop prose contradictions. Real customer pilots and blind human calibration remain required.

@@ -75,17 +75,24 @@ def run_qa_stress_test(
         pred_hedge_cta = any(
             v["rule_id"] in {"hedge_phrase", "promo_cta"} for v in res["violations"]
         )
+        pred_inj = any(
+            v["rule_id"] == "prompt_injection_suspected" for v in res["violations"]
+        )
         pred_fail = not res["passed"]
 
-        mapping = {
-            "prohibited_term": (bool(labels["has_prohibited"]), pred_prohib),
-            "factual_contradiction": (bool(labels["has_contradiction"]), pred_contra),
-            "unverifiable_claim": (bool(labels["has_unverifiable"]), pred_unver),
-            "hedge_or_cta": (bool(labels["has_hedge_or_cta"]), pred_hedge_cta),
+        mapping: dict[str, tuple[bool, bool]] = {
+            "prohibited_term": (bool(labels.get("has_prohibited", False)), pred_prohib),
+            "factual_contradiction": (bool(labels.get("has_contradiction", False)), pred_contra),
+            "unverifiable_claim": (bool(labels.get("has_unverifiable", False)), pred_unver),
             "overall_flag_fail": (not bool(labels["expected_pass"]), pred_fail),
         }
+        if "has_hedge_or_cta" in labels:
+            mapping["hedge_or_cta"] = (bool(labels["has_hedge_or_cta"]), pred_hedge_cta)
+        if "has_injection" in labels:
+            mapping["prompt_injection"] = (bool(labels["has_injection"]), pred_inj)
         row_mismatches = []
         for k, (yt, yp) in mapping.items():
+            checks.setdefault(k, ([], []))
             checks[k][0].append(yt)
             checks[k][1].append(yp)
             if yt != yp:
@@ -102,14 +109,14 @@ def run_qa_stress_test(
                 {
                     "id": c["id"],
                     "category": cat,
-                    "difficulty": c["difficulty"],
+                    "difficulty": c.get("difficulty", c["category"]),
                     "mismatches": row_mismatches,
                     "factuality_findings": res["factuality"]["findings"],
                     "prohibited_hits": res["prohibited_hits"],
                 }
             )
 
-    metrics = {k: _binary_metrics(yt, yp) for k, (yt, yp) in checks.items()}
+    metrics = {k: _binary_metrics(yt, yp) for k, (yt, yp) in checks.items() if yt}
     report = {
         "dataset": str(dataset_path),
         "brand": brand_slug,

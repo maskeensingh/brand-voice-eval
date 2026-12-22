@@ -71,7 +71,11 @@
         <div class="card" id="results-card">
           <div class="card-header">
             <h2>Evaluation Results</h2>
-            <span id="verdict-badge" class="badge badge-muted">Waiting</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button id="export-md-btn" class="btn btn-secondary" type="button" hidden>Export .md</button>
+              <button id="export-json-btn" class="btn btn-secondary" type="button" hidden>Export .json</button>
+              <span id="verdict-badge" class="badge badge-muted">Waiting</span>
+            </div>
           </div>
           <div id="results-empty" class="empty-state">
             Submit a draft with supporting facts to see overall score, voice consistency,
@@ -185,9 +189,41 @@
         <div class="card">
           <h2>Voice Rules &amp; Terminology</h2>
           <div id="brand-rules-container"></div>
+          <h3>Approved Reference Material</h3>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+            <label class="btn btn-secondary" style="cursor:pointer;">
+              Upload Reference (.md/.txt)
+              <input id="ref-upload-input" type="file" accept=".md,.markdown,.txt" hidden />
+            </label>
+          </div>
+          <ul id="refs-list" class="bullet-list"></ul>
         </div>
         <div class="card">
-          <h2>Dataset Validation Gate</h2>
+          <h2>Create New Brand Profile</h2>
+          <form id="brand-create-form">
+            <div class="field">
+              <label for="new-brand-slug">Slug (lowercase, e.g. acme-docs)</label>
+              <input id="new-brand-slug" type="text" placeholder="acme-docs" required />
+            </div>
+            <div class="field">
+              <label for="new-brand-name">Brand name</label>
+              <input id="new-brand-name" type="text" placeholder="Acme Docs" required />
+            </div>
+            <div class="field">
+              <label for="new-brand-tone">Tone summary</label>
+              <textarea id="new-brand-tone" rows="2" placeholder="Direct, candid, engineering-first."></textarea>
+            </div>
+            <div class="field">
+              <label for="new-brand-approved">Approved terms (comma-separated)</label>
+              <input id="new-brand-approved" type="text" placeholder="Postgres, gRPC, HTTP 429" />
+            </div>
+            <div class="field">
+              <label for="new-brand-prohibited">Prohibited terms (comma-separated)</label>
+              <input id="new-brand-prohibited" type="text" placeholder="seamless, unlock, game-changing" />
+            </div>
+            <button class="btn btn-primary" type="submit">Save Brand Profile</button>
+          </form>
+          <h3>Dataset Validation Gate</h3>
           <button id="validate-dataset-btn" class="btn btn-secondary" type="button">Run Leakage &amp; Quality Audit</button>
           <pre id="dataset-report" class="code-box">Click to run live validation on the active brand dataset.</pre>
         </div>

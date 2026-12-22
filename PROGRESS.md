@@ -61,6 +61,15 @@
 - **MVP Upload Hardening:** Added `POST /api/lint/upload` (512 KB cap, extension allowlist, basename sanitization, section-by-section linting) + dashboard `.md` upload button + Stress Test metrics table.
 - **Commercial Validation Kit:** Created [`GTM_KIT.md`](GTM_KIT.md) (ICP, competitor matrix grounded in live web research, 20 public DevTools/Infra SaaS orgs, 15-min discovery script, draft outreach template, 5-min demo script, pilot terms) and [`roi_calculator.py`](roi_calculator.py) (editable assumptions, zero fabricated customer data).
 
+## Phase Four Completed Tasks
+
+- **Phase Three Pushed:** Audited and fast-forward pushed `b9b52cb` (`15` files) to `origin/main`; reproduced 28/28 tests and 36-case stress test; preserved 33 GB model dir untouched.
+- **Independent Adversarial Stress Test v2 (`EXP-007`):** Exposed Phase 3 out-of-sample gaps (`factual_contradiction F1=0.000` without `forbidden_claims`, `prompt_injection F1=0.000`, `overall F1=0.667`).
+- **Evidence-Grounded Factuality Engine (`voiceqa/factuality.py`):** Added exact `source_quote`, `source_index`, `confidence`, conservative `display_label`, automatic unit-normalized **numerical contradictions**, automatic **feature polarity contradictions**, em-dash-safe negation guards, and non-overclaiming summaries. Raised Stress Test v2 to **`1.000` F1 (`24/24` exact)** with zero regression on Stress Test v1 (`overall F1=0.974`, `FPR=0.000`).
+- **Security & Privacy Hardening (`voiceqa/security.py`, `voiceqa/api.py`, `voiceqa/judge.py`):** Prompt-injection detection + XML tag fencing, strict filename/path-traversal guards, `tenant_id` isolation on references and history, CSP/nosniff/DENY headers, zero-content log redaction, and explicit `auth_enabled: false` / `local_only_do_not_expose_publicly` health notice.
+- **Customer-Ready Pilot Experience:** Added `POST/GET /api/brands/{slug}/references`, `POST /api/report/export` (`.md` and `.json` downloadable reports), dashboard **Create Brand Profile** form, **Upload Reference** UI, **Export .md / .json** buttons, evidence source quotes on every flagged claim, and second sample brand **[`brands/northstar-api/`](brands/northstar-api/brand.yaml)**.
+- **Pilot Playbook ([`PILOT_PLAYBOOK.md`](PILOT_PLAYBOOK.md)):** Reusable onboarding flow, 5-min live demo script, scope/pricing hypotheses, customer feedback form, and empty before-vs-after pilot report template (zero fabricated data).
+
 ## Pending Tasks / Next Highest-Priority Action
 
 1. **Human eval & judge calibration (highest priority):** Have 1–2 human reviewers rate `eval/benchmarks/meridian-cloud-v1/blind_human_eval_pack.json`, submit ratings via `/api/ratings`, and measure actual Cohen's κ / QWK via `/api/calibrate` (no calibration claim until measured!).

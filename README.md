@@ -68,4 +68,6 @@
 - [`PROGRESS.md`](PROGRESS.md) — Current milestone, evidence, test results, discovered bugs, next actions.
 - [`EXPERIMENTS.md`](EXPERIMENTS.md) — Experimental hypotheses, configs, outcomes, and conclusions.
 - [`STRATEGY.md`](STRATEGY.md) — Evidence-based B2B SaaS product strategy, ICP, pricing hypotheses, and discovery questions.
+- [`GTM_KIT.md`](GTM_KIT.md) — Target list (20 public DevTools orgs), competitor matrix, discovery script, and outreach draft.
+- [`PILOT_PLAYBOOK.md`](PILOT_PLAYBOOK.md) — Customer onboarding, 5-min demo script, feedback form, and before-vs-after pilot report template.
 - [`archive/README.md`](archive/README.md) — Preserved historical runs and why Dec 13 / Dec 16 were superseded.

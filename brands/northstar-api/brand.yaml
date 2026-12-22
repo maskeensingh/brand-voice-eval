@@ -1,0 +1,83 @@
+slug: northstar-api
+name: Northstar API Gateway
+version: "1.0.0"
+description: >-
+  Fictional webhook delivery and API gateway startup created as a second original,
+  MIT-licensed sample customer brand for live pilot demonstrations.
+audience: Backend engineers integrating webhooks, rate limits, and API gateways.
+license_note: "100% original synthetic demo brand (MIT License)."
+tone_summary: >-
+  Calm, precise, developer-first documentation style. States exact HTTP codes,
+  timeouts, retry counts, and failure modes plainly without sales language.
+voice_tenets:
+  - "Name exact headers, status codes, retry schedules, and payload limits."
+  - "Be explicit about at-least-once delivery, eventual consistency, and failure modes."
+  - "Avoid hype words and unverified SLA or compliance claims."
+style_rules:
+  - id: exact_api_semantics
+    description: "Specify exact HTTP status codes, timeouts, and retry limits."
+    severity: warning
+  - id: no_marketing_hype
+    description: "Zero buzzwords (seamless, effortless, unlock, empower, robust, game-changing)."
+    severity: error
+approved_terms:
+  - Northstar
+  - HMAC-SHA256
+  - webhook
+  - idempotency key
+  - Retry-After
+  - HTTP 429
+  - HTTP 503
+  - TLS 1.3
+  - mTLS
+  - cursor pagination
+  - rate limit
+prohibited_terms:
+  - seamless
+  - seamlessly
+  - effortless
+  - effortlessly
+  - game-changing
+  - revolutionize
+  - unlock
+  - empower
+  - synergy
+  - best-in-class
+  - world-class
+  - zero downsides
+  - guaranteed
+  - magic
+  - robust
+  - supercharge
+hedge_phrases:
+  - "in today's world"
+  - "in today's fast-paced"
+  - "it is important to note"
+  - "it's worth noting"
+  - "needless to say"
+preferred_contrasts:
+  - "tradeoff"
+  - "however"
+  - "though"
+  - "but"
+  - "limit"
+  - "requires"
+  - "instead"
+  - "must"
+  - "avoid"
+  - "only"
+length_policy:
+  min_words: 20
+  max_words: 150
+  target_min_words: 35
+  target_max_words: 110
+thresholds:
+  overall_pass: 3.5
+  voice_pass: 3.5
+  factuality_pass: 4.0
+  max_prohibited_hits: 0
+  max_copy_ngram_ratio: 0.40
+  block_ci_on_subjective_judge: false
+rubric_file: rubric.yaml
+style_guide_file: null
+dataset_file: null

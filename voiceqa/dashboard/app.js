@@ -120,6 +120,7 @@ async function loadBrandDetail() {
     );
   }
   container.appendChild(ul);
+  await loadBrandReferences();
 }
 
 function loadSampleDraft() {
@@ -174,16 +175,20 @@ function renderLintResult(draft, res) {
   clear(claimsList);
   for (const f of res.factuality.findings || []) {
     const cls = f.status === "supported" ? "pass" : f.status === "contradicted" ? "fail" : "warn";
+    const srcText = f.source_quote ? ` | Source: "${f.source_quote}"` : "";
     claimsList.appendChild(
       el("li", { className: "item-card" }, [
         el("div", { className: "item-head" }, [
           el("strong", { text: f.claim }),
-          el("span", { className: `badge badge-${cls}`, text: f.status }),
+          el("span", { className: `badge badge-${cls}`, text: `${f.display_label || f.status} · ${f.confidence || "med"}` }),
         ]),
-        el("div", { className: "item-detail", text: f.evidence }),
+        el("div", { className: "item-detail", text: `${f.evidence}${srcText}` }),
+        f.recommendation ? el("div", { className: "item-detail", text: `Next action: ${f.recommendation}` }) : null,
       ])
     );
   }
+  document.getElementById("export-md-btn").hidden = false;
+  document.getElementById("export-json-btn").hidden = false;
   if (!claimsList.firstChild) {
     claimsList.appendChild(el("li", { className: "meta-text", text: "No flagged claims." }));
   }
@@ -416,12 +421,80 @@ async function loadReviewPack() {
   }
 }
 
+async function loadBrandReferences() {
+  const ul = document.getElementById("refs-list");
+  if (!ul) return;
+  clear(ul);
+  try {
+    const data = await apiGet(`/api/brands/${activeBrand}/references`);
+    if (!data.references.length) {
+      ul.appendChild(el("li", { className: "meta-text", text: "No uploaded reference files yet." }));
+      return;
+    }
+    for (const ref of data.references) {
+      ul.appendChild(el("li", { text: `${ref.filename} (${ref.bytes} bytes)` }));
+    }
+  } catch (err) {
+    ul.appendChild(el("li", { className: "meta-text", text: `Failed to load references: ${err.message}` }));
+  }
+}
+
+async function exportCurrentReport(format) {
+  const draft = document.getElementById("draft-input").value.trim();
+  const facts = document.getElementById("facts-input").value.split("\n").map((s) => s.replace(/^[-*]\s*/, "").trim()).filter(Boolean);
+  const forbidden = document.getElementById("forbidden-input").value.split(",").map((s) => s.trim()).filter(Boolean);
+  const res = await fetch("/api/report/export", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ brand: activeBrand, draft, facts, forbidden_claims: forbidden, format, include_rewrite: true }),
+  });
+  if (!res.ok) { alert(`Export failed: ${res.statusText}`); return; }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${activeBrand}-review.${format === "json" ? "json" : "md"}`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   setupTabs();
   document.getElementById("load-sample-btn").addEventListener("click", loadSampleDraft);
+  document.getElementById("export-md-btn").addEventListener("click", () => exportCurrentReport("markdown"));
+  document.getElementById("export-json-btn").addEventListener("click", () => exportCurrentReport("json"));
   document.getElementById("refresh-benchmarks").addEventListener("click", () => { loadBenchmarks(); loadStressTest(); });
   document.getElementById("refresh-calibration-btn").addEventListener("click", loadCalibrationStats);
   document.getElementById("refresh-history").addEventListener("click", loadHistory);
+  document.getElementById("ref-upload-input").addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const content = await file.text();
+      await apiPost(`/api/brands/${activeBrand}/references`, { filename: file.name, content });
+      await loadBrandReferences();
+    } catch (err) {
+      alert(`Reference upload failed: ${err.message}`);
+    } finally { e.target.value = ""; }
+  });
+  document.getElementById("brand-create-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const splitList = (id) => document.getElementById(id).value.split(",").map((s) => s.trim()).filter(Boolean);
+    try {
+      const created = await apiPost("/api/brands", {
+        slug: document.getElementById("new-brand-slug").value.trim(),
+        name: document.getElementById("new-brand-name").value.trim(),
+        tone_summary: document.getElementById("new-brand-tone").value.trim() || "Direct and technically grounded.",
+        approved_terms: splitList("new-brand-approved"),
+        prohibited_terms: splitList("new-brand-prohibited"),
+      });
+      activeBrand = created.slug;
+      await loadBrands();
+      alert(`Saved brand profile '${created.slug}'.`);
+    } catch (err) { alert(`Create failed: ${err.message}`); }
+  });
   document.getElementById("md-upload-input").addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
