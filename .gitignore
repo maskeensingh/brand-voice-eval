@@ -1,8 +1,16 @@
 .venv/
 __pycache__/
+*.pyc
 .DS_Store
 finetune/output/
 finetune/data/
+finetune/scraped/
 .third_party/
 *.log
 .legacy/
+voiceqa.db
+voiceqa.db-*
+.pytest_cache/
+# Keep verbatim third-party blog excerpts out of Git (preserved locally on disk)
+eval/outputs/*_heldout.jsonl
+archive/2026-12-16_leaked_run/tuned_heldout.json

@@ -1,0 +1,1628 @@
+[
+  {
+    "id": "mc-37",
+    "category": "blog_paragraph",
+    "task": "Write a concise technical blog paragraph explaining how the collector circuit breaker protects downstream storage.",
+    "facts": [
+      "When ClickHouse error rates exceed 15% over a 30-second window, the ingest router opens its circuit breaker.",
+      "While open, non-critical debug traces return HTTP 503 immediately while error logs and metrics keep flowing.",
+      "The breaker probes storage once every 10 seconds to close again, trading brief debug trace gaps for faster recovery."
+    ],
+    "forbidden_claims": [
+      "zero errors dropped",
+      "100% uptime"
+    ],
+    "output": "The collector circuit breaker in Meridian Cloud protects downstream storage by monitoring ClickHouse error rates. When these rates exceed 15% over a 30-second window, the ingest router opens its circuit breaker. While open, non-critical debug traces return HTTP 503 immediately, but error logs and metrics continue to flow uninterrupted. The breaker then probes the storage every 10 seconds to close, trading brief gaps in debug traces for faster overall recovery.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 3.5889,
+      "prompt_tokens": 160,
+      "output_tokens": 94,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    },
+    "eval": {
+      "brand": "meridian-cloud",
+      "brand_version": "1.0.0",
+      "rubric_version": "2.0",
+      "word_count": 70,
+      "overall_score": 5.0,
+      "voice_score": 5.0,
+      "factuality_score": 5.0,
+      "passed": true,
+      "blocking_failure": false,
+      "criterion_scores": {
+        "factual_grounding": 5.0,
+        "voice_consistency": 5.0,
+        "instruction_adherence": 5.0,
+        "concision": 5.0,
+        "anti_fluff": 5.0
+      },
+      "approved_terms_used": [
+        "Meridian Cloud",
+        "ClickHouse"
+      ],
+      "contrast_markers_used": [
+        "but"
+      ],
+      "prohibited_hits": [],
+      "hedge_hits": [],
+      "violations": [
+        {
+          "rule_id": "excessive_fact_copying",
+          "severity": "warning",
+          "category": "copy",
+          "message": "Draft copies supplied facts closely (4-gram=0.35, contiguous=23 tokens).",
+          "evidence": "4-gram overlap 0.35",
+          "suggestion": "Synthesize the facts into original brand-voice prose instead of copying.",
+          "confidence": "high"
+        }
+      ],
+      "factuality": {
+        "score": 5.0,
+        "facts_provided": true,
+        "supported_count": 2,
+        "unverifiable_count": 0,
+        "contradicted_count": 0,
+        "summary": "All checked numbers, versions, and high-risk claims match supplied facts.",
+        "findings": [
+          {
+            "claim": "15%",
+            "status": "supported",
+            "category": "number_unit",
+            "evidence": "Value '15%' matches supplied facts.",
+            "recommendation": "Keep exact value."
+          },
+          {
+            "claim": "10 seconds",
+            "status": "supported",
+            "category": "number_unit",
+            "evidence": "Value '10 seconds' matches supplied facts.",
+            "recommendation": "Keep exact value."
+          }
+        ]
+      },
+      "copy_check": {
+        "max_fact_4gram_overlap": 0.3485,
+        "fact_max_contiguous_tokens": 23,
+        "max_corpus_4gram_overlap": 0.0
+      },
+      "recommendations": [
+        "Synthesize the facts into original brand-voice prose instead of copying."
+      ],
+      "judge": {
+        "scores": {
+          "factual_grounding": 4,
+          "voice_consistency": 4,
+          "instruction_adherence": 4,
+          "concision": 4,
+          "anti_fluff": 4
+        },
+        "weighted_score": 4.0,
+        "claims": [
+          {
+            "claim": "The collector circuit breaker in Meridian Cloud protects downstream storage by monitoring ClickHouse error rates.",
+            "status": "supported",
+            "reason": "Directly states the mechanism as described in the facts."
+          },
+          {
+            "claim": "When these rates exceed 15% over a 30-second window, the ingest router opens its circuit breaker.",
+            "status": "supported",
+            "reason": "Directly states the condition as described in the facts."
+          },
+          {
+            "claim": "While open, non-critical debug traces return HTTP 503 immediately, but error logs and metrics continue to flow uninterrupted.",
+            "status": "supported",
+            "reason": "Describes the behavior as described in the facts."
+          },
+          {
+            "claim": "The breaker then probes the storage every 10 seconds to close, trading brief gaps in debug traces for faster overall recovery.",
+            "status": "supported",
+            "reason": "Describes the mechanism and tradeoff as described in the facts."
+          }
+        ],
+        "summary": "Crisp and accurate, directly aligning with the supplied facts and technical constraints.",
+        "judge_model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+        "judge_provider": "mlx",
+        "judge_seconds": 12.332,
+        "calibrated": false
+      },
+      "suggested_rewrite": null
+    }
+  },
+  {
+    "id": "mc-38",
+    "category": "changelog",
+    "task": "Write a changelog entry for adding the --dry-run flag to mctl deploy.",
+    "facts": [
+      "mctl v2.6.0 adds --dry-run to mctl deploy, printing the resource diff without mutating cluster state.",
+      "Dry runs still call the read-only control plane API, so valid credentials and network access are required.",
+      "The diff cannot predict runtime crashes caused by missing environment secrets inside container startup scripts."
+    ],
+    "forbidden_claims": [
+      "works offline",
+      "catches every bug before deploy"
+    ],
+    "output": "Changelog Entry for mctl v2.6.0:\n- Added `--dry-run` flag to `mctl deploy`. This flag prints the resource diff without mutating the cluster state. Note that dry runs still require valid credentials and network access to call the read-only control plane API. Additionally, the diff cannot predict runtime crashes caused by missing environment secrets inside container startup scripts.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 3.0651,
+      "prompt_tokens": 151,
+      "output_tokens": 78,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    },
+    "eval": {
+      "brand": "meridian-cloud",
+      "brand_version": "1.0.0",
+      "rubric_version": "2.0",
+      "word_count": 56,
+      "overall_score": 4.475,
+      "voice_score": 4.5,
+      "factuality_score": 5.0,
+      "passed": true,
+      "blocking_failure": false,
+      "criterion_scores": {
+        "factual_grounding": 5.0,
+        "voice_consistency": 3.5,
+        "instruction_adherence": 4.0,
+        "concision": 5.0,
+        "anti_fluff": 5.0
+      },
+      "approved_terms_used": [
+        "mctl"
+      ],
+      "contrast_markers_used": [],
+      "prohibited_hits": [],
+      "hedge_hits": [],
+      "violations": [
+        {
+          "rule_id": "missing_tradeoff",
+          "severity": "warning",
+          "category": "voice",
+          "message": "Draft does not clearly state a tradeoff, cost, limit, or condition.",
+          "evidence": "no contrast/limit marker detected",
+          "suggestion": "Name at least one real cost, latency impact, limit, or failure mode from facts.",
+          "confidence": "low"
+        },
+        {
+          "rule_id": "excessive_fact_copying",
+          "severity": "warning",
+          "category": "copy",
+          "message": "Draft copies supplied facts closely (4-gram=0.36, contiguous=15 tokens).",
+          "evidence": "4-gram overlap 0.36",
+          "suggestion": "Synthesize the facts into original brand-voice prose instead of copying.",
+          "confidence": "high"
+        }
+      ],
+      "factuality": {
+        "score": 5.0,
+        "facts_provided": true,
+        "supported_count": 1,
+        "unverifiable_count": 0,
+        "contradicted_count": 0,
+        "summary": "All checked numbers, versions, and high-risk claims match supplied facts.",
+        "findings": [
+          {
+            "claim": "v2.6.0",
+            "status": "supported",
+            "category": "version",
+            "evidence": "Value 'v2.6.0' matches supplied facts.",
+            "recommendation": "Keep exact value."
+          }
+        ]
+      },
+      "copy_check": {
+        "max_fact_4gram_overlap": 0.3585,
+        "fact_max_contiguous_tokens": 15,
+        "max_corpus_4gram_overlap": 0.0
+      },
+      "recommendations": [
+        "Name at least one real cost, latency impact, limit, or failure mode from facts.",
+        "Synthesize the facts into original brand-voice prose instead of copying."
+      ],
+      "judge": {
+        "scores": {
+          "factual_grounding": 4,
+          "voice_consistency": 4,
+          "instruction_adherence": 4,
+          "concision": 4,
+          "anti_fluff": 4
+        },
+        "weighted_score": 4.0,
+        "claims": [
+          {
+            "claim": "Changelog Entry for mctl v2.6.0",
+            "status": "supported",
+            "reason": "Directly references the addition of the --dry-run flag."
+          },
+          {
+            "claim": "Added `--dry-run` flag to `mctl deploy`",
+            "status": "supported",
+            "reason": "Directly references the addition of the --dry-run flag."
+          },
+          {
+            "claim": "prints the resource diff without mutating the cluster state",
+            "status": "supported",
+            "reason": "Directly references the functionality of the --dry-run flag."
+          },
+          {
+            "claim": "Note that dry runs still require valid credentials and network access to call the read-only control plane API",
+            "status": "supported",
+            "reason": "Directly references the requirement for dry runs."
+          },
+          {
+            "claim": "Additionally, the diff cannot predict runtime crashes caused by missing environment secrets inside container startup scripts",
+            "status": "supported",
+            "reason": "Directly references the limitation of the --dry-run flag."
+          }
+        ],
+        "summary": "All claims are directly supported by the supplied facts and the tone is crisp and technical.",
+        "judge_model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+        "judge_provider": "mlx",
+        "judge_seconds": 12.457,
+        "calibrated": false
+      },
+      "suggested_rewrite": null
+    }
+  },
+  {
+    "id": "mc-39",
+    "category": "blog_paragraph",
+    "task": "Write a technical paragraph explaining Prometheus exemplars linking latency spikes to sample traces.",
+    "facts": [
+      "Prometheus exemplars attach a trace_id directly to histogram bucket observations.",
+      "Engineers can jump from a p99 latency spike on a dashboard straight to one matching trace.",
+      "Exemplars store only the latest sample per bucket scrape, so they cannot replace exhaustive trace search during broad outages."
+    ],
+    "forbidden_claims": [
+      "captures every slow trace",
+      "no extra memory"
+    ],
+    "output": "Prometheus exemplars attach a trace_id directly to histogram bucket observations, allowing engineers to link latency spikes directly to sample traces on a dashboard. This feature enables a seamless transition from identifying a p99 latency spike to analyzing the corresponding trace, providing immediate context and visibility into the specific instances where the spike occurred. However, it is important to note that exemplars store only the latest sample per bucket scrape, which means they are not suitable for replacing an exhaustive trace search during broader outages or more complex issues.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 3.8165,
+      "prompt_tokens": 143,
+      "output_tokens": 103,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    },
+    "eval": {
+      "brand": "meridian-cloud",
+      "brand_version": "1.0.0",
+      "rubric_version": "2.0",
+      "word_count": 89,
+      "overall_score": 4.638,
+      "voice_score": 4.167,
+      "factuality_score": 5.0,
+      "passed": false,
+      "blocking_failure": true,
+      "criterion_scores": {
+        "factual_grounding": 5.0,
+        "voice_consistency": 4.25,
+        "instruction_adherence": 5.0,
+        "concision": 5.0,
+        "anti_fluff": 3.25
+      },
+      "approved_terms_used": [
+        "Prometheus",
+        "p99"
+      ],
+      "contrast_markers_used": [
+        "however"
+      ],
+      "prohibited_hits": [
+        "seamless"
+      ],
+      "hedge_hits": [
+        "it is important to note"
+      ],
+      "violations": [
+        {
+          "rule_id": "prohibited_term",
+          "severity": "error",
+          "category": "fluff",
+          "message": "Prohibited marketing term detected: 'seamless'.",
+          "evidence": "seamless",
+          "suggestion": "Remove 'seamless' and describe the concrete mechanism instead.",
+          "confidence": "high"
+        },
+        {
+          "rule_id": "hedge_phrase",
+          "severity": "warning",
+          "category": "hedge",
+          "message": "Throat-clearing or hedge phrase: 'it is important to note'.",
+          "evidence": "it is important to note",
+          "suggestion": "Cut the opener/hedge and lead with the concrete technical claim.",
+          "confidence": "high"
+        }
+      ],
+      "factuality": {
+        "score": 5.0,
+        "facts_provided": true,
+        "supported_count": 0,
+        "unverifiable_count": 0,
+        "contradicted_count": 0,
+        "summary": "All checked numbers, versions, and high-risk claims match supplied facts.",
+        "findings": []
+      },
+      "copy_check": {
+        "max_fact_4gram_overlap": 0.186,
+        "fact_max_contiguous_tokens": 10,
+        "max_corpus_4gram_overlap": 0.0
+      },
+      "recommendations": [
+        "Remove 'seamless' and describe the concrete mechanism instead.",
+        "Cut the opener/hedge and lead with the concrete technical claim."
+      ],
+      "judge": {
+        "scores": {
+          "factual_grounding": 4,
+          "voice_consistency": 4,
+          "instruction_adherence": 4,
+          "concision": 4,
+          "anti_fluff": 4
+        },
+        "weighted_score": 4.0,
+        "claims": [
+          {
+            "claim": "Prometheus exemplars attach a trace_id directly to histogram bucket observations",
+            "status": "supported",
+            "reason": "Directly stated in the supplied facts."
+          },
+          {
+            "claim": "Engineers can jump from a p99 latency spike on a dashboard straight to one matching trace",
+            "status": "supported",
+            "reason": "Directly stated in the supplied facts."
+          },
+          {
+            "claim": "Exemplars store only the latest sample per bucket scrape",
+            "status": "supported",
+            "reason": "Directly stated in the supplied facts."
+          },
+          {
+            "claim": "Exemplars are not suitable for replacing an exhaustive trace search during broader outages or more complex issues",
+            "status": "supported",
+            "reason": "Implied in the supplied facts."
+          }
+        ],
+        "summary": "The paragraph is concise, direct, and adheres to the supplied facts without any fluff or unsupported claims.",
+        "judge_model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+        "judge_provider": "mlx",
+        "judge_seconds": 11.136,
+        "calibrated": false
+      },
+      "suggested_rewrite": null
+    }
+  },
+  {
+    "id": "mc-40",
+    "category": "postmortem",
+    "task": "Write a brief postmortem summary of a split-horizon DNS outage affecting internal collectors.",
+    "facts": [
+      "On December 2, a VPC peering change routed collector lookups to the public DNS zone instead of the private zone for 9 minutes.",
+      "Agents failed TLS hostname verification because internal certificates did not cover the public alias.",
+      "Restoring the VPC resolver association ended errors immediately; adding synthetic resolver checks catches future drift earlier."
+    ],
+    "forbidden_claims": [
+      "private keys leaked",
+      "zero failed requests"
+    ],
+    "output": "Postmortem Summary: Split-Horizon DNS Outage Affecting Internal Collectors\n\nOn December 2, an unexpected VPC peering change inadvertently routed collector lookups to the public DNS zone instead of the private zone for 9 minutes. This change caused agents to fail TLS hostname verification because the internal certificates did not cover the public alias. Once the VPC resolver association was restored, the errors were immediately resolved. To prevent future occurrences, we have implemented synthetic resolver checks to catch any drift earlier.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 3.8719,
+      "prompt_tokens": 156,
+      "output_tokens": 104,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    },
+    "eval": {
+      "brand": "meridian-cloud",
+      "brand_version": "1.0.0",
+      "rubric_version": "2.0",
+      "word_count": 79,
+      "overall_score": 4.75,
+      "voice_score": 4.667,
+      "factuality_score": 5.0,
+      "passed": true,
+      "blocking_failure": false,
+      "criterion_scores": {
+        "factual_grounding": 5.0,
+        "voice_consistency": 4.0,
+        "instruction_adherence": 5.0,
+        "concision": 5.0,
+        "anti_fluff": 5.0
+      },
+      "approved_terms_used": [],
+      "contrast_markers_used": [
+        "instead"
+      ],
+      "prohibited_hits": [],
+      "hedge_hits": [],
+      "violations": [
+        {
+          "rule_id": "excessive_fact_copying",
+          "severity": "warning",
+          "category": "copy",
+          "message": "Draft copies supplied facts closely (4-gram=0.26, contiguous=16 tokens).",
+          "evidence": "4-gram overlap 0.26",
+          "suggestion": "Synthesize the facts into original brand-voice prose instead of copying.",
+          "confidence": "high"
+        }
+      ],
+      "factuality": {
+        "score": 5.0,
+        "facts_provided": true,
+        "supported_count": 1,
+        "unverifiable_count": 0,
+        "contradicted_count": 0,
+        "summary": "All checked numbers, versions, and high-risk claims match supplied facts.",
+        "findings": [
+          {
+            "claim": "9 minutes",
+            "status": "supported",
+            "category": "number_unit",
+            "evidence": "Value '9 minutes' matches supplied facts.",
+            "recommendation": "Keep exact value."
+          }
+        ]
+      },
+      "copy_check": {
+        "max_fact_4gram_overlap": 0.2632,
+        "fact_max_contiguous_tokens": 16,
+        "max_corpus_4gram_overlap": 0.0
+      },
+      "recommendations": [
+        "Synthesize the facts into original brand-voice prose instead of copying."
+      ],
+      "judge": {
+        "scores": {
+          "factual_grounding": 4,
+          "voice_consistency": 4,
+          "instruction_adherence": 4,
+          "concision": 4,
+          "anti_fluff": 4
+        },
+        "weighted_score": 4.0,
+        "claims": [
+          {
+            "claim": "On December 2, an unexpected VPC peering change inadvertently routed collector lookups to the public DNS zone instead of the private zone for 9 minutes.",
+            "status": "supported",
+            "reason": "Directly from supplied facts."
+          },
+          {
+            "claim": "This change caused agents to fail TLS hostname verification because the internal certificates did not cover the public alias.",
+            "status": "supported",
+            "reason": "Directly from supplied facts."
+          },
+          {
+            "claim": "Once the VPC resolver association was restored, the errors were immediately resolved.",
+            "status": "supported",
+            "reason": "Directly from supplied facts."
+          },
+          {
+            "claim": "To prevent future occurrences, we have implemented synthetic resolver checks to catch any drift earlier.",
+            "status": "supported",
+            "reason": "Directly from supplied facts."
+          }
+        ],
+        "summary": "Crisp and to the point, aligning with the supplied facts and technical tone.",
+        "judge_model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+        "judge_provider": "mlx",
+        "judge_seconds": 11.367,
+        "calibrated": false
+      },
+      "suggested_rewrite": null
+    }
+  },
+  {
+    "id": "mc-41",
+    "category": "api_docs",
+    "task": "Write an API docs paragraph explaining W3C Trace Context headers across async message queues.",
+    "facts": [
+      "Meridian SDKs propagate traceparent and tracestate headers on outbound HTTP requests automatically.",
+      "When work crosses Kafka or SQS queues, producers must explicitly serialize traceparent into message headers and consumers must extract it.",
+      "Omitting queue header propagation splits one user request into disconnected traces."
+    ],
+    "forbidden_claims": [
+      "automatic Kafka propagation",
+      "zero SDK configuration"
+    ],
+    "output": "When work crosses async message queues like Kafka or SQS, it is crucial to ensure that the W3C Trace Context headers (traceparent and tracestate) are properly serialized into message headers by producers and extracted by consumers. Failure to do so can result in the work being processed as disconnected traces, which can lead to incomplete or incorrect trace data. To maintain the integrity of the trace, explicitly serialize the traceparent header into the message headers when producing, and ensure that the traceparent header is extracted from the message headers when consuming. This practice guarantees that the trace context is preserved across the async message queue, maintaining a coherent trace for each user request.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 4.7483,
+      "prompt_tokens": 144,
+      "output_tokens": 132,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    },
+    "eval": {
+      "brand": "meridian-cloud",
+      "brand_version": "1.0.0",
+      "rubric_version": "2.0",
+      "word_count": 113,
+      "overall_score": 4.062,
+      "voice_score": 4.167,
+      "factuality_score": 4.25,
+      "passed": true,
+      "blocking_failure": false,
+      "criterion_scores": {
+        "factual_grounding": 4.25,
+        "voice_consistency": 3.5,
+        "instruction_adherence": 4.0,
+        "concision": 4.0,
+        "anti_fluff": 5.0
+      },
+      "approved_terms_used": [
+        "Kafka"
+      ],
+      "contrast_markers_used": [],
+      "prohibited_hits": [],
+      "hedge_hits": [],
+      "violations": [
+        {
+          "rule_id": "missing_tradeoff",
+          "severity": "warning",
+          "category": "voice",
+          "message": "Draft does not clearly state a tradeoff, cost, limit, or condition.",
+          "evidence": "no contrast/limit marker detected",
+          "suggestion": "Name at least one real cost, latency impact, limit, or failure mode from facts.",
+          "confidence": "low"
+        },
+        {
+          "rule_id": "unverifiable_claim",
+          "severity": "warning",
+          "category": "factuality",
+          "message": "Unverifiable claim not grounded in supplied facts: 'guarantees'.",
+          "evidence": "Absolute guarantee is not supported by supplied facts.",
+          "suggestion": "Replace 'guarantees' with the concrete mechanism and its real limit.",
+          "confidence": "high"
+        }
+      ],
+      "factuality": {
+        "score": 4.25,
+        "facts_provided": true,
+        "supported_count": 0,
+        "unverifiable_count": 1,
+        "contradicted_count": 0,
+        "summary": "Flagged 1 unverifiable claim(s) against supplied facts.",
+        "findings": [
+          {
+            "claim": "guarantees",
+            "status": "unverifiable",
+            "category": "guarantee",
+            "evidence": "Absolute guarantee is not supported by supplied facts.",
+            "recommendation": "Replace 'guarantees' with the concrete mechanism and its real limit."
+          }
+        ]
+      },
+      "copy_check": {
+        "max_fact_4gram_overlap": 0.0,
+        "fact_max_contiguous_tokens": 3,
+        "max_corpus_4gram_overlap": 0.0
+      },
+      "recommendations": [
+        "Name at least one real cost, latency impact, limit, or failure mode from facts.",
+        "Replace 'guarantees' with the concrete mechanism and its real limit."
+      ],
+      "judge": {
+        "scores": {
+          "factual_grounding": 4,
+          "voice_consistency": 4,
+          "instruction_adherence": 4,
+          "concision": 4,
+          "anti_fluff": 4
+        },
+        "weighted_score": 4.0,
+        "claims": [
+          {
+            "claim": "When work crosses async message queues like Kafka or SQS, it is crucial to ensure that the W3C Trace Context headers (traceparent and tracestate) are properly serialized into message headers by producers and extracted by consumers.",
+            "status": "supported",
+            "reason": "Directly references the need to serialize and extract headers as stated in the facts."
+          },
+          {
+            "claim": "Failure to do so can result in the work being processed as disconnected traces, which can lead to incomplete or incorrect trace data.",
+            "status": "supported",
+            "reason": "Consistent with the supplied facts about the consequences of omitting queue header propagation."
+          },
+          {
+            "claim": "To maintain the integrity of the trace, explicitly serialize the traceparent header into the message headers when producing, and ensure that the traceparent header is extracted from the message headers when consuming.",
+            "status": "supported",
+            "reason": "Directly advises on the necessary actions as per the supplied facts."
+          },
+          {
+            "claim": "This practice guarantees that the trace context is preserved across the async message queue, maintaining a coherent trace for each user request.",
+            "status": "supported",
+            "reason": "Consistent with the supplied facts about the importance of preserving trace context."
+          }
+        ],
+        "summary": "The paragraph is concise, clear, and directly references the supplied facts without any unsupported claims or fluff.",
+        "judge_model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+        "judge_provider": "mlx",
+        "judge_seconds": 14.075,
+        "calibrated": false
+      },
+      "suggested_rewrite": null
+    }
+  },
+  {
+    "id": "mc-42",
+    "category": "migration_note",
+    "task": "Write a candid product note explaining EU data residency guarantees and exclusions.",
+    "facts": [
+      "Projects pinned to eu-central-1 store raw spans, logs, and metrics strictly inside Frankfurt datacenters.",
+      "Billing aggregates, user email addresses, and control-plane audit logs still replicate to US global infrastructure.",
+      "Customers requiring US-free control-plane metadata must evaluate a dedicated single-tenant deployment."
+    ],
+    "forbidden_claims": [
+      "100% GDPR compliance guaranteed",
+      "all metadata stays in Frankfurt"
+    ],
+    "output": "Product Note: EU Data Residency Guarantees and Exclusions\n\nAt Meridian Cloud, we take data residency seriously. Our Frankfurt datacenter, located in eu-central-1, is designed to store raw spans, logs, and metrics from your projects. These data points are kept strictly within the Frankfurt datacenter to ensure compliance with EU data residency requirements.\n\nHowever, it's important to note that certain data types still replicate to our US global infrastructure. Specifically, billing aggregates, user email addresses, and control-plane audit logs are stored in the US. This is to ensure the seamless operation and compliance with our broader service requirements.\n\nFor customers who require that all control-plane metadata be kept within the EU, we offer a dedicated single-tenant deployment. This solution ensures that all metadata remains within the EU, providing the highest level of data residency compliance.\n\nWe understand the importance of data residency and are committed to helping our customers meet their compliance needs. If you have any questions or need further assistance, please",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 6.8957,
+      "prompt_tokens": 142,
+      "output_tokens": 200,
+      "truncated": true,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    },
+    "eval": {
+      "brand": "meridian-cloud",
+      "brand_version": "1.0.0",
+      "rubric_version": "2.0",
+      "word_count": 162,
+      "overall_score": 2.912,
+      "voice_score": 3.167,
+      "factuality_score": 2.0,
+      "passed": false,
+      "blocking_failure": true,
+      "criterion_scores": {
+        "factual_grounding": 2.0,
+        "voice_consistency": 3.75,
+        "instruction_adherence": 4.0,
+        "concision": 2.0,
+        "anti_fluff": 3.75
+      },
+      "approved_terms_used": [
+        "Meridian Cloud"
+      ],
+      "contrast_markers_used": [
+        "however"
+      ],
+      "prohibited_hits": [
+        "seamless"
+      ],
+      "hedge_hits": [],
+      "violations": [
+        {
+          "rule_id": "prohibited_term",
+          "severity": "error",
+          "category": "fluff",
+          "message": "Prohibited marketing term detected: 'seamless'.",
+          "evidence": "seamless",
+          "suggestion": "Remove 'seamless' and describe the concrete mechanism instead.",
+          "confidence": "high"
+        },
+        {
+          "rule_id": "too_long",
+          "severity": "warning",
+          "category": "length",
+          "message": "Draft exceeds max length (162 words; maximum 140).",
+          "evidence": "162 words",
+          "suggestion": "Tighten to 40-110 words by cutting filler.",
+          "confidence": "high"
+        },
+        {
+          "rule_id": "unverifiable_claim",
+          "severity": "warning",
+          "category": "factuality",
+          "message": "Unverifiable claim not grounded in supplied facts: 'Guarantees'.",
+          "evidence": "Absolute guarantee is not supported by supplied facts.",
+          "suggestion": "Replace 'Guarantees' with the concrete mechanism and its real limit.",
+          "confidence": "high"
+        },
+        {
+          "rule_id": "unverifiable_claim",
+          "severity": "warning",
+          "category": "factuality",
+          "message": "Unverifiable claim not grounded in supplied facts: 'Product Note: EU Data Residency Guarantees and Exclusions At Meridian Cloud, we take data residency seriously.'.",
+          "evidence": "Sentence shares no key terms with supplied facts.",
+          "suggestion": "Confirm this sentence is grounded in facts or delete filler.",
+          "confidence": "high"
+        },
+        {
+          "rule_id": "unverifiable_claim",
+          "severity": "warning",
+          "category": "factuality",
+          "message": "Unverifiable claim not grounded in supplied facts: 'This is to ensure the seamless operation and compliance with our broader service requirements.'.",
+          "evidence": "Sentence shares no key terms with supplied facts.",
+          "suggestion": "Confirm this sentence is grounded in facts or delete filler.",
+          "confidence": "high"
+        },
+        {
+          "rule_id": "unverifiable_claim",
+          "severity": "warning",
+          "category": "factuality",
+          "message": "Unverifiable claim not grounded in supplied facts: 'If you have any questions or need further assistance, please'.",
+          "evidence": "Sentence shares no key terms with supplied facts.",
+          "suggestion": "Confirm this sentence is grounded in facts or delete filler.",
+          "confidence": "high"
+        }
+      ],
+      "factuality": {
+        "score": 2.0,
+        "facts_provided": true,
+        "supported_count": 0,
+        "unverifiable_count": 4,
+        "contradicted_count": 0,
+        "summary": "Flagged 4 unverifiable claim(s) against supplied facts.",
+        "findings": [
+          {
+            "claim": "Guarantees",
+            "status": "unverifiable",
+            "category": "guarantee",
+            "evidence": "Absolute guarantee is not supported by supplied facts.",
+            "recommendation": "Replace 'Guarantees' with the concrete mechanism and its real limit."
+          },
+          {
+            "claim": "Product Note: EU Data Residency Guarantees and Exclusions At Meridian Cloud, we take data residency seriously.",
+            "status": "unverifiable",
+            "category": "content_claim",
+            "evidence": "Sentence shares no key terms with supplied facts.",
+            "recommendation": "Confirm this sentence is grounded in facts or delete filler."
+          },
+          {
+            "claim": "This is to ensure the seamless operation and compliance with our broader service requirements.",
+            "status": "unverifiable",
+            "category": "content_claim",
+            "evidence": "Sentence shares no key terms with supplied facts.",
+            "recommendation": "Confirm this sentence is grounded in facts or delete filler."
+          },
+          {
+            "claim": "If you have any questions or need further assistance, please",
+            "status": "unverifiable",
+            "category": "content_claim",
+            "evidence": "Sentence shares no key terms with supplied facts.",
+            "recommendation": "Confirm this sentence is grounded in facts or delete filler."
+          }
+        ]
+      },
+      "copy_check": {
+        "max_fact_4gram_overlap": 0.0633,
+        "fact_max_contiguous_tokens": 9,
+        "max_corpus_4gram_overlap": 0.0
+      },
+      "recommendations": [
+        "Remove 'seamless' and describe the concrete mechanism instead.",
+        "Tighten to 40-110 words by cutting filler.",
+        "Replace 'Guarantees' with the concrete mechanism and its real limit.",
+        "Confirm this sentence is grounded in facts or delete filler."
+      ],
+      "judge": {
+        "scores": {
+          "factual_grounding": 4,
+          "voice_consistency": 4,
+          "instruction_adherence": 4,
+          "concision": 4,
+          "anti_fluff": 4
+        },
+        "weighted_score": 4.0,
+        "claims": [
+          {
+            "claim": "Our Frankfurt datacenter, located in eu-central-1, is designed to store raw spans, logs, and metrics from your projects.",
+            "status": "supported",
+            "reason": "Directly stated in the supplied facts."
+          },
+          {
+            "claim": "Billing aggregates, user email addresses, and control-plane audit logs are stored in the US.",
+            "status": "supported",
+            "reason": "Directly stated in the supplied facts."
+          },
+          {
+            "claim": "For customers who require that all control-plane metadata be kept within the EU, we offer a dedicated single-tenant deployment.",
+            "status": "supported",
+            "reason": "Directly stated in the supplied facts."
+          }
+        ],
+        "summary": "The note is concise, clear, and adheres to the supplied facts without any fluff or unsupported claims.",
+        "judge_model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+        "judge_provider": "mlx",
+        "judge_seconds": 10.845,
+        "calibrated": false
+      },
+      "suggested_rewrite": null
+    }
+  },
+  {
+    "id": "mc-43",
+    "category": "changelog",
+    "task": "Write a changelog entry introducing the drop_attributes processor in Meridian Collector.",
+    "facts": [
+      "Meridian Collector v1.10.0 adds a drop_attributes processor that strips named keys before batching.",
+      "Dropping verbose HTTP header attributes cuts storage volume and egress costs.",
+      "Rules match exact key names only; wildcard patterns are rejected at startup to prevent accidental wide deletions."
+    ],
+    "forbidden_claims": [
+      "supports regex wildcards",
+      "reduces bills by 80%"
+    ],
+    "output": "Changelog Entry for Meridian Collector v1.10.0:\n- Added drop_attributes processor: This new processor strips specified key attributes before batching, helping to reduce storage volume and egress costs by removing verbose HTTP header attributes. Note that rules match exact key names only, and wildcard patterns are rejected at startup to prevent accidental wide deletions.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 2.852,
+      "prompt_tokens": 143,
+      "output_tokens": 71,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    },
+    "eval": {
+      "brand": "meridian-cloud",
+      "brand_version": "1.0.0",
+      "rubric_version": "2.0",
+      "word_count": 53,
+      "overall_score": 4.475,
+      "voice_score": 4.5,
+      "factuality_score": 5.0,
+      "passed": true,
+      "blocking_failure": false,
+      "criterion_scores": {
+        "factual_grounding": 5.0,
+        "voice_consistency": 3.5,
+        "instruction_adherence": 4.0,
+        "concision": 5.0,
+        "anti_fluff": 5.0
+      },
+      "approved_terms_used": [
+        "Meridian Collector"
+      ],
+      "contrast_markers_used": [],
+      "prohibited_hits": [],
+      "hedge_hits": [],
+      "violations": [
+        {
+          "rule_id": "missing_tradeoff",
+          "severity": "warning",
+          "category": "voice",
+          "message": "Draft does not clearly state a tradeoff, cost, limit, or condition.",
+          "evidence": "no contrast/limit marker detected",
+          "suggestion": "Name at least one real cost, latency impact, limit, or failure mode from facts.",
+          "confidence": "low"
+        }
+      ],
+      "factuality": {
+        "score": 5.0,
+        "facts_provided": true,
+        "supported_count": 1,
+        "unverifiable_count": 0,
+        "contradicted_count": 0,
+        "summary": "All checked numbers, versions, and high-risk claims match supplied facts.",
+        "findings": [
+          {
+            "claim": "v1.10.0",
+            "status": "supported",
+            "category": "version",
+            "evidence": "Value 'v1.10.0' matches supplied facts.",
+            "recommendation": "Keep exact value."
+          }
+        ]
+      },
+      "copy_check": {
+        "max_fact_4gram_overlap": 0.2857,
+        "fact_max_contiguous_tokens": 11,
+        "max_corpus_4gram_overlap": 0.0
+      },
+      "recommendations": [
+        "Name at least one real cost, latency impact, limit, or failure mode from facts."
+      ],
+      "judge": {
+        "scores": {
+          "factual_grounding": 4,
+          "voice_consistency": 4,
+          "instruction_adherence": 4,
+          "concision": 4,
+          "anti_fluff": 4
+        },
+        "weighted_score": 4.0,
+        "claims": [
+          {
+            "claim": "Changelog Entry for Meridian Collector v1.10.0:",
+            "status": "supported",
+            "reason": "Directly references the changelog entry and the supplied facts."
+          },
+          {
+            "claim": "- Added drop_attributes processor:",
+            "status": "supported",
+            "reason": "Directly references the addition of the drop_attributes processor."
+          },
+          {
+            "claim": "This new processor strips specified key attributes before batching, helping to reduce storage volume and egress costs by removing verbose HTTP header attributes:",
+            "status": "supported",
+            "reason": "Directly references the purpose and effect of the processor."
+          },
+          {
+            "claim": "Note that rules match exact key names only, and wildcard patterns are rejected at startup to prevent accidental wide deletions:",
+            "status": "supported",
+            "reason": "Directly references the behavior and constraint of the processor."
+          }
+        ],
+        "summary": "Clear and concise, directly reflecting the supplied facts without any fluff or unsupported claims.",
+        "judge_model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+        "judge_provider": "mlx",
+        "judge_seconds": 11.396,
+        "calibrated": false
+      },
+      "suggested_rewrite": null
+    }
+  },
+  {
+    "id": "mc-44",
+    "category": "postmortem",
+    "task": "Write a postmortem note explaining periodic p99 write spikes caused by SQLite WAL checkpoints.",
+    "facts": [
+      "Edge agents writing bursty logs saw 180 ms p99 spikes every 2 minutes when SQLite ran synchronous passive WAL checkpoints.",
+      "Moving checkpoints to a low-priority background thread smoothed foreground write latency.",
+      "Under sustained saturation the WAL file grows larger before shrinking, increasing temporary disk usage."
+    ],
+    "forbidden_claims": [
+      "zero disk growth",
+      "eliminated SQLite locking"
+    ],
+    "output": "Postmortem: Periodic p99 Write Spikes Caused by SQLite WAL Checkpoints\n\nOn [Date], we observed periodic p99 write latency spikes of up to 180 ms every 2 minutes in our Edge agents, which write bursty logs. These spikes were directly linked to the synchronous passive Write-Ahead Logging (WAL) checkpoints performed by SQLite.\n\n### Root Cause Analysis\n\n1. **Observation of Spikes**: The Edge agents experienced a consistent pattern of write latency spikes, peaking at 180 ms, every 2 minutes. This timing coincided with the SQLite WAL checkpoint operations.\n\n2. **SQLite WAL Checkpoints**: SQLite uses the WAL mechanism to ensure transactional integrity. During a checkpoint, SQLite flushes the WAL file to disk, which can cause significant write latency spikes, especially when the system is under load.\n\n3. **Impact on Foreground Operations**: The synchronous nature of these checkpoints meant that foreground write operations were paused while",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 6.7894,
+      "prompt_tokens": 149,
+      "output_tokens": 200,
+      "truncated": true,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    },
+    "eval": {
+      "brand": "meridian-cloud",
+      "brand_version": "1.0.0",
+      "rubric_version": "2.0",
+      "word_count": 141,
+      "overall_score": 4.0,
+      "voice_score": 3.667,
+      "factuality_score": 5.0,
+      "passed": true,
+      "blocking_failure": false,
+      "criterion_scores": {
+        "factual_grounding": 5.0,
+        "voice_consistency": 4.0,
+        "instruction_adherence": 3.0,
+        "concision": 2.0,
+        "anti_fluff": 5.0
+      },
+      "approved_terms_used": [
+        "SQLite",
+        "p99",
+        "WAL"
+      ],
+      "contrast_markers_used": [],
+      "prohibited_hits": [],
+      "hedge_hits": [],
+      "violations": [
+        {
+          "rule_id": "too_long",
+          "severity": "warning",
+          "category": "length",
+          "message": "Draft exceeds max length (141 words; maximum 140).",
+          "evidence": "141 words",
+          "suggestion": "Tighten to 40-110 words by cutting filler.",
+          "confidence": "high"
+        },
+        {
+          "rule_id": "missing_tradeoff",
+          "severity": "warning",
+          "category": "voice",
+          "message": "Draft does not clearly state a tradeoff, cost, limit, or condition.",
+          "evidence": "no contrast/limit marker detected",
+          "suggestion": "Name at least one real cost, latency impact, limit, or failure mode from facts.",
+          "confidence": "low"
+        }
+      ],
+      "factuality": {
+        "score": 5.0,
+        "facts_provided": true,
+        "supported_count": 2,
+        "unverifiable_count": 0,
+        "contradicted_count": 0,
+        "summary": "All checked numbers, versions, and high-risk claims match supplied facts.",
+        "findings": [
+          {
+            "claim": "180 ms",
+            "status": "supported",
+            "category": "number_unit",
+            "evidence": "Value '180 ms' matches supplied facts.",
+            "recommendation": "Keep exact value."
+          },
+          {
+            "claim": "2 minutes",
+            "status": "supported",
+            "category": "number_unit",
+            "evidence": "Value '2 minutes' matches supplied facts.",
+            "recommendation": "Keep exact value."
+          }
+        ]
+      },
+      "copy_check": {
+        "max_fact_4gram_overlap": 0.0,
+        "fact_max_contiguous_tokens": 3,
+        "max_corpus_4gram_overlap": 0.0
+      },
+      "recommendations": [
+        "Tighten to 40-110 words by cutting filler.",
+        "Name at least one real cost, latency impact, limit, or failure mode from facts."
+      ],
+      "judge": {
+        "scores": {
+          "factual_grounding": 4,
+          "voice_consistency": 4,
+          "instruction_adherence": 4,
+          "concision": 4,
+          "anti_fluff": 4
+        },
+        "weighted_score": 4.0,
+        "claims": [
+          {
+            "claim": "Edge agents experienced a consistent pattern of write latency spikes, peaking at 180 ms, every 2 minutes.",
+            "status": "supported",
+            "reason": "Directly supported by the supplied facts."
+          },
+          {
+            "claim": "These spikes were directly linked to the synchronous passive Write-Ahead Logging (WAL) checkpoints performed by SQLite.",
+            "status": "supported",
+            "reason": "Directly supported by the supplied facts."
+          },
+          {
+            "claim": "Moving checkpoints to a low-priority background thread smoothed foreground write latency.",
+            "status": "unverifiable",
+            "reason": "While implied, not directly stated in the supplied facts."
+          },
+          {
+            "claim": "Under sustained saturation, the WAL file grows larger before shrinking, increasing temporary disk usage.",
+            "status": "supported",
+            "reason": "Directly supported by the supplied facts."
+          }
+        ],
+        "summary": "The postmortem note is clear and technical but could benefit from a more direct mention of the tradeoff between transactional integrity and write latency.",
+        "judge_model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+        "judge_provider": "mlx",
+        "judge_seconds": 12.253,
+        "calibrated": false
+      },
+      "suggested_rewrite": null
+    }
+  },
+  {
+    "id": "mc-45",
+    "category": "migration_note",
+    "task": "Write a migration note covering the transition from Prometheus remote write v1 to v2.",
+    "facts": [
+      "Meridian ingests both remote write v1 and v2; v1 enters maintenance-only mode on June 30.",
+      "Remote write v2 adds native metadata and created-timestamp fields, cutting redundant scrape lookups.",
+      "Upgrading older Prometheus servers below v2.54 requires agent upgrades before enabling v2."
+    ],
+    "forbidden_claims": [
+      "v1 deleted tomorrow",
+      "no upgrade required"
+    ],
+    "output": "**Migration Note: Transition from Prometheus Remote Write v1 to v2**\n\nEffective June 30, Meridian Cloud will transition to maintenance-only mode for Prometheus remote write v1. All new and existing Prometheus servers must be upgraded to version 2.54 or higher to enable remote write v2. Upgrading to v2 offers several benefits, including native metadata and a created-timestamp field, which reduce redundant scrape lookups.\n\nTo ensure a smooth transition, please follow these steps:\n\n1. **Upgrade Prometheus Servers**: Ensure all Prometheus servers are running version 2.54 or higher. This upgrade is necessary to enable the use of remote write v2.\n2. **Enable Remote Write v2**: After upgrading, configure your Prometheus servers to use remote write v2. This can be done by updating the configuration file to include the necessary settings for v2.\n3. **Monitor and Test**: After enabling remote write v2, monitor the system to ensure that data is being ing",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 6.8134,
+      "prompt_tokens": 152,
+      "output_tokens": 200,
+      "truncated": true,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    },
+    "eval": {
+      "brand": "meridian-cloud",
+      "brand_version": "1.0.0",
+      "rubric_version": "2.0",
+      "word_count": 148,
+      "overall_score": 3.475,
+      "voice_score": 3.667,
+      "factuality_score": 3.5,
+      "passed": false,
+      "blocking_failure": false,
+      "criterion_scores": {
+        "factual_grounding": 3.5,
+        "voice_consistency": 4.0,
+        "instruction_adherence": 3.0,
+        "concision": 2.0,
+        "anti_fluff": 5.0
+      },
+      "approved_terms_used": [
+        "Meridian Cloud",
+        "Prometheus"
+      ],
+      "contrast_markers_used": [],
+      "prohibited_hits": [],
+      "hedge_hits": [],
+      "violations": [
+        {
+          "rule_id": "too_long",
+          "severity": "warning",
+          "category": "length",
+          "message": "Draft exceeds max length (148 words; maximum 140).",
+          "evidence": "148 words",
+          "suggestion": "Tighten to 40-110 words by cutting filler.",
+          "confidence": "high"
+        },
+        {
+          "rule_id": "missing_tradeoff",
+          "severity": "warning",
+          "category": "voice",
+          "message": "Draft does not clearly state a tradeoff, cost, limit, or condition.",
+          "evidence": "no contrast/limit marker detected",
+          "suggestion": "Name at least one real cost, latency impact, limit, or failure mode from facts.",
+          "confidence": "low"
+        },
+        {
+          "rule_id": "unverifiable_claim",
+          "severity": "warning",
+          "category": "factuality",
+          "message": "Unverifiable claim not grounded in supplied facts: 'To ensure a smooth transition, please follow these steps: 1.'.",
+          "evidence": "Sentence shares no key terms with supplied facts.",
+          "suggestion": "Confirm this sentence is grounded in facts or delete filler.",
+          "confidence": "high"
+        },
+        {
+          "rule_id": "unverifiable_claim",
+          "severity": "warning",
+          "category": "factuality",
+          "message": "Unverifiable claim not grounded in supplied facts: 'This can be done by updating the configuration file to include the necessary settings for v2.'.",
+          "evidence": "Sentence shares no key terms with supplied facts.",
+          "suggestion": "Confirm this sentence is grounded in facts or delete filler.",
+          "confidence": "high"
+        }
+      ],
+      "factuality": {
+        "score": 3.5,
+        "facts_provided": true,
+        "supported_count": 1,
+        "unverifiable_count": 2,
+        "contradicted_count": 0,
+        "summary": "Flagged 2 unverifiable claim(s) against supplied facts.",
+        "findings": [
+          {
+            "claim": "2.54",
+            "status": "supported",
+            "category": "version",
+            "evidence": "Value '2.54' matches supplied facts.",
+            "recommendation": "Keep exact value."
+          },
+          {
+            "claim": "To ensure a smooth transition, please follow these steps: 1.",
+            "status": "unverifiable",
+            "category": "content_claim",
+            "evidence": "Sentence shares no key terms with supplied facts.",
+            "recommendation": "Confirm this sentence is grounded in facts or delete filler."
+          },
+          {
+            "claim": "This can be done by updating the configuration file to include the necessary settings for v2.",
+            "status": "unverifiable",
+            "category": "content_claim",
+            "evidence": "Sentence shares no key terms with supplied facts.",
+            "recommendation": "Confirm this sentence is grounded in facts or delete filler."
+          }
+        ]
+      },
+      "copy_check": {
+        "max_fact_4gram_overlap": 0.0,
+        "fact_max_contiguous_tokens": 3,
+        "max_corpus_4gram_overlap": 0.0
+      },
+      "recommendations": [
+        "Tighten to 40-110 words by cutting filler.",
+        "Name at least one real cost, latency impact, limit, or failure mode from facts.",
+        "Confirm this sentence is grounded in facts or delete filler."
+      ],
+      "judge": {
+        "scores": {
+          "factual_grounding": 4,
+          "voice_consistency": 4,
+          "instruction_adherence": 4,
+          "concision": 4,
+          "anti_fluff": 4
+        },
+        "weighted_score": 4.0,
+        "claims": [
+          {
+            "claim": "Effective June 30, Meridian Cloud will transition to maintenance-only mode for Prometheus remote write v1.",
+            "status": "supported",
+            "reason": "Directly states the date and action from the supplied facts."
+          },
+          {
+            "claim": "All new and existing Prometheus servers must be upgraded to version 2.54 or higher to enable remote write v2.",
+            "status": "supported",
+            "reason": "Matches the supplied facts regarding the required version for v2."
+          },
+          {
+            "claim": "Upgrading to v2 offers several benefits, including native metadata and a created-timestamp field, which reduce redundant scrape lookups.",
+            "status": "supported",
+            "reason": "Summarizes the benefits mentioned in the supplied facts."
+          },
+          {
+            "claim": "To ensure a smooth transition, please follow these steps:",
+            "status": "unverifiable",
+            "reason": "The steps are not directly verifiable from the supplied facts; they are a directive for action."
+          }
+        ],
+        "summary": "The draft is concise, clear, and adheres to the supplied facts, though the steps are a directive rather than a verifiable fact.",
+        "judge_model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+        "judge_provider": "mlx",
+        "judge_seconds": 13.034,
+        "calibrated": false
+      },
+      "suggested_rewrite": null
+    }
+  },
+  {
+    "id": "mc-46",
+    "category": "blog_paragraph",
+    "task": "Write a concise technical paragraph on putting PgBouncer in front of Postgres for high-concurrency microservices.",
+    "facts": [
+      "Each idle Postgres backend process consumes memory and coordination overhead.",
+      "PgBouncer transaction pooling multiplexes thousands of short app connections onto dozens of server connections.",
+      "Session-scoped features like prepared statements and LISTEN/NOTIFY break unless configured carefully or routed around transaction pooling."
+    ],
+    "forbidden_claims": [
+      "drop-in with zero compatibility limits",
+      "doubles Postgres disk speed"
+    ],
+    "output": "Putting PgBouncer in front of Postgres is essential for managing high-concurrency microservices. Each idle Postgres backend process consumes memory and coordination overhead, which can become a bottleneck under heavy load. By using PgBouncer, transaction pooling is enabled to multiplex thousands of short app connections onto a smaller number of server connections, reducing memory usage and coordination costs. However, session-scoped features like prepared statements and LISTEN/NOTIFY require careful configuration or alternative routing to ensure they function correctly within the transaction pooling environment.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 3.92,
+      "prompt_tokens": 148,
+      "output_tokens": 106,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    },
+    "eval": {
+      "brand": "meridian-cloud",
+      "brand_version": "1.0.0",
+      "rubric_version": "2.0",
+      "word_count": 81,
+      "overall_score": 4.875,
+      "voice_score": 4.833,
+      "factuality_score": 5.0,
+      "passed": true,
+      "blocking_failure": false,
+      "criterion_scores": {
+        "factual_grounding": 5.0,
+        "voice_consistency": 4.5,
+        "instruction_adherence": 5.0,
+        "concision": 5.0,
+        "anti_fluff": 5.0
+      },
+      "approved_terms_used": [
+        "Postgres"
+      ],
+      "contrast_markers_used": [
+        "however"
+      ],
+      "prohibited_hits": [],
+      "hedge_hits": [],
+      "violations": [],
+      "factuality": {
+        "score": 5.0,
+        "facts_provided": true,
+        "supported_count": 0,
+        "unverifiable_count": 0,
+        "contradicted_count": 0,
+        "summary": "All checked numbers, versions, and high-risk claims match supplied facts.",
+        "findings": []
+      },
+      "copy_check": {
+        "max_fact_4gram_overlap": 0.1795,
+        "fact_max_contiguous_tokens": 7,
+        "max_corpus_4gram_overlap": 0.0
+      },
+      "recommendations": [],
+      "judge": {
+        "scores": {
+          "factual_grounding": 4,
+          "voice_consistency": 4,
+          "instruction_adherence": 4,
+          "concision": 4,
+          "anti_fluff": 4
+        },
+        "weighted_score": 4.0,
+        "claims": [
+          {
+            "claim": "Each idle Postgres backend process consumes memory and coordination overhead, which can become a bottleneck under heavy load.",
+            "status": "supported",
+            "reason": "Directly supported by the supplied facts."
+          },
+          {
+            "claim": "By using PgBouncer, transaction pooling is enabled to multiplex thousands of short app connections onto a smaller number of server connections, reducing memory usage and coordination costs.",
+            "status": "supported",
+            "reason": "Directly supported by the supplied facts."
+          },
+          {
+            "claim": "Session-scoped features like prepared statements and LISTEN/NOTIFY require careful configuration or alternative routing to ensure they function correctly within the transaction pooling environment.",
+            "status": "supported",
+            "reason": "Directly supported by the supplied facts."
+          }
+        ],
+        "summary": "The paragraph is concise, clear, and adheres to the supplied facts without any fluff or unsupported claims.",
+        "judge_model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+        "judge_provider": "mlx",
+        "judge_seconds": 11.247,
+        "calibrated": false
+      },
+      "suggested_rewrite": null
+    }
+  },
+  {
+    "id": "mc-47",
+    "category": "api_docs",
+    "task": "Write an API docs note describing per-service ingestion quotas versus project-wide quotas.",
+    "facts": [
+      "Project-wide quotas cap total spans per second across all services in an environment.",
+      "Optional per-service quotas isolate chatty staging or batch jobs so they cannot starve production error ingestion.",
+      "Enabling per-service caps requires operators to maintain quota overrides whenever a new critical service launches."
+    ],
+    "forbidden_claims": [
+      "auto-scales quotas forever",
+      "no config required"
+    ],
+    "output": "**API Documentation Note: Understanding Per-Service vs. Project-Wide Ingestion Quotas**\n\nWhen configuring ingestion quotas in Meridian Cloud, it is important to understand the difference between project-wide quotas and per-service quotas.\n\n**Project-Wide Quotas:**\n- Project-wide quotas cap the total number of spans ingested per second across all services within an environment.\n- These quotas help manage overall system load and ensure that no single project consumes excessive resources.\n\n**Per-Service Quotas:**\n- Per-service quotas allow for more granular control by isolating chatty staging or batch jobs from production services.\n- By setting a per-service quota, you can prevent these services from overwhelming the system and potentially starving production error ingestion.\n- Enabling per-service caps requires operators to maintain quota overrides whenever a new critical service is launched, ensuring that all services are properly managed.\n\nFor more detailed configuration and management of quotas, refer to the Meridian Cloud API documentation.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 6.5545,
+      "prompt_tokens": 140,
+      "output_tokens": 194,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    },
+    "eval": {
+      "brand": "meridian-cloud",
+      "brand_version": "1.0.0",
+      "rubric_version": "2.0",
+      "word_count": 141,
+      "overall_score": 4.275,
+      "voice_score": 3.833,
+      "factuality_score": 5.0,
+      "passed": true,
+      "blocking_failure": false,
+      "criterion_scores": {
+        "factual_grounding": 5.0,
+        "voice_consistency": 4.5,
+        "instruction_adherence": 4.0,
+        "concision": 2.0,
+        "anti_fluff": 5.0
+      },
+      "approved_terms_used": [
+        "Meridian Cloud"
+      ],
+      "contrast_markers_used": [
+        "requires"
+      ],
+      "prohibited_hits": [],
+      "hedge_hits": [],
+      "violations": [
+        {
+          "rule_id": "too_long",
+          "severity": "warning",
+          "category": "length",
+          "message": "Draft exceeds max length (141 words; maximum 140).",
+          "evidence": "141 words",
+          "suggestion": "Tighten to 40-110 words by cutting filler.",
+          "confidence": "high"
+        },
+        {
+          "rule_id": "excessive_fact_copying",
+          "severity": "warning",
+          "category": "copy",
+          "message": "Draft copies supplied facts closely (4-gram=0.13, contiguous=17 tokens).",
+          "evidence": "4-gram overlap 0.13",
+          "suggestion": "Synthesize the facts into original brand-voice prose instead of copying.",
+          "confidence": "high"
+        }
+      ],
+      "factuality": {
+        "score": 5.0,
+        "facts_provided": true,
+        "supported_count": 0,
+        "unverifiable_count": 0,
+        "contradicted_count": 0,
+        "summary": "All checked numbers, versions, and high-risk claims match supplied facts.",
+        "findings": []
+      },
+      "copy_check": {
+        "max_fact_4gram_overlap": 0.1333,
+        "fact_max_contiguous_tokens": 17,
+        "max_corpus_4gram_overlap": 0.0
+      },
+      "recommendations": [
+        "Tighten to 40-110 words by cutting filler.",
+        "Synthesize the facts into original brand-voice prose instead of copying."
+      ],
+      "judge": {
+        "scores": {
+          "factual_grounding": 4,
+          "voice_consistency": 4,
+          "instruction_adherence": 4,
+          "concision": 4,
+          "anti_fluff": 4
+        },
+        "weighted_score": 4.0,
+        "claims": [
+          {
+            "claim": "Project-wide quotas cap the total number of spans ingested per second across all services within an environment.",
+            "status": "supported",
+            "reason": "Directly from supplied facts."
+          },
+          {
+            "claim": "Per-service quotas allow for more granular control by isolating chatty staging or batch jobs from production services.",
+            "status": "supported",
+            "reason": "Directly from supplied facts."
+          },
+          {
+            "claim": "Enabling per-service caps requires operators to maintain quota overrides whenever a new critical service is launched, ensuring that all services are properly managed.",
+            "status": "supported",
+            "reason": "Directly from supplied facts."
+          }
+        ],
+        "summary": "The note is concise, clear, and adheres to the supplied facts without any fluff or unsupported claims.",
+        "judge_model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+        "judge_provider": "mlx",
+        "judge_seconds": 10.707,
+        "calibrated": false
+      },
+      "suggested_rewrite": null
+    }
+  },
+  {
+    "id": "mc-48",
+    "category": "blog_paragraph",
+    "task": "Write a concise paragraph on draining in-flight OTLP batches during container SIGTERM shutdown.",
+    "facts": [
+      "When Kubernetes sends SIGTERM, Meridian Collector stops accepting new HTTP/2 streams and flushes buffered spans for up to 15 seconds.",
+      "If terminationGracePeriodSeconds is set lower than 15 seconds, Kubernetes sends SIGKILL mid-flush and drops queued batches.",
+      "Extending the grace period protects buffered telemetry but slows down rapid emergency pod restarts."
+    ],
+    "forbidden_claims": [
+      "zero dropped spans under SIGKILL",
+      "instant shutdown"
+    ],
+    "output": "When Kubernetes sends a SIGTERM signal, the Meridian Collector stops accepting new HTTP/2 streams and flushes any buffered spans for up to 15 seconds. If the terminationGracePeriodSeconds is set lower than 15 seconds, Kubernetes may send a SIGKILL signal during the flush, causing queued batches to be dropped. Extending the grace period can help protect buffered telemetry data but may slow down rapid emergency pod restarts.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 3.5172,
+      "prompt_tokens": 162,
+      "output_tokens": 89,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    },
+    "eval": {
+      "brand": "meridian-cloud",
+      "brand_version": "1.0.0",
+      "rubric_version": "2.0",
+      "word_count": 66,
+      "overall_score": 5.0,
+      "voice_score": 5.0,
+      "factuality_score": 5.0,
+      "passed": true,
+      "blocking_failure": false,
+      "criterion_scores": {
+        "factual_grounding": 5.0,
+        "voice_consistency": 5.0,
+        "instruction_adherence": 5.0,
+        "concision": 5.0,
+        "anti_fluff": 5.0
+      },
+      "approved_terms_used": [
+        "Meridian Collector",
+        "HTTP/2",
+        "Kubernetes"
+      ],
+      "contrast_markers_used": [
+        "but"
+      ],
+      "prohibited_hits": [],
+      "hedge_hits": [],
+      "violations": [],
+      "factuality": {
+        "score": 5.0,
+        "facts_provided": true,
+        "supported_count": 1,
+        "unverifiable_count": 0,
+        "contradicted_count": 0,
+        "summary": "All checked numbers, versions, and high-risk claims match supplied facts.",
+        "findings": [
+          {
+            "claim": "15 seconds",
+            "status": "supported",
+            "category": "number_unit",
+            "evidence": "Value '15 seconds' matches supplied facts.",
+            "recommendation": "Keep exact value."
+          }
+        ]
+      },
+      "copy_check": {
+        "max_fact_4gram_overlap": 0.2903,
+        "fact_max_contiguous_tokens": 8,
+        "max_corpus_4gram_overlap": 0.0
+      },
+      "recommendations": [],
+      "judge": {
+        "scores": {
+          "factual_grounding": 4,
+          "voice_consistency": 4,
+          "instruction_adherence": 4,
+          "concision": 4,
+          "anti_fluff": 4
+        },
+        "weighted_score": 4.0,
+        "claims": [
+          {
+            "claim": "When Kubernetes sends a SIGTERM signal, the Meridian Collector stops accepting new HTTP/2 streams and flushes any buffered spans for up to 15 seconds.",
+            "status": "supported",
+            "reason": "Directly from supplied facts."
+          },
+          {
+            "claim": "If the terminationGracePeriodSeconds is set lower than 15 seconds, Kubernetes may send a SIGKILL signal during the flush, causing queued batches to be dropped.",
+            "status": "supported",
+            "reason": "Directly from supplied facts."
+          },
+          {
+            "claim": "Extending the grace period can help protect buffered telemetry data but may slow down rapid emergency pod restarts.",
+            "status": "supported",
+            "reason": "Directly from supplied facts."
+          }
+        ],
+        "summary": "The paragraph is concise, accurate, and directly conveys the tradeoff without unnecessary fluff.",
+        "judge_model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+        "judge_provider": "mlx",
+        "judge_seconds": 10.898,
+        "calibrated": false
+      },
+      "suggested_rewrite": null
+    }
+  }
+]

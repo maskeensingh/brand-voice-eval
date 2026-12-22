@@ -1,0 +1,22 @@
+{
+  "updated_at": "2026-12-16T02:48:38.512317+00:00",
+  "sources": "complete",
+  "source_terms": 179,
+  "unit_tests": "7 passed",
+  "tokenizer_checks": "all chat template prefixes checked; return_dict=False required with Transformers 5",
+  "model_download": "complete",
+  "baseline": "complete",
+  "training": "complete",
+  "tuned": "complete",
+  "scoring": "failed",
+  "report": "pending",
+  "gguf_converter": "built locally; streaming adapter export regression test passed",
+  "gguf_export": "complete",
+  "ollama": "passed local GGUF import and generation smoke test; temporary server stopped",
+  "vllm": "not run: Linux CUDA host required",
+  "api_cloud_spend_usd": 0,
+  "background_jobs": "stopped",
+  "rerun": "./run_demo.sh; use EXPORT_GGUF=1 ./run_demo.sh to include export once prerequisites are installed",
+  "quality_gate": "failed: held-out mean 2.9125 -> 2.175; all 20 tuned generations reached token cap; do not deploy",
+  "artifact_validation": "20 paired outputs, matching model/input provenance, disjoint splits, three epochs, 128 finite adapter tensors, SHA256 checksums recorded"
+}

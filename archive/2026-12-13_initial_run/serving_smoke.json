@@ -1,0 +1,11 @@
+{
+  "model": "flyio-pilot-smoke",
+  "transport": "localhost:11435",
+  "seconds": 5.5559045830741525,
+  "response": "Idle virtual machines can stop to save resources.",
+  "output_tokens": 10,
+  "done_reason": "stop",
+  "load_and_generate_passed": true,
+  "quality_approved": false,
+  "note": "Runtime smoke test only; fine-tuned model failed the held-out quality gate."
+}

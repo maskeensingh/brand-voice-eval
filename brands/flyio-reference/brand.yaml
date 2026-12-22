@@ -1,0 +1,55 @@
+slug: flyio-reference
+name: "Fly.io Reference Cards (Metadata Only)"
+version: "1.0.0"
+description: >-
+  Historical reference-only bundle preserving the 20 verified Fly.io blog citation
+  cards (metadata + <=25-word excerpts). NOT licensed for model training or public
+  fine-tuning redistribution.
+audience: Backend and infrastructure engineers.
+license_note: >-
+  Third-party trademarks and content remain Fly.io's property. Fly.io is not a
+  sponsor or client. Metadata citation cards only; do not train models on scraped
+  Fly.io blog bodies without explicit authorization.
+tone_summary: >-
+  Dense, technical, opinionated infrastructure writing without marketing fluff.
+voice_tenets:
+  - "Lead with concrete infrastructure mechanisms."
+  - "Take defensible technical positions and name tradeoffs."
+  - "Avoid marketing buzzwords."
+approved_terms:
+  - Fly Machines
+  - Firecracker
+  - WireGuard
+  - Anycast
+  - BPF
+  - XDP
+  - SQLite
+  - Litestream
+  - Postgres
+  - flyctl
+prohibited_terms:
+  - seamless
+  - leverage
+  - unlock
+  - holistic
+  - paradigm
+  - delve
+  - supercharge
+  - empower
+  - game-changing
+  - robust
+length_policy:
+  min_words: 20
+  max_words: 150
+  target_min_words: 35
+  target_max_words: 110
+thresholds:
+  overall_pass: 3.5
+  voice_pass: 3.5
+  factuality_pass: 4.0
+  max_prohibited_hits: 0
+  max_copy_ngram_ratio: 0.35
+  block_ci_on_subjective_judge: false
+rubric_file: rubric.yaml
+style_guide_file: null
+dataset_file: null

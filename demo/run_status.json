@@ -1,22 +1,17 @@
 {
-  "updated_at": "2026-12-13T14:24:02.738635+00:00",
-  "sources": "complete",
-  "source_terms": 179,
-  "unit_tests": "7 passed",
-  "tokenizer_checks": "all chat template prefixes checked; return_dict=False required with Transformers 5",
-  "model_download": "complete",
-  "baseline": "complete",
-  "training": "complete",
-  "tuned": "complete",
-  "scoring": "complete",
-  "report": "complete",
-  "gguf_converter": "built locally; streaming adapter export regression test passed",
-  "gguf_export": "complete",
-  "ollama": "passed local GGUF import and generation smoke test; temporary server stopped",
-  "vllm": "not run: Linux CUDA host required",
+  "updated_at": "2026-12-22T12:15:00+00:00",
+  "status": "mvp_built_and_benchmarked",
+  "primary_demo_brand": "meridian-cloud",
+  "legacy_runs": {
+    "dec_13": "archived (failed quality gate: 2.9125 -> 2.175, 20/20 truncated; do not deploy flyio-pilot-smoke)",
+    "dec_16": "archived (INVALIDATED: 174/189 exact prompt-to-target leaks, mean_prompt_target_4gram=0.9213, mismatched temp/prompts)"
+  },
+  "dataset_gate": "passed (meridian-cloud: 48 original synthetic rows, 28 train / 8 val / 12 heldout, 0 errors, mean_prompt_target_4gram=0.0419)",
+  "clean_lora_training": "complete (lora-meridian-v1, 182.3s, 5.11 GB peak MLX RAM, selected epoch 2 val_loss=2.3559; rejected epoch 3 val_loss=2.7263)",
+  "fair_benchmark": "complete (eval/benchmarks/meridian-cloud-v1: base_minimal 4.33 vs base_prompted 4.66 vs lora_tuned 4.66; lora mean_fact_4gram=0.765)",
+  "quality_gate": "lora_tuned NOT approved for production voice deployment (tied prompting while copying facts heavily; judge uncalibrated)",
+  "judge_calibration": "not_calibrated (blind human eval pack exported; requires >=10 human-rated cases and QWK >= 0.70)",
+  "mvp_product": "FastAPI + SQLite + offline dashboard + CLI + GitHub Actions PR workflow ready",
   "api_cloud_spend_usd": 0,
-  "background_jobs": "complete; no temporary server running",
-  "rerun": "./run_demo.sh; use EXPORT_GGUF=1 ./run_demo.sh to include export once prerequisites are installed",
-  "quality_gate": "failed: held-out mean 2.9125 -> 2.175; all 20 tuned generations reached token cap; do not deploy",
-  "artifact_validation": "20 paired outputs, matching model/input provenance, disjoint splits, three epochs, 128 finite adapter tensors, SHA256 checksums recorded"
+  "vllm": "not run: Linux CUDA host required"
 }

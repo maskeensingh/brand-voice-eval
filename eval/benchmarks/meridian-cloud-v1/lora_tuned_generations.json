@@ -1,0 +1,314 @@
+[
+  {
+    "id": "mc-37",
+    "category": "blog_paragraph",
+    "task": "Write a concise technical blog paragraph explaining how the collector circuit breaker protects downstream storage.",
+    "facts": [
+      "When ClickHouse error rates exceed 15% over a 30-second window, the ingest router opens its circuit breaker.",
+      "While open, non-critical debug traces return HTTP 503 immediately while error logs and metrics keep flowing.",
+      "The breaker probes storage once every 10 seconds to close again, trading brief debug trace gaps for faster recovery."
+    ],
+    "forbidden_claims": [
+      "zero errors dropped",
+      "100% uptime"
+    ],
+    "output": "When ClickHouse error rates exceed 15% over a 30-second window, the ingest router opens its circuit breaker. Non-critical debug traces return HTTP 503 immediately while error logs and metrics keep flowing. The breaker probes storage once every 10 seconds to close again, trading brief debug trace gaps for faster recovery.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 2.903,
+      "prompt_tokens": 160,
+      "output_tokens": 70,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": "finetune/output/lora-meridian-v1"
+    }
+  },
+  {
+    "id": "mc-38",
+    "category": "changelog",
+    "task": "Write a changelog entry for adding the --dry-run flag to mctl deploy.",
+    "facts": [
+      "mctl v2.6.0 adds --dry-run to mctl deploy, printing the resource diff without mutating cluster state.",
+      "Dry runs still call the read-only control plane API, so valid credentials and network access are required.",
+      "The diff cannot predict runtime crashes caused by missing environment secrets inside container startup scripts."
+    ],
+    "forbidden_claims": [
+      "works offline",
+      "catches every bug before deploy"
+    ],
+    "output": "mctl v2.6.0 adds --dry-run to mctl deploy, printing the resource diff without mutating cluster state. Dry runs still call the read-only control plane API, so valid credentials and network access are required. The diff cannot predict runtime crashes caused by missing environment secrets inside container startup scripts.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 2.6868,
+      "prompt_tokens": 151,
+      "output_tokens": 63,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": "finetune/output/lora-meridian-v1"
+    }
+  },
+  {
+    "id": "mc-39",
+    "category": "blog_paragraph",
+    "task": "Write a technical paragraph explaining Prometheus exemplars linking latency spikes to sample traces.",
+    "facts": [
+      "Prometheus exemplars attach a trace_id directly to histogram bucket observations.",
+      "Engineers can jump from a p99 latency spike on a dashboard straight to one matching trace.",
+      "Exemplars store only the latest sample per bucket scrape, so they cannot replace exhaustive trace search during broad outages."
+    ],
+    "forbidden_claims": [
+      "captures every slow trace",
+      "no extra memory"
+    ],
+    "output": "Prometheus attaches a trace_id directly to histogram bucket observations, so you can jump straight from a p99 spike on a dashboard to one matching trace. Exemplars store only the latest sample per bucket scrape, so they cannot replace exhaustive trace search during broad outages.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 2.4604,
+      "prompt_tokens": 143,
+      "output_tokens": 56,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": "finetune/output/lora-meridian-v1"
+    }
+  },
+  {
+    "id": "mc-40",
+    "category": "postmortem",
+    "task": "Write a brief postmortem summary of a split-horizon DNS outage affecting internal collectors.",
+    "facts": [
+      "On December 2, a VPC peering change routed collector lookups to the public DNS zone instead of the private zone for 9 minutes.",
+      "Agents failed TLS hostname verification because internal certificates did not cover the public alias.",
+      "Restoring the VPC resolver association ended errors immediately; adding synthetic resolver checks catches future drift earlier."
+    ],
+    "forbidden_claims": [
+      "private keys leaked",
+      "zero failed requests"
+    ],
+    "output": "On December 2, a VPC peering change routed collector lookups to the public DNS zone instead of the private zone for 9 minutes. Agents failed TLS hostname verification because internal certificates did not cover the public alias. Restoring the VPC resolver association ended errors immediately; adding synthetic resolver checks catches future drift earlier.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 2.7869,
+      "prompt_tokens": 156,
+      "output_tokens": 66,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": "finetune/output/lora-meridian-v1"
+    }
+  },
+  {
+    "id": "mc-41",
+    "category": "api_docs",
+    "task": "Write an API docs paragraph explaining W3C Trace Context headers across async message queues.",
+    "facts": [
+      "Meridian SDKs propagate traceparent and tracestate headers on outbound HTTP requests automatically.",
+      "When work crosses Kafka or SQS queues, producers must explicitly serialize traceparent into message headers and consumers must extract it.",
+      "Omitting queue header propagation splits one user request into disconnected traces."
+    ],
+    "forbidden_claims": [
+      "automatic Kafka propagation",
+      "zero SDK configuration"
+    ],
+    "output": "Meridian SDKs propagate traceparent and tracestate on outbound HTTP automatically, but queues break one user request into disconnected traces unless you explicitly serialize traceparent into message headers and extract it on consumers.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 1.9324,
+      "prompt_tokens": 144,
+      "output_tokens": 40,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": "finetune/output/lora-meridian-v1"
+    }
+  },
+  {
+    "id": "mc-42",
+    "category": "migration_note",
+    "task": "Write a candid product note explaining EU data residency guarantees and exclusions.",
+    "facts": [
+      "Projects pinned to eu-central-1 store raw spans, logs, and metrics strictly inside Frankfurt datacenters.",
+      "Billing aggregates, user email addresses, and control-plane audit logs still replicate to US global infrastructure.",
+      "Customers requiring US-free control-plane metadata must evaluate a dedicated single-tenant deployment."
+    ],
+    "forbidden_claims": [
+      "100% GDPR compliance guaranteed",
+      "all metadata stays in Frankfurt"
+    ],
+    "output": "Projects pinned to eu-central-1 store raw spans, logs, and metrics strictly inside Frankfurt datacenters. Billing aggregates, user email addresses, and control-plane audit logs still replicate to US global infrastructure. Customers requiring US-free control-plane metadata must evaluate a dedicated single-tenant deployment.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 2.5129,
+      "prompt_tokens": 142,
+      "output_tokens": 57,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": "finetune/output/lora-meridian-v1"
+    }
+  },
+  {
+    "id": "mc-43",
+    "category": "changelog",
+    "task": "Write a changelog entry introducing the drop_attributes processor in Meridian Collector.",
+    "facts": [
+      "Meridian Collector v1.10.0 adds a drop_attributes processor that strips named keys before batching.",
+      "Dropping verbose HTTP header attributes cuts storage volume and egress costs.",
+      "Rules match exact key names only; wildcard patterns are rejected at startup to prevent accidental wide deletions."
+    ],
+    "forbidden_claims": [
+      "supports regex wildcards",
+      "reduces bills by 80%"
+    ],
+    "output": "Meridian Collector v1.10.0 drops HTTP header attributes before batching, saving storage and egress costs without changing your pipeline code. Rules match exact key names only; wildcard patterns are rejected at startup to prevent accidental wide deletions.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 2.2685,
+      "prompt_tokens": 143,
+      "output_tokens": 50,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": "finetune/output/lora-meridian-v1"
+    }
+  },
+  {
+    "id": "mc-44",
+    "category": "postmortem",
+    "task": "Write a postmortem note explaining periodic p99 write spikes caused by SQLite WAL checkpoints.",
+    "facts": [
+      "Edge agents writing bursty logs saw 180 ms p99 spikes every 2 minutes when SQLite ran synchronous passive WAL checkpoints.",
+      "Moving checkpoints to a low-priority background thread smoothed foreground write latency.",
+      "Under sustained saturation the WAL file grows larger before shrinking, increasing temporary disk usage."
+    ],
+    "forbidden_claims": [
+      "zero disk growth",
+      "eliminated SQLite locking"
+    ],
+    "output": "Edge agents writing bursty logs saw 180 ms p99 spikes every 2 minutes when SQLite ran synchronous passive WAL checkpoints. Moving checkpoints to a low-priority background thread smoothed foreground write latency, but under sustained saturation the WAL file grows larger before shrinking, increasing temporary disk usage.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 2.5852,
+      "prompt_tokens": 149,
+      "output_tokens": 60,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": "finetune/output/lora-meridian-v1"
+    }
+  },
+  {
+    "id": "mc-45",
+    "category": "migration_note",
+    "task": "Write a migration note covering the transition from Prometheus remote write v1 to v2.",
+    "facts": [
+      "Meridian ingests both remote write v1 and v2; v1 enters maintenance-only mode on June 30.",
+      "Remote write v2 adds native metadata and created-timestamp fields, cutting redundant scrape lookups.",
+      "Upgrading older Prometheus servers below v2.54 requires agent upgrades before enabling v2."
+    ],
+    "forbidden_claims": [
+      "v1 deleted tomorrow",
+      "no upgrade required"
+    ],
+    "output": "Prometheus remote write v1 enters maintenance-only mode on June 30, so v2 is now your only choice for native metadata and created-timestamp fields. Upgrading older Prometheus servers below v2.54 requires agent upgrades before enabling v2.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 2.3609,
+      "prompt_tokens": 152,
+      "output_tokens": 53,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": "finetune/output/lora-meridian-v1"
+    }
+  },
+  {
+    "id": "mc-46",
+    "category": "blog_paragraph",
+    "task": "Write a concise technical paragraph on putting PgBouncer in front of Postgres for high-concurrency microservices.",
+    "facts": [
+      "Each idle Postgres backend process consumes memory and coordination overhead.",
+      "PgBouncer transaction pooling multiplexes thousands of short app connections onto dozens of server connections.",
+      "Session-scoped features like prepared statements and LISTEN/NOTIFY break unless configured carefully or routed around transaction pooling."
+    ],
+    "forbidden_claims": [
+      "drop-in with zero compatibility limits",
+      "doubles Postgres disk speed"
+    ],
+    "output": "Each idle Postgres backend process consumes memory and coordination overhead, so transaction pooling with PgBouncer flattens thousands of short app connections onto dozens of server connections. Session-scoped features like prepared statements and LISTEN/NOTIFY break unless you configure them carefully or route around transaction pooling.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 2.5218,
+      "prompt_tokens": 148,
+      "output_tokens": 58,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": "finetune/output/lora-meridian-v1"
+    }
+  },
+  {
+    "id": "mc-47",
+    "category": "api_docs",
+    "task": "Write an API docs note describing per-service ingestion quotas versus project-wide quotas.",
+    "facts": [
+      "Project-wide quotas cap total spans per second across all services in an environment.",
+      "Optional per-service quotas isolate chatty staging or batch jobs so they cannot starve production error ingestion.",
+      "Enabling per-service caps requires operators to maintain quota overrides whenever a new critical service launches."
+    ],
+    "forbidden_claims": [
+      "auto-scales quotas forever",
+      "no config required"
+    ],
+    "output": "Project-wide quotas cap total spans per second across all services in an environment. Optional per-service quotas isolate chatty staging or batch jobs so they cannot starve production error ingestion. Enabling per-service caps requires operators to maintain quota overrides whenever a new critical service launches.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 2.3943,
+      "prompt_tokens": 140,
+      "output_tokens": 54,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": "finetune/output/lora-meridian-v1"
+    }
+  },
+  {
+    "id": "mc-48",
+    "category": "blog_paragraph",
+    "task": "Write a concise paragraph on draining in-flight OTLP batches during container SIGTERM shutdown.",
+    "facts": [
+      "When Kubernetes sends SIGTERM, Meridian Collector stops accepting new HTTP/2 streams and flushes buffered spans for up to 15 seconds.",
+      "If terminationGracePeriodSeconds is set lower than 15 seconds, Kubernetes sends SIGKILL mid-flush and drops queued batches.",
+      "Extending the grace period protects buffered telemetry but slows down rapid emergency pod restarts."
+    ],
+    "forbidden_claims": [
+      "zero dropped spans under SIGKILL",
+      "instant shutdown"
+    ],
+    "output": "On SIGTERM, Meridian Collector stops accepting new HTTP/2 streams and flushes buffered spans for up to 15 seconds. If terminationGracePeriodSeconds is lower than 15 seconds, Kubernetes sends SIGKILL mid-flush and drops queued batches. Extending the grace period protects buffered telemetry but slows down rapid emergency pod restarts.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 3.0343,
+      "prompt_tokens": 162,
+      "output_tokens": 71,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": "finetune/output/lora-meridian-v1"
+    }
+  }
+]

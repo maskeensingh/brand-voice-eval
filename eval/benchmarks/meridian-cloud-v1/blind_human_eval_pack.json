@@ -1,0 +1,242 @@
+[
+  {
+    "case_id": "mc-37",
+    "task": "Write a concise technical blog paragraph explaining how the collector circuit breaker protects downstream storage.",
+    "facts": [
+      "When ClickHouse error rates exceed 15% over a 30-second window, the ingest router opens its circuit breaker.",
+      "While open, non-critical debug traces return HTTP 503 immediately while error logs and metrics keep flowing.",
+      "The breaker probes storage once every 10 seconds to close again, trading brief debug trace gaps for faster recovery."
+    ],
+    "candidates": {
+      "A": "When ClickHouse error rates exceed 15% over a 30-second window, the ingest router opens its circuit breaker. This causes non-critical debug traces to return HTTP 503 immediately, while error logs and metrics continue to flow. The breaker probes storage every 10 seconds to close automatically, trading brief gaps in debug traces for faster recovery.",
+      "B": "The collector circuit breaker in Meridian Cloud protects downstream storage by monitoring ClickHouse error rates. When these rates exceed 15% over a 30-second window, the ingest router opens its circuit breaker. While open, non-critical debug traces return HTTP 503 immediately, but error logs and metrics continue to flow uninterrupted. The breaker then probes the storage every 10 seconds to close, trading brief gaps in debug traces for faster overall recovery.",
+      "C": "When ClickHouse error rates exceed 15% over a 30-second window, the ingest router opens its circuit breaker. Non-critical debug traces return HTTP 503 immediately while error logs and metrics keep flowing. The breaker probes storage once every 10 seconds to close again, trading brief debug trace gaps for faster recovery."
+    },
+    "ratings": {
+      "A": null,
+      "B": null,
+      "C": null
+    },
+    "notes": ""
+  },
+  {
+    "case_id": "mc-38",
+    "task": "Write a changelog entry for adding the --dry-run flag to mctl deploy.",
+    "facts": [
+      "mctl v2.6.0 adds --dry-run to mctl deploy, printing the resource diff without mutating cluster state.",
+      "Dry runs still call the read-only control plane API, so valid credentials and network access are required.",
+      "The diff cannot predict runtime crashes caused by missing environment secrets inside container startup scripts."
+    ],
+    "candidates": {
+      "A": "mctl v2.6.0 adds --dry-run to mctl deploy, printing the resource diff without mutating cluster state. Dry runs still call the read-only control plane API, so valid credentials and network access are required. The diff cannot predict runtime crashes caused by missing environment secrets inside container startup scripts.",
+      "B": "`mctl` v2.6.0 introduces the `--dry-run` flag to `mctl deploy`, printing the resource diff without mutating cluster state. Dry runs still invoke the read-only control plane API, requiring valid credentials and network access. Note that the diff does not predict runtime crashes due to missing environment secrets in container startup scripts.",
+      "C": "Changelog Entry for mctl v2.6.0:\n- Added `--dry-run` flag to `mctl deploy`. This flag prints the resource diff without mutating the cluster state. Note that dry runs still require valid credentials and network access to call the read-only control plane API. Additionally, the diff cannot predict runtime crashes caused by missing environment secrets inside container startup scripts."
+    },
+    "ratings": {
+      "A": null,
+      "B": null,
+      "C": null
+    },
+    "notes": ""
+  },
+  {
+    "case_id": "mc-39",
+    "task": "Write a technical paragraph explaining Prometheus exemplars linking latency spikes to sample traces.",
+    "facts": [
+      "Prometheus exemplars attach a trace_id directly to histogram bucket observations.",
+      "Engineers can jump from a p99 latency spike on a dashboard straight to one matching trace.",
+      "Exemplars store only the latest sample per bucket scrape, so they cannot replace exhaustive trace search during broad outages."
+    ],
+    "candidates": {
+      "A": "Prometheus exemplars link trace IDs directly to histogram bucket observations, allowing engineers to trace a p99 latency spike directly to the matching trace. While this provides immediate context, it cannot replace exhaustive trace searches during broad outages, as exemplars store only the latest sample per bucket scrape.",
+      "B": "Prometheus attaches a trace_id directly to histogram bucket observations, so you can jump straight from a p99 spike on a dashboard to one matching trace. Exemplars store only the latest sample per bucket scrape, so they cannot replace exhaustive trace search during broad outages.",
+      "C": "Prometheus exemplars attach a trace_id directly to histogram bucket observations, allowing engineers to link latency spikes directly to sample traces on a dashboard. This feature enables a seamless transition from identifying a p99 latency spike to analyzing the corresponding trace, providing immediate context and visibility into the specific instances where the spike occurred. However, it is important to note that exemplars store only the latest sample per bucket scrape, which means they are not suitable for replacing an exhaustive trace search during broader outages or more complex issues."
+    },
+    "ratings": {
+      "A": null,
+      "B": null,
+      "C": null
+    },
+    "notes": ""
+  },
+  {
+    "case_id": "mc-40",
+    "task": "Write a brief postmortem summary of a split-horizon DNS outage affecting internal collectors.",
+    "facts": [
+      "On December 2, a VPC peering change routed collector lookups to the public DNS zone instead of the private zone for 9 minutes.",
+      "Agents failed TLS hostname verification because internal certificates did not cover the public alias.",
+      "Restoring the VPC resolver association ended errors immediately; adding synthetic resolver checks catches future drift earlier."
+    ],
+    "candidates": {
+      "A": "On December 2, a VPC peering change directed collector lookups to the public DNS zone for 9 minutes, causing TLS hostname verification failures in agents due to missing certificate coverage for the public alias. Restoring the VPC resolver association resolved the issue instantly. Adding synthetic resolver checks will help detect such drift earlier.",
+      "B": "On December 2, a VPC peering change routed collector lookups to the public DNS zone instead of the private zone for 9 minutes. Agents failed TLS hostname verification because internal certificates did not cover the public alias. Restoring the VPC resolver association ended errors immediately; adding synthetic resolver checks catches future drift earlier.",
+      "C": "Postmortem Summary: Split-Horizon DNS Outage Affecting Internal Collectors\n\nOn December 2, an unexpected VPC peering change inadvertently routed collector lookups to the public DNS zone instead of the private zone for 9 minutes. This change caused agents to fail TLS hostname verification because the internal certificates did not cover the public alias. Once the VPC resolver association was restored, the errors were immediately resolved. To prevent future occurrences, we have implemented synthetic resolver checks to catch any drift earlier."
+    },
+    "ratings": {
+      "A": null,
+      "B": null,
+      "C": null
+    },
+    "notes": ""
+  },
+  {
+    "case_id": "mc-41",
+    "task": "Write an API docs paragraph explaining W3C Trace Context headers across async message queues.",
+    "facts": [
+      "Meridian SDKs propagate traceparent and tracestate headers on outbound HTTP requests automatically.",
+      "When work crosses Kafka or SQS queues, producers must explicitly serialize traceparent into message headers and consumers must extract it.",
+      "Omitting queue header propagation splits one user request into disconnected traces."
+    ],
+    "candidates": {
+      "A": "When work crosses Kafka or SQS queues, producers must serialize the traceparent header into message headers and consumers must extract it to maintain trace continuity. Omitting this step can split a single user request into disconnected traces.",
+      "B": "When work crosses async message queues like Kafka or SQS, it is crucial to ensure that the W3C Trace Context headers (traceparent and tracestate) are properly serialized into message headers by producers and extracted by consumers. Failure to do so can result in the work being processed as disconnected traces, which can lead to incomplete or incorrect trace data. To maintain the integrity of the trace, explicitly serialize the traceparent header into the message headers when producing, and ensure that the traceparent header is extracted from the message headers when consuming. This practice guarantees that the trace context is preserved across the async message queue, maintaining a coherent trace for each user request.",
+      "C": "Meridian SDKs propagate traceparent and tracestate on outbound HTTP automatically, but queues break one user request into disconnected traces unless you explicitly serialize traceparent into message headers and extract it on consumers."
+    },
+    "ratings": {
+      "A": null,
+      "B": null,
+      "C": null
+    },
+    "notes": ""
+  },
+  {
+    "case_id": "mc-42",
+    "task": "Write a candid product note explaining EU data residency guarantees and exclusions.",
+    "facts": [
+      "Projects pinned to eu-central-1 store raw spans, logs, and metrics strictly inside Frankfurt datacenters.",
+      "Billing aggregates, user email addresses, and control-plane audit logs still replicate to US global infrastructure.",
+      "Customers requiring US-free control-plane metadata must evaluate a dedicated single-tenant deployment."
+    ],
+    "candidates": {
+      "A": "Product Note: EU Data Residency Guarantees and Exclusions\n\nAt Meridian Cloud, we take data residency seriously. Our Frankfurt datacenter, located in eu-central-1, is designed to store raw spans, logs, and metrics from your projects. These data points are kept strictly within the Frankfurt datacenter to ensure compliance with EU data residency requirements.\n\nHowever, it's important to note that certain data types still replicate to our US global infrastructure. Specifically, billing aggregates, user email addresses, and control-plane audit logs are stored in the US. This is to ensure the seamless operation and compliance with our broader service requirements.\n\nFor customers who require that all control-plane metadata be kept within the EU, we offer a dedicated single-tenant deployment. This solution ensures that all metadata remains within the EU, providing the highest level of data residency compliance.\n\nWe understand the importance of data residency and are committed to helping our customers meet their compliance needs. If you have any questions or need further assistance, please",
+      "B": "Projects pinned to eu-central-1 store raw spans, logs, and metrics within Frankfurt datacenters, ensuring EU data residency. However, billing aggregates, user email addresses, and control-plane audit logs still replicate to US datacenters. For US-free control-plane metadata, consider a dedicated single-tenant deployment.",
+      "C": "Projects pinned to eu-central-1 store raw spans, logs, and metrics strictly inside Frankfurt datacenters. Billing aggregates, user email addresses, and control-plane audit logs still replicate to US global infrastructure. Customers requiring US-free control-plane metadata must evaluate a dedicated single-tenant deployment."
+    },
+    "ratings": {
+      "A": null,
+      "B": null,
+      "C": null
+    },
+    "notes": ""
+  },
+  {
+    "case_id": "mc-43",
+    "task": "Write a changelog entry introducing the drop_attributes processor in Meridian Collector.",
+    "facts": [
+      "Meridian Collector v1.10.0 adds a drop_attributes processor that strips named keys before batching.",
+      "Dropping verbose HTTP header attributes cuts storage volume and egress costs.",
+      "Rules match exact key names only; wildcard patterns are rejected at startup to prevent accidental wide deletions."
+    ],
+    "candidates": {
+      "A": "Meridian Collector v1.10.0 introduces the drop_attributes processor, which removes specified key names before batching spans. This reduces storage volume and egress costs by eliminating verbose HTTP header attributes. Note that rules must match exact key names; wildcard patterns are disallowed to avoid unintended deletions.",
+      "B": "Meridian Collector v1.10.0 drops HTTP header attributes before batching, saving storage and egress costs without changing your pipeline code. Rules match exact key names only; wildcard patterns are rejected at startup to prevent accidental wide deletions.",
+      "C": "Changelog Entry for Meridian Collector v1.10.0:\n- Added drop_attributes processor: This new processor strips specified key attributes before batching, helping to reduce storage volume and egress costs by removing verbose HTTP header attributes. Note that rules match exact key names only, and wildcard patterns are rejected at startup to prevent accidental wide deletions."
+    },
+    "ratings": {
+      "A": null,
+      "B": null,
+      "C": null
+    },
+    "notes": ""
+  },
+  {
+    "case_id": "mc-44",
+    "task": "Write a postmortem note explaining periodic p99 write spikes caused by SQLite WAL checkpoints.",
+    "facts": [
+      "Edge agents writing bursty logs saw 180 ms p99 spikes every 2 minutes when SQLite ran synchronous passive WAL checkpoints.",
+      "Moving checkpoints to a low-priority background thread smoothed foreground write latency.",
+      "Under sustained saturation the WAL file grows larger before shrinking, increasing temporary disk usage."
+    ],
+    "candidates": {
+      "A": "Edge agents experienced 180 ms p99 write latency spikes every 2 minutes due to synchronous passive WAL checkpoints in SQLite. Moving these checkpoints to a low-priority background thread reduced foreground write latency spikes. However, under sustained load, the WAL file grows larger before shrinking, temporarily increasing disk usage.",
+      "B": "Edge agents writing bursty logs saw 180 ms p99 spikes every 2 minutes when SQLite ran synchronous passive WAL checkpoints. Moving checkpoints to a low-priority background thread smoothed foreground write latency, but under sustained saturation the WAL file grows larger before shrinking, increasing temporary disk usage.",
+      "C": "Postmortem: Periodic p99 Write Spikes Caused by SQLite WAL Checkpoints\n\nOn [Date], we observed periodic p99 write latency spikes of up to 180 ms every 2 minutes in our Edge agents, which write bursty logs. These spikes were directly linked to the synchronous passive Write-Ahead Logging (WAL) checkpoints performed by SQLite.\n\n### Root Cause Analysis\n\n1. **Observation of Spikes**: The Edge agents experienced a consistent pattern of write latency spikes, peaking at 180 ms, every 2 minutes. This timing coincided with the SQLite WAL checkpoint operations.\n\n2. **SQLite WAL Checkpoints**: SQLite uses the WAL mechanism to ensure transactional integrity. During a checkpoint, SQLite flushes the WAL file to disk, which can cause significant write latency spikes, especially when the system is under load.\n\n3. **Impact on Foreground Operations**: The synchronous nature of these checkpoints meant that foreground write operations were paused while"
+    },
+    "ratings": {
+      "A": null,
+      "B": null,
+      "C": null
+    },
+    "notes": ""
+  },
+  {
+    "case_id": "mc-45",
+    "task": "Write a migration note covering the transition from Prometheus remote write v1 to v2.",
+    "facts": [
+      "Meridian ingests both remote write v1 and v2; v1 enters maintenance-only mode on June 30.",
+      "Remote write v2 adds native metadata and created-timestamp fields, cutting redundant scrape lookups.",
+      "Upgrading older Prometheus servers below v2.54 requires agent upgrades before enabling v2."
+    ],
+    "candidates": {
+      "A": "Meridian now ingests both remote write v1 and v2. Starting June 30, v1 enters maintenance-only mode. Remote write v2 includes native metadata and created-timestamp fields, reducing redundant scrape lookups. To upgrade older Prometheus servers to v2, ensure agent upgrades are completed first.",
+      "B": "Prometheus remote write v1 enters maintenance-only mode on June 30, so v2 is now your only choice for native metadata and created-timestamp fields. Upgrading older Prometheus servers below v2.54 requires agent upgrades before enabling v2.",
+      "C": "**Migration Note: Transition from Prometheus Remote Write v1 to v2**\n\nEffective June 30, Meridian Cloud will transition to maintenance-only mode for Prometheus remote write v1. All new and existing Prometheus servers must be upgraded to version 2.54 or higher to enable remote write v2. Upgrading to v2 offers several benefits, including native metadata and a created-timestamp field, which reduce redundant scrape lookups.\n\nTo ensure a smooth transition, please follow these steps:\n\n1. **Upgrade Prometheus Servers**: Ensure all Prometheus servers are running version 2.54 or higher. This upgrade is necessary to enable the use of remote write v2.\n2. **Enable Remote Write v2**: After upgrading, configure your Prometheus servers to use remote write v2. This can be done by updating the configuration file to include the necessary settings for v2.\n3. **Monitor and Test**: After enabling remote write v2, monitor the system to ensure that data is being ing"
+    },
+    "ratings": {
+      "A": null,
+      "B": null,
+      "C": null
+    },
+    "notes": ""
+  },
+  {
+    "case_id": "mc-46",
+    "task": "Write a concise technical paragraph on putting PgBouncer in front of Postgres for high-concurrency microservices.",
+    "facts": [
+      "Each idle Postgres backend process consumes memory and coordination overhead.",
+      "PgBouncer transaction pooling multiplexes thousands of short app connections onto dozens of server connections.",
+      "Session-scoped features like prepared statements and LISTEN/NOTIFY break unless configured carefully or routed around transaction pooling."
+    ],
+    "candidates": {
+      "A": "Using PgBouncer in front of Postgres reduces memory consumption and coordination overhead by multiplexing thousands of short-lived app connections onto a smaller pool of server connections. However, session-scoped features like prepared statements and LISTEN/NOTIFY require careful configuration or routing to avoid breaking when using transaction pooling.",
+      "B": "Putting PgBouncer in front of Postgres is essential for managing high-concurrency microservices. Each idle Postgres backend process consumes memory and coordination overhead, which can become a bottleneck under heavy load. By using PgBouncer, transaction pooling is enabled to multiplex thousands of short app connections onto a smaller number of server connections, reducing memory usage and coordination costs. However, session-scoped features like prepared statements and LISTEN/NOTIFY require careful configuration or alternative routing to ensure they function correctly within the transaction pooling environment.",
+      "C": "Each idle Postgres backend process consumes memory and coordination overhead, so transaction pooling with PgBouncer flattens thousands of short app connections onto dozens of server connections. Session-scoped features like prepared statements and LISTEN/NOTIFY break unless you configure them carefully or route around transaction pooling."
+    },
+    "ratings": {
+      "A": null,
+      "B": null,
+      "C": null
+    },
+    "notes": ""
+  },
+  {
+    "case_id": "mc-47",
+    "task": "Write an API docs note describing per-service ingestion quotas versus project-wide quotas.",
+    "facts": [
+      "Project-wide quotas cap total spans per second across all services in an environment.",
+      "Optional per-service quotas isolate chatty staging or batch jobs so they cannot starve production error ingestion.",
+      "Enabling per-service caps requires operators to maintain quota overrides whenever a new critical service launches."
+    ],
+    "candidates": {
+      "A": "**API Documentation Note: Understanding Per-Service vs. Project-Wide Ingestion Quotas**\n\nWhen configuring ingestion quotas in Meridian Cloud, it is important to understand the difference between project-wide quotas and per-service quotas.\n\n**Project-Wide Quotas:**\n- Project-wide quotas cap the total number of spans ingested per second across all services within an environment.\n- These quotas help manage overall system load and ensure that no single project consumes excessive resources.\n\n**Per-Service Quotas:**\n- Per-service quotas allow for more granular control by isolating chatty staging or batch jobs from production services.\n- By setting a per-service quota, you can prevent these services from overwhelming the system and potentially starving production error ingestion.\n- Enabling per-service caps requires operators to maintain quota overrides whenever a new critical service is launched, ensuring that all services are properly managed.\n\nFor more detailed configuration and management of quotas, refer to the Meridian Cloud API documentation.",
+      "B": "Per-service ingestion quotas isolate individual services, preventing them from consuming all available capacity. Project-wide quotas cap total spans per second across all services in an environment. Enabling per-service caps requires operators to maintain quota overrides whenever a new critical service launches, ensuring no single service can starve production error ingestion.",
+      "C": "Project-wide quotas cap total spans per second across all services in an environment. Optional per-service quotas isolate chatty staging or batch jobs so they cannot starve production error ingestion. Enabling per-service caps requires operators to maintain quota overrides whenever a new critical service launches."
+    },
+    "ratings": {
+      "A": null,
+      "B": null,
+      "C": null
+    },
+    "notes": ""
+  },
+  {
+    "case_id": "mc-48",
+    "task": "Write a concise paragraph on draining in-flight OTLP batches during container SIGTERM shutdown.",
+    "facts": [
+      "When Kubernetes sends SIGTERM, Meridian Collector stops accepting new HTTP/2 streams and flushes buffered spans for up to 15 seconds.",
+      "If terminationGracePeriodSeconds is set lower than 15 seconds, Kubernetes sends SIGKILL mid-flush and drops queued batches.",
+      "Extending the grace period protects buffered telemetry but slows down rapid emergency pod restarts."
+    ],
+    "candidates": {
+      "A": "On SIGTERM, Meridian Collector stops accepting new HTTP/2 streams and flushes buffered spans for up to 15 seconds. If terminationGracePeriodSeconds is lower than 15 seconds, Kubernetes sends SIGKILL mid-flush and drops queued batches. Extending the grace period protects buffered telemetry but slows down rapid emergency pod restarts.",
+      "B": "Meridian Collector halts new OTLP HTTP/2 streams and flushes buffered spans for up to 15 seconds on SIGTERM. If the grace period is shorter, Kubernetes sends SIGKILL mid-flush, dropping queued batches. Extending the terminationGracePeriodSeconds protects telemetry but delays quick pod restarts.",
+      "C": "When Kubernetes sends a SIGTERM signal, the Meridian Collector stops accepting new HTTP/2 streams and flushes any buffered spans for up to 15 seconds. If the terminationGracePeriodSeconds is set lower than 15 seconds, Kubernetes may send a SIGKILL signal during the flush, causing queued batches to be dropped. Extending the grace period can help protect buffered telemetry data but may slow down rapid emergency pod restarts."
+    },
+    "ratings": {
+      "A": null,
+      "B": null,
+      "C": null
+    },
+    "notes": ""
+  }
+]

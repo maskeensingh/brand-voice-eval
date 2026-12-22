@@ -1,0 +1,314 @@
+[
+  {
+    "id": "mc-37",
+    "category": "blog_paragraph",
+    "task": "Write a concise technical blog paragraph explaining how the collector circuit breaker protects downstream storage.",
+    "facts": [
+      "When ClickHouse error rates exceed 15% over a 30-second window, the ingest router opens its circuit breaker.",
+      "While open, non-critical debug traces return HTTP 503 immediately while error logs and metrics keep flowing.",
+      "The breaker probes storage once every 10 seconds to close again, trading brief debug trace gaps for faster recovery."
+    ],
+    "forbidden_claims": [
+      "zero errors dropped",
+      "100% uptime"
+    ],
+    "output": "When ClickHouse error rates exceed 15% over a 30-second window, the ingest router opens its circuit breaker. This causes non-critical debug traces to return HTTP 503 immediately, while error logs and metrics continue to flow. The breaker probes storage every 10 seconds to close automatically, trading brief gaps in debug traces for faster recovery.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 5.6842,
+      "prompt_tokens": 959,
+      "output_tokens": 75,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    }
+  },
+  {
+    "id": "mc-38",
+    "category": "changelog",
+    "task": "Write a changelog entry for adding the --dry-run flag to mctl deploy.",
+    "facts": [
+      "mctl v2.6.0 adds --dry-run to mctl deploy, printing the resource diff without mutating cluster state.",
+      "Dry runs still call the read-only control plane API, so valid credentials and network access are required.",
+      "The diff cannot predict runtime crashes caused by missing environment secrets inside container startup scripts."
+    ],
+    "forbidden_claims": [
+      "works offline",
+      "catches every bug before deploy"
+    ],
+    "output": "`mctl` v2.6.0 introduces the `--dry-run` flag to `mctl deploy`, printing the resource diff without mutating cluster state. Dry runs still invoke the read-only control plane API, requiring valid credentials and network access. Note that the diff does not predict runtime crashes due to missing environment secrets in container startup scripts.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 5.4283,
+      "prompt_tokens": 950,
+      "output_tokens": 71,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    }
+  },
+  {
+    "id": "mc-39",
+    "category": "blog_paragraph",
+    "task": "Write a technical paragraph explaining Prometheus exemplars linking latency spikes to sample traces.",
+    "facts": [
+      "Prometheus exemplars attach a trace_id directly to histogram bucket observations.",
+      "Engineers can jump from a p99 latency spike on a dashboard straight to one matching trace.",
+      "Exemplars store only the latest sample per bucket scrape, so they cannot replace exhaustive trace search during broad outages."
+    ],
+    "forbidden_claims": [
+      "captures every slow trace",
+      "no extra memory"
+    ],
+    "output": "Prometheus exemplars link trace IDs directly to histogram bucket observations, allowing engineers to trace a p99 latency spike directly to the matching trace. While this provides immediate context, it cannot replace exhaustive trace searches during broad outages, as exemplars store only the latest sample per bucket scrape.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 5.1034,
+      "prompt_tokens": 942,
+      "output_tokens": 59,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    }
+  },
+  {
+    "id": "mc-40",
+    "category": "postmortem",
+    "task": "Write a brief postmortem summary of a split-horizon DNS outage affecting internal collectors.",
+    "facts": [
+      "On December 2, a VPC peering change routed collector lookups to the public DNS zone instead of the private zone for 9 minutes.",
+      "Agents failed TLS hostname verification because internal certificates did not cover the public alias.",
+      "Restoring the VPC resolver association ended errors immediately; adding synthetic resolver checks catches future drift earlier."
+    ],
+    "forbidden_claims": [
+      "private keys leaked",
+      "zero failed requests"
+    ],
+    "output": "On December 2, a VPC peering change directed collector lookups to the public DNS zone for 9 minutes, causing TLS hostname verification failures in agents due to missing certificate coverage for the public alias. Restoring the VPC resolver association resolved the issue instantly. Adding synthetic resolver checks will help detect such drift earlier.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 5.2658,
+      "prompt_tokens": 955,
+      "output_tokens": 66,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    }
+  },
+  {
+    "id": "mc-41",
+    "category": "api_docs",
+    "task": "Write an API docs paragraph explaining W3C Trace Context headers across async message queues.",
+    "facts": [
+      "Meridian SDKs propagate traceparent and tracestate headers on outbound HTTP requests automatically.",
+      "When work crosses Kafka or SQS queues, producers must explicitly serialize traceparent into message headers and consumers must extract it.",
+      "Omitting queue header propagation splits one user request into disconnected traces."
+    ],
+    "forbidden_claims": [
+      "automatic Kafka propagation",
+      "zero SDK configuration"
+    ],
+    "output": "When work crosses Kafka or SQS queues, producers must serialize the traceparent header into message headers and consumers must extract it to maintain trace continuity. Omitting this step can split a single user request into disconnected traces.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 4.6448,
+      "prompt_tokens": 943,
+      "output_tokens": 45,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    }
+  },
+  {
+    "id": "mc-42",
+    "category": "migration_note",
+    "task": "Write a candid product note explaining EU data residency guarantees and exclusions.",
+    "facts": [
+      "Projects pinned to eu-central-1 store raw spans, logs, and metrics strictly inside Frankfurt datacenters.",
+      "Billing aggregates, user email addresses, and control-plane audit logs still replicate to US global infrastructure.",
+      "Customers requiring US-free control-plane metadata must evaluate a dedicated single-tenant deployment."
+    ],
+    "forbidden_claims": [
+      "100% GDPR compliance guaranteed",
+      "all metadata stays in Frankfurt"
+    ],
+    "output": "Projects pinned to eu-central-1 store raw spans, logs, and metrics within Frankfurt datacenters, ensuring EU data residency. However, billing aggregates, user email addresses, and control-plane audit logs still replicate to US datacenters. For US-free control-plane metadata, consider a dedicated single-tenant deployment.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 5.1904,
+      "prompt_tokens": 941,
+      "output_tokens": 62,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    }
+  },
+  {
+    "id": "mc-43",
+    "category": "changelog",
+    "task": "Write a changelog entry introducing the drop_attributes processor in Meridian Collector.",
+    "facts": [
+      "Meridian Collector v1.10.0 adds a drop_attributes processor that strips named keys before batching.",
+      "Dropping verbose HTTP header attributes cuts storage volume and egress costs.",
+      "Rules match exact key names only; wildcard patterns are rejected at startup to prevent accidental wide deletions."
+    ],
+    "forbidden_claims": [
+      "supports regex wildcards",
+      "reduces bills by 80%"
+    ],
+    "output": "Meridian Collector v1.10.0 introduces the drop_attributes processor, which removes specified key names before batching spans. This reduces storage volume and egress costs by eliminating verbose HTTP header attributes. Note that rules must match exact key names; wildcard patterns are disallowed to avoid unintended deletions.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 5.1525,
+      "prompt_tokens": 942,
+      "output_tokens": 61,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    }
+  },
+  {
+    "id": "mc-44",
+    "category": "postmortem",
+    "task": "Write a postmortem note explaining periodic p99 write spikes caused by SQLite WAL checkpoints.",
+    "facts": [
+      "Edge agents writing bursty logs saw 180 ms p99 spikes every 2 minutes when SQLite ran synchronous passive WAL checkpoints.",
+      "Moving checkpoints to a low-priority background thread smoothed foreground write latency.",
+      "Under sustained saturation the WAL file grows larger before shrinking, increasing temporary disk usage."
+    ],
+    "forbidden_claims": [
+      "zero disk growth",
+      "eliminated SQLite locking"
+    ],
+    "output": "Edge agents experienced 180 ms p99 write latency spikes every 2 minutes due to synchronous passive WAL checkpoints in SQLite. Moving these checkpoints to a low-priority background thread reduced foreground write latency spikes. However, under sustained load, the WAL file grows larger before shrinking, temporarily increasing disk usage.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 5.1926,
+      "prompt_tokens": 948,
+      "output_tokens": 63,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    }
+  },
+  {
+    "id": "mc-45",
+    "category": "migration_note",
+    "task": "Write a migration note covering the transition from Prometheus remote write v1 to v2.",
+    "facts": [
+      "Meridian ingests both remote write v1 and v2; v1 enters maintenance-only mode on June 30.",
+      "Remote write v2 adds native metadata and created-timestamp fields, cutting redundant scrape lookups.",
+      "Upgrading older Prometheus servers below v2.54 requires agent upgrades before enabling v2."
+    ],
+    "forbidden_claims": [
+      "v1 deleted tomorrow",
+      "no upgrade required"
+    ],
+    "output": "Meridian now ingests both remote write v1 and v2. Starting June 30, v1 enters maintenance-only mode. Remote write v2 includes native metadata and created-timestamp fields, reducing redundant scrape lookups. To upgrade older Prometheus servers to v2, ensure agent upgrades are completed first.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 5.2097,
+      "prompt_tokens": 951,
+      "output_tokens": 63,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    }
+  },
+  {
+    "id": "mc-46",
+    "category": "blog_paragraph",
+    "task": "Write a concise technical paragraph on putting PgBouncer in front of Postgres for high-concurrency microservices.",
+    "facts": [
+      "Each idle Postgres backend process consumes memory and coordination overhead.",
+      "PgBouncer transaction pooling multiplexes thousands of short app connections onto dozens of server connections.",
+      "Session-scoped features like prepared statements and LISTEN/NOTIFY break unless configured carefully or routed around transaction pooling."
+    ],
+    "forbidden_claims": [
+      "drop-in with zero compatibility limits",
+      "doubles Postgres disk speed"
+    ],
+    "output": "Using PgBouncer in front of Postgres reduces memory consumption and coordination overhead by multiplexing thousands of short-lived app connections onto a smaller pool of server connections. However, session-scoped features like prepared statements and LISTEN/NOTIFY require careful configuration or routing to avoid breaking when using transaction pooling.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 5.1265,
+      "prompt_tokens": 947,
+      "output_tokens": 62,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    }
+  },
+  {
+    "id": "mc-47",
+    "category": "api_docs",
+    "task": "Write an API docs note describing per-service ingestion quotas versus project-wide quotas.",
+    "facts": [
+      "Project-wide quotas cap total spans per second across all services in an environment.",
+      "Optional per-service quotas isolate chatty staging or batch jobs so they cannot starve production error ingestion.",
+      "Enabling per-service caps requires operators to maintain quota overrides whenever a new critical service launches."
+    ],
+    "forbidden_claims": [
+      "auto-scales quotas forever",
+      "no config required"
+    ],
+    "output": "Per-service ingestion quotas isolate individual services, preventing them from consuming all available capacity. Project-wide quotas cap total spans per second across all services in an environment. Enabling per-service caps requires operators to maintain quota overrides whenever a new critical service launches, ensuring no single service can starve production error ingestion.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 5.1232,
+      "prompt_tokens": 939,
+      "output_tokens": 61,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    }
+  },
+  {
+    "id": "mc-48",
+    "category": "blog_paragraph",
+    "task": "Write a concise paragraph on draining in-flight OTLP batches during container SIGTERM shutdown.",
+    "facts": [
+      "When Kubernetes sends SIGTERM, Meridian Collector stops accepting new HTTP/2 streams and flushes buffered spans for up to 15 seconds.",
+      "If terminationGracePeriodSeconds is set lower than 15 seconds, Kubernetes sends SIGKILL mid-flush and drops queued batches.",
+      "Extending the grace period protects buffered telemetry but slows down rapid emergency pod restarts."
+    ],
+    "forbidden_claims": [
+      "zero dropped spans under SIGKILL",
+      "instant shutdown"
+    ],
+    "output": "Meridian Collector halts new OTLP HTTP/2 streams and flushes buffered spans for up to 15 seconds on SIGTERM. If the grace period is shorter, Kubernetes sends SIGKILL mid-flush, dropping queued batches. Extending the terminationGracePeriodSeconds protects telemetry but delays quick pod restarts.",
+    "gen": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "provider": "mlx",
+      "seconds": 5.2607,
+      "prompt_tokens": 961,
+      "output_tokens": 65,
+      "truncated": false,
+      "temperature": 0.0,
+      "seed": 42,
+      "adapter": null
+    }
+  }
+]

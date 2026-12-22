@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VoiceQA — Brand Voice QA &amp; Enforcement</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mark">
+        <span class="logo-dot" aria-hidden="true"></span>
+        <h1>VoiceQA</h1>
+        <span class="badge badge-muted">Local MVP v0.1</span>
+      </div>
+      <div class="topbar-controls">
+        <label for="brand-select" class="sr-only">Active brand</label>
+        <select id="brand-select" aria-label="Select brand configuration"></select>
+        <span id="brand-meta" class="meta-text"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" aria-label="Dashboard sections">
+      <button class="tab active" data-tab="linter" type="button">Linter</button>
+      <button class="tab" data-tab="benchmarks" type="button">Benchmarks</button>
+      <button class="tab" data-tab="history" type="button">History</button>
+      <button class="tab" data-tab="config" type="button">Brand Config</button>
+    </nav>
+
+    <!-- LINTER TAB -->
+    <section id="tab-linter" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Draft &amp; Supporting Facts</h2>
+            <button id="load-sample-btn" class="btn btn-secondary" type="button">Load sample draft</button>
+          </div>
+          <form id="lint-form">
+            <div class="field">
+              <label for="draft-input">Candidate draft</label>
+              <textarea id="draft-input" rows="7" placeholder="Paste a blog paragraph, changelog entry, or docs snippet..."></textarea>
+            </div>
+            <div class="field">
+              <label for="facts-input">Supporting source facts (one bullet per line)</label>
+              <textarea id="facts-input" rows="5" placeholder="Enter only verified facts allowed for this draft..."></textarea>
+            </div>
+            <div class="field">
+              <label for="forbidden-input">Explicitly disallowed claims (optional, comma-separated)</label>
+              <input id="forbidden-input" type="text" placeholder="e.g., zero downtime, HIPAA certified" />
+            </div>
+            <div class="form-actions">
+              <label class="checkbox-label">
+                <input id="rewrite-toggle" type="checkbox" checked />
+                Generate rule-based rewrite
+              </label>
+              <button id="lint-submit" class="btn btn-primary" type="submit">Evaluate Draft</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card" id="results-card">
+          <div class="card-header">
+            <h2>Evaluation Results</h2>
+            <span id="verdict-badge" class="badge badge-muted">Waiting</span>
+          </div>
+          <div id="results-empty" class="empty-state">
+            Submit a draft with supporting facts to see overall score, voice consistency,
+            factuality verification, rule violations, and suggested corrections.
+          </div>
+          <div id="results-content" hidden>
+            <div class="score-grid">
+              <div class="score-box">
+                <span class="score-label">Overall</span>
+                <strong id="score-overall" class="score-value">—</strong>
+              </div>
+              <div class="score-box">
+                <span class="score-label">Voice</span>
+                <strong id="score-voice" class="score-value">—</strong>
+              </div>
+              <div class="score-box">
+                <span class="score-label">Factuality</span>
+                <strong id="score-factuality" class="score-value">—</strong>
+              </div>
+              <div class="score-box">
+                <span class="score-label">Words</span>
+                <strong id="score-words" class="score-value">—</strong>
+              </div>
+            </div>
+
+            <div id="criterion-bars" class="bars"></div>
+
+            <h3>Factuality Claims</h3>
+            <p id="factuality-summary" class="meta-text"></p>
+            <ul id="claims-list" class="item-list"></ul>
+
+            <h3>Rule Violations</h3>
+            <ul id="violations-list" class="item-list"></ul>
+
+            <h3>Recommended Corrections</h3>
+            <ul id="recommendations-list" class="bullet-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="compare-card" class="card compare-card" hidden>
+        <div class="card-header">
+          <h2>Before vs. After</h2>
+          <span id="rewrite-note" class="meta-text"></span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <h3>Original Draft</h3>
+            <pre id="compare-before" class="prose-box"></pre>
+          </div>
+          <div>
+            <h3>Suggested Rewrite</h3>
+            <pre id="compare-after" class="prose-box prose-after"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENCHMARKS TAB -->
+    <section id="tab-benchmarks" class="tab-panel" hidden>
+      <div class="card">
+        <div class="card-header">
+          <h2>Benchmark History (Fair Held-Out Comparisons)</h2>
+          <button id="refresh-benchmarks" class="btn btn-secondary" type="button">Refresh</button>
+        </div>
+        <div id="benchmarks-container"></div>
+      </div>
+    </section>
+
+    <!-- HISTORY TAB -->
+    <section id="tab-history" class="tab-panel" hidden>
+      <div class="card">
+        <div class="card-header">
+          <h2>Recent Lint Runs</h2>
+          <button id="refresh-history" class="btn btn-secondary" type="button">Refresh</button>
+        </div>
+        <div id="history-container"></div>
+      </div>
+    </section>
+
+    <!-- BRAND CONFIG TAB -->
+    <section id="tab-config" class="tab-panel" hidden>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Voice Rules &amp; Terminology</h2>
+          <div id="brand-rules-container"></div>
+        </div>
+        <div class="card">
+          <h2>Dataset Validation Gate</h2>
+          <button id="validate-dataset-btn" class="btn btn-secondary" type="button">Run Leakage &amp; Quality Audit</button>
+          <pre id="dataset-report" class="code-box">Click to run live validation on the active brand dataset.</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

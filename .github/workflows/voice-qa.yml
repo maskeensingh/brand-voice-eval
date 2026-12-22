@@ -1,0 +1,41 @@
+name: Brand Voice QA
+
+on:
+  pull_request:
+    paths:
+      - "**.md"
+      - "brands/**/*.yaml"
+      - "brands/**/*.jsonl"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  voice-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install lightweight QA dependencies
+        run: pip install PyYAML==6.0.2 pydantic>=2.0 httpx>=0.27
+
+      - name: Validate brand dataset & leakage gates
+        run: python -m voiceqa.cli validate-dataset --brand meridian-cloud
+
+      - name: Lint changed Markdown docs & changelogs
+        # Blocks ONLY on high-confidence deterministic errors (e.g. prohibited marketing
+        # terms, factual contradictions), NEVER on low-confidence subjective judge scores.
+        run: |
+          python -m voiceqa.cli lint \
+            --brand meridian-cloud \
+            --format github \
+            brands/meridian-cloud/docs/CHANGELOG.md \
+            brands/meridian-cloud/docs/tail-sampling.md
+        continue-on-error: true

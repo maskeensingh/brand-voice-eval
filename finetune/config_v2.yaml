@@ -1,0 +1,25 @@
+brand: meridian-cloud
+model:
+  path: mlx-community/Qwen2.5-7B-Instruct-4bit
+  revision: c26a38f6a37d0a51b4e9a1eb3026530fa35d9fed
+data:
+  dataset_path: brands/meridian-cloud/dataset/examples.jsonl
+  split_policy: disjoint doc_group; 28 train / 8 validation / 12 heldout (untouched)
+training:
+  max_seq_length: 1024
+  batch_size: 1
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0001
+  num_epochs: 3
+  weight_decay: 0.01
+  warmup_steps: 3
+  seed: 42
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  layers: 16
+output:
+  dir: finetune/output/lora-meridian-v1
+  save_every_epoch: true
+  select_best_by: validation_loss

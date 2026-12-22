@@ -1,0 +1,62 @@
+{
+  "mc-37": {
+    "A": "base_prompted",
+    "B": "base_minimal",
+    "C": "lora_tuned"
+  },
+  "mc-38": {
+    "A": "lora_tuned",
+    "B": "base_prompted",
+    "C": "base_minimal"
+  },
+  "mc-39": {
+    "A": "base_prompted",
+    "B": "lora_tuned",
+    "C": "base_minimal"
+  },
+  "mc-40": {
+    "A": "base_prompted",
+    "B": "lora_tuned",
+    "C": "base_minimal"
+  },
+  "mc-41": {
+    "A": "base_prompted",
+    "B": "base_minimal",
+    "C": "lora_tuned"
+  },
+  "mc-42": {
+    "A": "base_minimal",
+    "B": "base_prompted",
+    "C": "lora_tuned"
+  },
+  "mc-43": {
+    "A": "base_prompted",
+    "B": "lora_tuned",
+    "C": "base_minimal"
+  },
+  "mc-44": {
+    "A": "base_prompted",
+    "B": "lora_tuned",
+    "C": "base_minimal"
+  },
+  "mc-45": {
+    "A": "base_prompted",
+    "B": "lora_tuned",
+    "C": "base_minimal"
+  },
+  "mc-46": {
+    "A": "base_prompted",
+    "B": "base_minimal",
+    "C": "lora_tuned"
+  },
+  "mc-47": {
+    "A": "base_minimal",
+    "B": "base_prompted",
+    "C": "lora_tuned"
+  },
+  "mc-48": {
+    "A": "lora_tuned",
+    "B": "base_prompted",
+    "C": "base_minimal"
+  }
+}

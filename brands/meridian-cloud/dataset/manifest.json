@@ -1,0 +1,42 @@
+{
+  "path": "/Users/maskeensingh/brand-voice-eval/brands/meridian-cloud/dataset/examples.jsonl",
+  "dataset_sha256": "68200e0ac176558a7c2573a06397e22c99dc95ecb867aec807f411b89fdee371",
+  "total_rows": 48,
+  "valid_rows": 48,
+  "split_counts": {
+    "train": 28,
+    "validation": 8,
+    "heldout": 12
+  },
+  "category_counts": {
+    "blog_paragraph": 20,
+    "changelog": 8,
+    "postmortem": 7,
+    "api_docs": 7,
+    "migration_note": 6
+  },
+  "license_counts": {
+    "original_synthetic_demo": 48
+  },
+  "schema_errors": [],
+  "quality_issues": [],
+  "leakage": {
+    "passed": true,
+    "checked_examples": 48,
+    "error_count": 0,
+    "warning_count": 0,
+    "stats": {
+      "split_counts": {
+        "train": 28,
+        "validation": 8,
+        "heldout": 12
+      },
+      "mean_prompt_target_4gram": 0.0419,
+      "max_prompt_target_4gram": 0.1765,
+      "semantic_check_ran": false,
+      "findings_by_kind": {}
+    },
+    "findings": []
+  },
+  "passed": true
+}
