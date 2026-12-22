@@ -111,3 +111,14 @@ All claims below reflect verified local runs and archived artifacts. Historical 
   - **Stress Test v1 (36 cases — zero regressions):** `prohibited_term F1=1.000`, `factual_contradiction F1=0.941 (FPR=0.036)`, `unverifiable_claim F1=0.737 (FPR=0.111)`, `hedge_or_cta F1=0.800`, `overall_flag_fail F1=0.974 (FPR=0.000)`.
   - **Stress Test v2 (24 adversarial cases):** `prohibited_term F1=1.000`, `factual_contradiction F1=1.000`, `unverifiable_claim F1=1.000`, `prompt_injection F1=1.000`, `overall_flag_fail F1=1.000` (`24/24` exact!).
 - **Limitation:** These 60 cases are synthetic, developer-authored tests — **NOT** proof of production reliability on messy customer PDFs, tables, or multi-hop prose contradictions. Real customer pilots and blind human calibration remain required.
+
+---
+
+## EXP-008 — Phase 5 Unseen Multi-Section Markdown Validation (2026-12-22)
+- **Unmodified Phase Four engine** tested against 4 brand-new multi-section customer-style documents ([`eval/validation_unseen/`](eval/validation_unseen/), 9 sections total, `northstar-api` brand config). **Zero code changes made after running.**
+- **Results (full breakdown in [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md)):**
+  - Planted blocking issues (contradictions + prohibited terms): **`7/7`** detected (`0` false blocking errors).
+  - Planted unverified claims (metrics + compliance): **`5/5`** detected.
+  - Negation (`"does not support automatic replay"`): `0` false contradictions.
+  - Runtime: **`5.2–8.2 ms` per document**.
+- **Real UX friction documented honestly:** duplicate warnings on single claims (`55%` + sentence), `missing_tradeoff` noise on factual API reference sections, and sentence-level dedup suppressing `"zero downtime"` when already flagged as `feature_contradiction`.

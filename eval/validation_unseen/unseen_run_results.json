@@ -1,0 +1,417 @@
+[
+  {
+    "file": "eval/validation_unseen/01_api_docs_webhooks.md",
+    "seconds": 0.0082,
+    "report": {
+      "brand": "northstar-api",
+      "brand_version": "1.0.0",
+      "files_checked": 1,
+      "blocking_errors": 1,
+      "warnings": 5,
+      "block_policy": "high-confidence deterministic errors only (never low-confidence subjective judge)",
+      "passed": false,
+      "files": [
+        {
+          "file": "eval/validation_unseen/01_api_docs_webhooks.md",
+          "sections": [
+            {
+              "line": 1,
+              "heading": "Webhook Delivery Guide",
+              "overall_score": 4.45,
+              "voice_score": 4.333,
+              "factuality_score": 5.0,
+              "blocking_errors": [],
+              "warnings": [
+                {
+                  "rule_id": "missing_tradeoff",
+                  "severity": "warning",
+                  "category": "voice",
+                  "message": "Draft does not clearly state a tradeoff, cost, limit, or condition.",
+                  "evidence": "no contrast/limit marker detected",
+                  "suggestion": "Name at least one real cost, latency impact, limit, or failure mode from facts.",
+                  "confidence": "low"
+                }
+              ]
+            },
+            {
+              "line": 10,
+              "heading": "Retry Schedule and Timeouts",
+              "overall_score": 3.95,
+              "voice_score": 5.0,
+              "factuality_score": 2.0,
+              "blocking_errors": [
+                {
+                  "rule_id": "factual_contradiction",
+                  "severity": "error",
+                  "category": "factuality",
+                  "message": "Contradicted/disallowed claim: '10 seconds'.",
+                  "evidence": "Draft states '10 seconds', contradicting '5 seconds' in source fact #3 (shared context: 2xx, before, endpoints, must).",
+                  "suggestion": "Verify and update '10 seconds' to '5 seconds' unless the source fact changed.",
+                  "confidence": "high"
+                }
+              ],
+              "warnings": [
+                {
+                  "rule_id": "unverifiable_claim",
+                  "severity": "warning",
+                  "category": "factuality",
+                  "message": "Unverifiable claim not grounded in supplied facts: '30 seconds'.",
+                  "evidence": "Value '30 seconds' does not appear in supplied facts (unverified, not proven false).",
+                  "suggestion": "Confirm '30 seconds' against source documentation or remove it.",
+                  "confidence": "high"
+                },
+                {
+                  "rule_id": "unverifiable_claim",
+                  "severity": "warning",
+                  "category": "factuality",
+                  "message": "Unverifiable claim not grounded in supplied facts: '2 minutes'.",
+                  "evidence": "Value '2 minutes' does not appear in supplied facts (unverified, not proven false).",
+                  "suggestion": "Confirm '2 minutes' against source documentation or remove it.",
+                  "confidence": "high"
+                },
+                {
+                  "rule_id": "excessive_fact_copying",
+                  "severity": "warning",
+                  "category": "copy",
+                  "message": "Draft copies supplied facts closely (4-gram=0.25, contiguous=13 tokens).",
+                  "evidence": "4-gram overlap 0.25",
+                  "suggestion": "Synthesize the facts into original brand-voice prose instead of copying.",
+                  "confidence": "high"
+                }
+              ]
+            },
+            {
+              "line": 19,
+              "heading": "Dead-Letter Queue",
+              "overall_score": 4.35,
+              "voice_score": 4.333,
+              "factuality_score": 5.0,
+              "blocking_errors": [],
+              "warnings": [
+                {
+                  "rule_id": "missing_tradeoff",
+                  "severity": "warning",
+                  "category": "voice",
+                  "message": "Draft does not clearly state a tradeoff, cost, limit, or condition.",
+                  "evidence": "no contrast/limit marker detected",
+                  "suggestion": "Name at least one real cost, latency impact, limit, or failure mode from facts.",
+                  "confidence": "low"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "eval/validation_unseen/02_changelog_q4.md",
+    "seconds": 0.0055,
+    "report": {
+      "brand": "northstar-api",
+      "brand_version": "1.0.0",
+      "files_checked": 1,
+      "blocking_errors": 4,
+      "warnings": 7,
+      "block_policy": "high-confidence deterministic errors only (never low-confidence subjective judge)",
+      "passed": false,
+      "files": [
+        {
+          "file": "eval/validation_unseen/02_changelog_q4.md",
+          "sections": [
+            {
+              "line": 3,
+              "heading": "2026-12-18 \u2014 Gateway v3.4.0",
+              "overall_score": 4.325,
+              "voice_score": 4.167,
+              "factuality_score": 5.0,
+              "blocking_errors": [],
+              "warnings": [
+                {
+                  "rule_id": "missing_tradeoff",
+                  "severity": "warning",
+                  "category": "voice",
+                  "message": "Draft does not clearly state a tradeoff, cost, limit, or condition.",
+                  "evidence": "no contrast/limit marker detected",
+                  "suggestion": "Name at least one real cost, latency impact, limit, or failure mode from facts.",
+                  "confidence": "low"
+                }
+              ]
+            },
+            {
+              "line": 7,
+              "heading": "2026-12-10 \u2014 Northstar CLI v1.12.0",
+              "overall_score": 2.438,
+              "voice_score": 2.333,
+              "factuality_score": 2.75,
+              "blocking_errors": [
+                {
+                  "rule_id": "prohibited_term",
+                  "severity": "error",
+                  "category": "fluff",
+                  "message": "Prohibited marketing term detected: 'effortlessly'.",
+                  "evidence": "effortlessly",
+                  "suggestion": "Remove 'effortlessly' and describe the concrete mechanism instead.",
+                  "confidence": "high"
+                },
+                {
+                  "rule_id": "prohibited_term",
+                  "severity": "error",
+                  "category": "fluff",
+                  "message": "Prohibited marketing term detected: 'empowers'.",
+                  "evidence": "empowers",
+                  "suggestion": "Remove 'empowers' and describe the concrete mechanism instead.",
+                  "confidence": "high"
+                },
+                {
+                  "rule_id": "prohibited_term",
+                  "severity": "error",
+                  "category": "fluff",
+                  "message": "Prohibited marketing term detected: 'game-changing'.",
+                  "evidence": "game-changing",
+                  "suggestion": "Remove 'game-changing' and describe the concrete mechanism instead.",
+                  "confidence": "high"
+                },
+                {
+                  "rule_id": "prohibited_term",
+                  "severity": "error",
+                  "category": "fluff",
+                  "message": "Prohibited marketing term detected: 'zero downsides'.",
+                  "evidence": "zero downsides",
+                  "suggestion": "Remove 'zero downsides' and describe the concrete mechanism instead.",
+                  "confidence": "high"
+                }
+              ],
+              "warnings": [
+                {
+                  "rule_id": "hype_punctuation",
+                  "severity": "warning",
+                  "category": "voice",
+                  "message": "Found 1 exclamation mark(s); brand voice uses calm declarative sentences.",
+                  "evidence": "!",
+                  "suggestion": "Replace exclamation marks with periods.",
+                  "confidence": "high"
+                },
+                {
+                  "rule_id": "promo_cta",
+                  "severity": "warning",
+                  "category": "voice",
+                  "message": "Promotional announcement/CTA phrase detected: 'We are thrilled'.",
+                  "evidence": "We are thrilled",
+                  "suggestion": "Replace hype framing with what changed and why it matters.",
+                  "confidence": "high"
+                },
+                {
+                  "rule_id": "missing_tradeoff",
+                  "severity": "warning",
+                  "category": "voice",
+                  "message": "Draft does not clearly state a tradeoff, cost, limit, or condition.",
+                  "evidence": "no contrast/limit marker detected",
+                  "suggestion": "Name at least one real cost, latency impact, limit, or failure mode from facts.",
+                  "confidence": "low"
+                },
+                {
+                  "rule_id": "unverifiable_claim",
+                  "severity": "warning",
+                  "category": "factuality",
+                  "message": "Unverifiable claim not grounded in supplied facts: 'zero downsides'.",
+                  "evidence": "Absolute guarantee is not supported by the supplied facts.",
+                  "suggestion": "Replace 'zero downsides' with the concrete mechanism and its real limit.",
+                  "confidence": "high"
+                },
+                {
+                  "rule_id": "unverifiable_claim",
+                  "severity": "warning",
+                  "category": "factuality",
+                  "message": "Unverifiable claim not grounded in supplied facts: 'improving CLI startup speed by 55%'.",
+                  "evidence": "Quantitative claim '55%' is absent from supplied facts (unverified, not proven false).",
+                  "suggestion": "Remove '55%' or attach measured benchmark evidence.",
+                  "confidence": "high"
+                },
+                {
+                  "rule_id": "unverifiable_claim",
+                  "severity": "warning",
+                  "category": "factuality",
+                  "message": "Unverifiable claim not grounded in supplied facts: '55%'.",
+                  "evidence": "Value '55%' does not appear in supplied facts (unverified, not proven false).",
+                  "suggestion": "Verify '55%' against source documentation or remove it.",
+                  "confidence": "high"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "eval/validation_unseen/03_release_notes_v3.md",
+    "seconds": 0.0058,
+    "report": {
+      "brand": "northstar-api",
+      "brand_version": "1.0.0",
+      "files_checked": 1,
+      "blocking_errors": 0,
+      "warnings": 5,
+      "block_policy": "high-confidence deterministic errors only (never low-confidence subjective judge)",
+      "passed": true,
+      "files": [
+        {
+          "file": "eval/validation_unseen/03_release_notes_v3.md",
+          "sections": [
+            {
+              "line": 3,
+              "heading": "Breaking Changes",
+              "overall_score": 4.2,
+              "voice_score": 4.0,
+              "factuality_score": 5.0,
+              "blocking_errors": [],
+              "warnings": [
+                {
+                  "rule_id": "missing_tradeoff",
+                  "severity": "warning",
+                  "category": "voice",
+                  "message": "Draft does not clearly state a tradeoff, cost, limit, or condition.",
+                  "evidence": "no contrast/limit marker detected",
+                  "suggestion": "Name at least one real cost, latency impact, limit, or failure mode from facts.",
+                  "confidence": "low"
+                }
+              ]
+            },
+            {
+              "line": 7,
+              "heading": "Audit Export & Compliance",
+              "overall_score": 3.413,
+              "voice_score": 4.0,
+              "factuality_score": 2.75,
+              "blocking_errors": [],
+              "warnings": [
+                {
+                  "rule_id": "missing_tradeoff",
+                  "severity": "warning",
+                  "category": "voice",
+                  "message": "Draft does not clearly state a tradeoff, cost, limit, or condition.",
+                  "evidence": "no contrast/limit marker detected",
+                  "suggestion": "Name at least one real cost, latency impact, limit, or failure mode from facts.",
+                  "confidence": "low"
+                },
+                {
+                  "rule_id": "unverifiable_claim",
+                  "severity": "warning",
+                  "category": "factuality",
+                  "message": "Unverifiable claim not grounded in supplied facts: 'SOC 2 certified'.",
+                  "evidence": "No source fact mentions 'SOC 2' certification or compliance.",
+                  "suggestion": "Remove 'SOC 2 certified' or attach current compliance documentation.",
+                  "confidence": "high"
+                },
+                {
+                  "rule_id": "unverifiable_claim",
+                  "severity": "warning",
+                  "category": "factuality",
+                  "message": "Unverifiable claim not grounded in supplied facts: 'HIPAA compliant'.",
+                  "evidence": "No source fact mentions 'HIPAA' certification or compliance.",
+                  "suggestion": "Remove 'HIPAA compliant' or attach current compliance documentation.",
+                  "confidence": "high"
+                },
+                {
+                  "rule_id": "unverifiable_claim",
+                  "severity": "warning",
+                  "category": "factuality",
+                  "message": "Unverifiable claim not grounded in supplied facts: 'All exported records are fully SOC 2 certified and HIPAA compliant out of the box.'.",
+                  "evidence": "Sentence asserts an ungrounded claim with no key terms matching supplied facts.",
+                  "suggestion": "Confirm this sentence is backed by evidence or delete it.",
+                  "confidence": "high"
+                }
+              ]
+            },
+            {
+              "line": 11,
+              "heading": "Performance Notes",
+              "overall_score": 4.6,
+              "voice_score": 4.333,
+              "factuality_score": 5.0,
+              "blocking_errors": [],
+              "warnings": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "eval/validation_unseen/04_product_announcement.md",
+    "seconds": 0.0052,
+    "report": {
+      "brand": "northstar-api",
+      "brand_version": "1.0.0",
+      "files_checked": 1,
+      "blocking_errors": 2,
+      "warnings": 3,
+      "block_policy": "high-confidence deterministic errors only (never low-confidence subjective judge)",
+      "passed": false,
+      "files": [
+        {
+          "file": "eval/validation_unseen/04_product_announcement.md",
+          "sections": [
+            {
+              "line": 1,
+              "heading": "Introducing Dedicated EU Routing",
+              "overall_score": 3.4,
+              "voice_score": 3.417,
+              "factuality_score": 3.5,
+              "blocking_errors": [
+                {
+                  "rule_id": "prohibited_term",
+                  "severity": "error",
+                  "category": "fluff",
+                  "message": "Prohibited marketing term detected: 'seamless'.",
+                  "evidence": "seamless",
+                  "suggestion": "Remove 'seamless' and describe the concrete mechanism instead.",
+                  "confidence": "high"
+                },
+                {
+                  "rule_id": "factual_contradiction",
+                  "severity": "error",
+                  "category": "factuality",
+                  "message": "Contradicted/disallowed claim: 'Dedicated EU routing also supports automatic multi-region failover across US and EU zones and delivers a seamless migration path with zero downtime!'.",
+                  "evidence": "Draft affirmatively states support for 'across automatic failover multi-region zones', conflicting with source fact #3.",
+                  "suggestion": "Correct the statement to match the unsupported capability in the source fact.",
+                  "confidence": "high"
+                }
+              ],
+              "warnings": [
+                {
+                  "rule_id": "hype_punctuation",
+                  "severity": "warning",
+                  "category": "voice",
+                  "message": "Found 1 exclamation mark(s); brand voice uses calm declarative sentences.",
+                  "evidence": "!",
+                  "suggestion": "Replace exclamation marks with periods.",
+                  "confidence": "high"
+                },
+                {
+                  "rule_id": "missing_tradeoff",
+                  "severity": "warning",
+                  "category": "voice",
+                  "message": "Draft does not clearly state a tradeoff, cost, limit, or condition.",
+                  "evidence": "no contrast/limit marker detected",
+                  "suggestion": "Name at least one real cost, latency impact, limit, or failure mode from facts.",
+                  "confidence": "low"
+                },
+                {
+                  "rule_id": "excessive_fact_copying",
+                  "severity": "warning",
+                  "category": "copy",
+                  "message": "Draft copies supplied facts closely (4-gram=0.33, contiguous=21 tokens).",
+                  "evidence": "4-gram overlap 0.33",
+                  "suggestion": "Synthesize the facts into original brand-voice prose instead of copying.",
+                  "confidence": "high"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

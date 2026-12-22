@@ -70,6 +70,17 @@
 - **Customer-Ready Pilot Experience:** Added `POST/GET /api/brands/{slug}/references`, `POST /api/report/export` (`.md` and `.json` downloadable reports), dashboard **Create Brand Profile** form, **Upload Reference** UI, **Export .md / .json** buttons, evidence source quotes on every flagged claim, and second sample brand **[`brands/northstar-api/`](brands/northstar-api/brand.yaml)**.
 - **Pilot Playbook ([`PILOT_PLAYBOOK.md`](PILOT_PLAYBOOK.md)):** Reusable onboarding flow, 5-min live demo script, scope/pricing hypotheses, customer feedback form, and empty before-vs-after pilot report template (zero fabricated data).
 
+## Phase Five Completed Tasks
+
+- **Phase Four Pushed:** Audited and fast-forward pushed `b9590c9` (`19` files) to `origin/main`; 35/35 tests green; 33 GB model dir untouched.
+- **Unseen Multi-Section Doc Validation (`EXP-008`):** Ran unmodified engine on 4 realistic Markdown docs (9 sections, code blocks, tables) in `5.2–8.2 ms/doc`; caught `7/7` blocking issues and `5/5` unverified claims with `0` false blocking errors; logged honest UX friction in [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
+- **Security & Deployment Audit:** Documented every control & gap in [`SECURITY_AUDIT.md`](SECURITY_AUDIT.md) (explicit local-only boundary until auth, server-derived `tenant_id`, RBAC, rate limiting, and encrypted storage are added).
+- **Commercial Validation Kit (Zero Outreach Sent):**
+  - [`CUSTOMER_PROSPECTS.md`](CUSTOMER_PROSPECTS.md): 20 publicly researched DevTools/Infra B2B SaaS companies + 5 tailored draft emails (**not sent**).
+  - [`PILOT_PROPOSAL.md`](PILOT_PROPOSAL.md): Concrete 2-week `$2K–$4K` pilot hypothesis with deliverables and go/no-go criteria.
+  - [`DEMO_5MIN.md`](DEMO_5MIN.md): Reproducible buyer-friendly 5-minute demo script.
+  - [`HUMAN_EVAL_GUIDE.md`](HUMAN_EVAL_GUIDE.md): Streamlined 2-independent-reviewer blind rating process (**pending real human reviewers**).
+
 ## Pending Tasks / Next Highest-Priority Action
 
 1. **Human eval & judge calibration (highest priority):** Have 1–2 human reviewers rate `eval/benchmarks/meridian-cloud-v1/blind_human_eval_pack.json`, submit ratings via `/api/ratings`, and measure actual Cohen's κ / QWK via `/api/calibrate` (no calibration claim until measured!).
