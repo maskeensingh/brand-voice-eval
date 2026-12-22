@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
+import hmac
 import json
+import os
 import re
+import time
+from collections import defaultdict, deque
 from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, PlainTextResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 from starlette.middleware import Middleware
@@ -44,8 +48,53 @@ from .storage import DEFAULT_DB_PATH, Storage
 DASHBOARD_DIR = Path(__file__).resolve().parent / "dashboard"
 
 
-class _SecurityHeadersMiddleware(BaseHTTPMiddleware):
+class _LocalSecurityMiddleware(BaseHTTPMiddleware):
+    """Adds security headers, 1 MB max body check, optional bearer-token auth
+    (`VOICEQA_API_KEY`), and lightweight in-memory per-IP rate limiting.
+    """
+
+    def __init__(
+        self,
+        app: ASGIApp,
+        api_key: str = "",
+        rate_limit_per_min: int = 120,
+        max_body_bytes: int = 1024 * 1024,
+    ) -> None:
+        super().__init__(app)
+        self.api_key = api_key
+        self.rate_limit_per_min = rate_limit_per_min
+        self.max_body_bytes = max_body_bytes
+        self._hits: dict[str, deque[float]] = defaultdict(deque)
+
     async def dispatch(self, request: Request, call_next):  # type: ignore[no-untyped-def]
+        path = request.url.path
+        # 1. Body size check before JSON parsing
+        cl = request.headers.get("content-length")
+        if cl and cl.isdigit() and int(cl) > self.max_body_bytes:
+            return JSONResponse({"detail": "Request body exceeds 1 MB limit."}, status_code=413)
+
+        # 2. Per-IP sliding-window rate limit for API routes (keep /api/health unthrottled for probes)
+        if path.startswith("/api/") and path != "/api/health" and self.rate_limit_per_min > 0:
+            client_ip = request.client.host if request.client else "unknown"
+            now = time.monotonic()
+            bucket = self._hits[client_ip]
+            while bucket and now - bucket[0] > 60.0:
+                bucket.popleft()
+            if len(bucket) >= self.rate_limit_per_min:
+                return JSONResponse(
+                    {"detail": "Rate limit exceeded. Retry shortly."},
+                    status_code=429,
+                    headers={"Retry-After": "60"},
+                )
+            bucket.append(now)
+
+        # 3. Optional bearer-token auth (off by default for local-only demos)
+        if self.api_key and path.startswith("/api/") and path != "/api/health":
+            auth = request.headers.get("authorization", "")
+            expected = f"Bearer {self.api_key}"
+            if not hmac.compare_digest(auth, expected):
+                return JSONResponse({"detail": "Unauthorized."}, status_code=401)
+
         response: Response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
@@ -170,6 +219,8 @@ class CalibrationRequest(BaseModel):
 def create_app(
     brands_dir: Path = BRANDS_DIR,
     db_path: Path = DEFAULT_DB_PATH,
+    api_key: str | None = None,
+    rate_limit_per_min: int | None = None,
 ) -> FastAPI:
     app = _CompatFastAPI(
         title="Brand Voice QA & Enforcement API",
@@ -179,12 +230,22 @@ def create_app(
             "prohibited terminology, and factual grounding against supplied evidence."
         ),
     )
-    app.add_middleware(_SecurityHeadersMiddleware)
+    resolved_key = os.environ.get("VOICEQA_API_KEY", "") if api_key is None else api_key
+    resolved_rl = (
+        int(os.environ.get("VOICEQA_RATE_LIMIT_PER_MIN", "120"))
+        if rate_limit_per_min is None
+        else rate_limit_per_min
+    )
+    app.add_middleware(
+        _LocalSecurityMiddleware,
+        api_key=resolved_key,
+        rate_limit_per_min=resolved_rl,
+    )
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["http://127.0.0.1:8000", "http://localhost:8000"],
         allow_methods=["GET", "POST", "PUT"],
-        allow_headers=["Content-Type"],
+        allow_headers=["Content-Type", "Authorization"],
     )
     store = Storage(db_path=db_path)
 
@@ -193,8 +254,13 @@ def create_app(
         return {
             "status": "ok",
             "version": "0.1.0",
-            "auth_enabled": False,
-            "deployment_mode": "local_only_do_not_expose_publicly",
+            "auth_enabled": bool(resolved_key),
+            "deployment_mode": (
+                "single_key_private_pilot_only"
+                if resolved_key
+                else "local_only_do_not_expose_publicly"
+            ),
+            "rate_limit_per_min": resolved_rl,
             "brands_count": len(list_brands(brands_dir)),
             "db_path": str(store.db_path),
         }

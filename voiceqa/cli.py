@@ -85,9 +85,15 @@ def lint_markdown_files(
             high_errors = [
                 v for v in res["violations"] if v["severity"] == "error" and v["confidence"] == "high"
             ]
-            # Subjective judge warnings are explicitly NOT blocking unless requested
+            # Suppress low-confidence missing_tradeoff noise on short factual reference/changelog sections
+            is_ref_section = bool(
+                re.search(r"\b(?:changelog|changes|release|guide|queue|breaking|dead-letter|v\d+\.\d+)\b", heading, re.I)
+            )
             low_or_warn = [
-                v for v in res["violations"] if not (v["severity"] == "error" and v["confidence"] == "high")
+                v
+                for v in res["violations"]
+                if not (v["severity"] == "error" and v["confidence"] == "high")
+                and not (v["rule_id"] == "missing_tradeoff" and is_ref_section)
             ]
             blocking_count += len(high_errors)
             warning_count += len(low_or_warn)

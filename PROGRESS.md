@@ -81,6 +81,14 @@
   - [`DEMO_5MIN.md`](DEMO_5MIN.md): Reproducible buyer-friendly 5-minute demo script.
   - [`HUMAN_EVAL_GUIDE.md`](HUMAN_EVAL_GUIDE.md): Streamlined 2-independent-reviewer blind rating process (**pending real human reviewers**).
 
+## Phase Six Completed Tasks
+
+- **Phase Five Pushed:** Audited and fast-forward pushed `2a82b0f` (`13` files) to `origin/main`; 33 GB model dir untouched.
+- **UX Defect Fixes (Regression-Tested in `tests/test_phase6.py`):** Span-deduplicated overlapping prohibited terms (`seamlessly` counted once), deduplicated redundant unverifiable substrings & sentence duplicates, prevented `feature_contradiction` from swallowing `zero downtime`, and filtered `missing_tradeoff` noise on factual reference/changelog sections.
+- **Minimum-Security Controls (`voiceqa/api.py`, [`MIN_SECURITY_PLAN.md`](MIN_SECURITY_PLAN.md)):** Optional `VOICEQA_API_KEY` constant-time bearer auth, sliding-window per-IP rate limiter (`429` + `Retry-After`), and pre-parse `1 MB` body cap (`413`).
+- **Customer Acquisition Kit (Zero Outreach Sent):** [`OUTREACH_TRACKER.md`](OUTREACH_TRACKER.md) + [`OUTREACH_TRACKER.csv`](OUTREACH_TRACKER.csv) covering 10 high-fit orgs with verified public GitHub docs/changelog URLs and short discovery messages (draft only).
+- **Customer-Facing Docs:** Upgraded [`PILOT_PROPOSAL.md`](PILOT_PROPOSAL.md) (with scope, negotiable pricing, confidentiality, exclusions, acceptance/termination, and legal-review notice) and added [`INDEPENDENT_EVAL_PROTOCOL.md`](INDEPENDENT_EVAL_PROTOCOL.md) (Tier 1/2/3 evidence rules).
+
 ## Pending Tasks / Next Highest-Priority Action
 
 1. **Human eval & judge calibration (highest priority):** Have 1–2 human reviewers rate `eval/benchmarks/meridian-cloud-v1/blind_human_eval_pack.json`, submit ratings via `/api/ratings`, and measure actual Cohen's κ / QWK via `/api/calibrate` (no calibration claim until measured!).

@@ -266,10 +266,17 @@ def assess_factuality(
         if key not in seen_keys:
             if finding.status == "unverifiable":
                 for existing in findings:
-                    if existing.status == "contradicted" and key and key in normalize_text(existing.claim):
+                    ek = normalize_text(existing.claim)
+                    # Deduplicate redundant numeric/phrase substrings only against short specific claims
+                    # (never let a full-sentence feature_contradiction swallow unrelated claims like 'zero downtime').
+                    if existing.status == "contradicted" and existing.category != "feature_contradiction" and key and key in ek:
                         return
-            # Replace an unverifiable finding if a stronger contradicted finding covers the exact claim
-            if finding.status == "contradicted":
+                    if existing.status == "unverifiable" and existing.category != "content_claim" and key and key in ek:
+                        return
+                    # Also suppress a redundant smaller unverifiable number if a longer unverifiable phrase covers it
+                    if existing.status == "unverifiable" and finding.category != "content_claim" and ek and ek in key and len(key) > 50:
+                        return
+            if finding.status == "contradicted" and finding.category != "feature_contradiction":
                 findings[:] = [
                     f for f in findings
                     if not (f.status == "unverifiable" and normalize_text(f.claim) in key)
@@ -583,7 +590,11 @@ def assess_factuality(
                     )
                 )
 
-        # 3f. Zero-overlap strong assertion sentence
+        # 3f. Zero-overlap strong assertion sentence (skip if a specific claim in this sentence is already flagged)
+        already_flagged_in_sent = any(
+            normalize_text(f.claim) in sent_norm and f.status in {"unverifiable", "contradicted"}
+            for f in findings
+        )
         stoks = {t for t in tokenize(sent_norm) if len(t) > 3}
         strong_assert = bool(
             re.search(
@@ -591,7 +602,7 @@ def assess_factuality(
                 sent_norm,
             )
         )
-        if strong_assert and len(stoks) >= 6 and len(stoks & facts_tokens) == 0:
+        if not already_flagged_in_sent and strong_assert and len(stoks) >= 6 and len(stoks & facts_tokens) == 0:
             add(
                 ClaimFinding(
                     claim=sent[:140],

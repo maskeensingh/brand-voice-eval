@@ -50,13 +50,22 @@ def _find_phrases(text: str, phrases: Sequence[str]) -> list[str]:
 
 
 def _count_phrase_hits(text: str, phrases: Sequence[str], inflect: bool = False) -> list[str]:
+    """Return matched phrase occurrences, deduplicating overlapping spans so rules
+    like 'seamless' and 'seamlessly' never double-count the same word.
+    """
     hits: list[str] = []
-    for p in phrases:
-        if not p:
-            continue
+    used_spans: list[tuple[int, int]] = []
+    # Match longer phrases first so specific terms win over shorter prefixes
+    ordered = sorted((p for p in phrases if p), key=len, reverse=True)
+    for p in ordered:
         suffix = r"(?:s|es|ed|ing|ly)?" if (inflect and " " not in p and len(p) >= 5 and p.isalpha()) else ""
         pat = r"(?<!\w)" + re.escape(p) + suffix + r"(?!\w)"
-        hits.extend(m.group(0) for m in re.finditer(pat, text, re.IGNORECASE))
+        for m in re.finditer(pat, text, re.IGNORECASE):
+            s, e = m.start(), m.end()
+            if any(not (e <= us or s >= ue) for us, ue in used_spans):
+                continue
+            used_spans.append((s, e))
+            hits.append(m.group(0))
     return hits
 
 

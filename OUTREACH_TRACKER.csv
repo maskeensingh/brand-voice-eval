@@ -1,0 +1,11 @@
+company,category,buyer_role,public_source_url,status,sent_date,response,next_action
+Chainguard,Supply Chain Security,Director of Technical Content / Security Docs Lead,https://www.chainguard.dev/docs,DRAFT_PENDING_APPROVAL,,,Identify public contact & obtain founder approval
+PostHog,Product Analytics,Content Lead / Product Marketing Lead,https://github.com/PostHog/posthog.com,DRAFT_PENDING_APPROVAL,,,Identify public contact & obtain founder approval
+Supabase,Backend / Postgres,Docs Lead / Head of DevRel,https://github.com/supabase/supabase,DRAFT_PENDING_APPROVAL,,,Identify public contact & obtain founder approval
+Temporal,Durable Execution,Head of Developer Education / Staff Tech Writer,https://github.com/temporalio/documentation,DRAFT_PENDING_APPROVAL,,,Identify public contact & obtain founder approval
+PlanetScale,Database (MySQL/Postgres),Head of Content / VP Developer Experience,https://github.com/planetscale/cli,DRAFT_PENDING_APPROVAL,,,Identify public contact & obtain founder approval
+Neon,Serverless Postgres,Head of DevRel / Docs Lead,https://github.com/neondatabase/website,DRAFT_PENDING_APPROVAL,,,Identify public contact & obtain founder approval
+Turso,Edge SQLite,Head of DevRel / Founder,https://github.com/tursodatabase/turso-docs,DRAFT_PENDING_APPROVAL,,,Identify public contact & obtain founder approval
+Sentry,Observability / Errors,Head of DevRel / Tech Writing Manager,https://github.com/getsentry/sentry-docs,DRAFT_PENDING_APPROVAL,,,Identify public contact & obtain founder approval
+ClickHouse,OLAP Database,Head of Technical Marketing / Content Lead,https://github.com/ClickHouse/clickhouse-docs,DRAFT_PENDING_APPROVAL,,,Identify public contact & obtain founder approval
+Honeycomb,Observability,Head of DevRel / Director of Docs,https://github.com/honeycombio/refinery,DRAFT_PENDING_APPROVAL,,,Identify public contact & obtain founder approval

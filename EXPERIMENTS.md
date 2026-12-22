@@ -122,3 +122,13 @@ All claims below reflect verified local runs and archived artifacts. Historical 
   - Negation (`"does not support automatic replay"`): `0` false contradictions.
   - Runtime: **`5.2–8.2 ms` per document**.
 - **Real UX friction documented honestly:** duplicate warnings on single claims (`55%` + sentence), `missing_tradeoff` noise on factual API reference sections, and sentence-level dedup suppressing `"zero downtime"` when already flagged as `feature_contradiction`.
+
+---
+
+## EXP-009 — Phase 6 UX Defect Fixes & Minimum-Security Hardening (2026-12-22)
+- Fixed all 4 UX defects surfaced in `EXP-008` / `DEMO_5MIN.md` live test:
+  1. Overlapping `prohibited_hits` spans (`seamless` + `seamlessly` no longer double-count).
+  2. Redundant `unverifiable_claim` substrings (`60%` + `improves alert latency by 60%` + full sentence duplicate eliminated).
+  3. Sentence-level `feature_contradiction` no longer suppresses distinct unverified claims like `zero downtime` in the same sentence.
+  4. `cli.py` skips low-confidence `missing_tradeoff` noise on factual reference/changelog sections.
+- Verified with `tests/test_phase6.py` (`6` new regression tests including optional `VOICEQA_API_KEY` bearer auth, sliding-window `429` rate limit, and pre-parse `413` 1 MB body cap).
