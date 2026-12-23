@@ -89,6 +89,13 @@
 - **Customer Acquisition Kit (Zero Outreach Sent):** [`OUTREACH_TRACKER.md`](OUTREACH_TRACKER.md) + [`OUTREACH_TRACKER.csv`](OUTREACH_TRACKER.csv) covering 10 high-fit orgs with verified public GitHub docs/changelog URLs and short discovery messages (draft only).
 - **Customer-Facing Docs:** Upgraded [`PILOT_PROPOSAL.md`](PILOT_PROPOSAL.md) (with scope, negotiable pricing, confidentiality, exclusions, acceptance/termination, and legal-review notice) and added [`INDEPENDENT_EVAL_PROTOCOL.md`](INDEPENDENT_EVAL_PROTOCOL.md) (Tier 1/2/3 evidence rules).
 
+## GTM Mission — First Paying Customer Prep (No Feature Bloat)
+
+- **Phase Six Pushed:** Audited and fast-forward pushed `13a73c9` (`12` files, `41/41` tests green) to `origin/main`; 33 GB model dir untouched.
+- **No unnecessary engineering performed.** Verified existing 5-minute demo end-to-end (`DEMO_READINESS_ALL_CHECKS_PASSED`: 3 brands loaded, `BLOCKED` verdict with clean deduplicated hits, `128 MB` vs `64 MB` citation, `4,484`-byte `.md` audit report, `12` blinded review packets without answer key).
+- **Unified Sales OS:** Created [`SALES_OS.md`](SALES_OS.md) and expanded [`OUTREACH_TRACKER.csv`](OUTREACH_TRACKER.csv) with top 10 ranked prospects grounded in public evidence (incl. PostHog handbook confirming automated content writer agents on PR merges), LinkedIn DM + cold email drafts (**NOT sent**), 15-min discovery script, pilot decision framework, and honest competitive positioning.
+- **External blockers remaining:** Founder lookup/approval of real human buyer profiles, sending outreach, running discovery calls, and completing 2-reviewer blind evaluation (`HUMAN_EVAL_GUIDE.md`).
+
 ## Pending Tasks / Next Highest-Priority Action
 
 1. **Human eval & judge calibration (highest priority):** Have 1–2 human reviewers rate `eval/benchmarks/meridian-cloud-v1/blind_human_eval_pack.json`, submit ratings via `/api/ratings`, and measure actual Cohen's κ / QWK via `/api/calibrate` (no calibration claim until measured!).
