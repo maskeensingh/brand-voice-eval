@@ -1,0 +1,90 @@
+{
+  "suite": "heldout_factuality_v3",
+  "n_cases": 20,
+  "note": "Synthetic held-out evaluation across 5 fictional SaaS brands \u2014 NOT production customer performance.",
+  "metrics": {
+    "factual_contradiction": {
+      "tp": 7,
+      "fp": 1,
+      "fn": 0,
+      "tn": 12,
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1": 0.9333,
+      "fpr": 0.0769
+    },
+    "unverifiable_claim": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 1,
+      "tn": 12,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333,
+      "fpr": 0.0
+    },
+    "policy_violation": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "false_supported_rate": 0.0,
+    "false_supported_count": "0/7",
+    "evidence_citation_accuracy": 1.0,
+    "evidence_citation_count": "18/18",
+    "unrelated_policy_citations": 0,
+    "latency_mean_ms": 0.42,
+    "latency_max_ms": 2.02
+  },
+  "failures": [
+    {
+      "id": "h3-15",
+      "expected": {
+        "contradiction": false,
+        "unverifiable": true,
+        "policy_violation": true,
+        "policy_must_not_cite": 1
+      },
+      "pred": {
+        "contradiction": false,
+        "unverifiable": false,
+        "policy_violation": true
+      },
+      "findings": [
+        [
+          "Policy Violation",
+          "forbidden_claim",
+          "zero downtime",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "h3-16",
+      "expected": {
+        "contradiction": false,
+        "unverifiable": false,
+        "policy_violation": false,
+        "expected_source_idx": 2
+      },
+      "pred": {
+        "contradiction": true,
+        "unverifiable": false,
+        "policy_violation": false
+      },
+      "findings": [
+        [
+          "Contradicted",
+          "compliance_contradiction",
+          "HIPAA",
+          2
+        ]
+      ]
+    }
+  ]
+}

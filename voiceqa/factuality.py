@@ -29,7 +29,19 @@ UNIT_METRIC_RE = re.compile(
     re.IGNORECASE,
 )
 COMPLIANCE_RE = re.compile(
-    r"\b(HIPAA|SOC\s?2|FedRAMP|PCI[- ]?DSS|ISO\s?27001|GDPR|CCPA)\s+(?:certified|compliant|ready|approved|audited)?\b",
+    r"\b(HIPAA|SOC\s?2(?:\s+Type\s+(?:I|II|1|2))?|FedRAMP|PCI[- ]?DSS|ISO\s?27001|GDPR|CCPA)(?:\s+(?:certified|certification|compliant|compliance|ready|approved|audited|attestation))?\b",
+    re.IGNORECASE,
+)
+STRONG_COMPLIANCE_RE = re.compile(
+    r"\b(?:certified|certification|compliant|compliance|audited|attestation|approved)\b",
+    re.IGNORECASE,
+)
+WEAK_COMPLIANCE_RE = re.compile(
+    r"\b(?:ready|in\s+progress|planned|roadmap|working\s+toward|pursuing|exploring)\b",
+    re.IGNORECASE,
+)
+CONDITIONAL_SCOPE_RE = re.compile(
+    r"\b(?:only\s+(?:on|for|in)|enterprise\s+only|except|excluding|not\s+on\s+(?:the\s+)?(?:standard|free|self[- ]serve|hobby)|add[- ]on|custom\s+plan)\b",
     re.IGNORECASE,
 )
 GUARANTEE_RE = re.compile(
@@ -41,9 +53,18 @@ PERCENT_CHANGE_RE = re.compile(
     re.IGNORECASE,
 )
 NEGATION_RE = re.compile(
-    r"\b(?:not|no|never|cannot|can't|doesn't|does\s+not|do\s+not|don't|isn't|is\s+not|won't|will\s+not|without|lacks?|neither|nor)\b",
+    r"\b(?:not|no|never|cannot|can't|doesn't|does\s+not|do\s+not|don't|isn't|is\s+not|aren't|are\s+not|won't|will\s+not|without|lacks?|lacked|neither|nor|deny|denies)\b",
     re.IGNORECASE,
 )
+NEGATIVE_LEXICAL_RE = re.compile(
+    r"\b(?:un(?:certified|verified|compliant|approved|audited)|non[- ]compliant|lacks?|lacked|missing|absent|fails?\s+to|no\s+longer|not\s+yet)\b",
+    re.IGNORECASE,
+)
+RANGE_METRIC_RE = re.compile(
+    r"\b(\d[\d,]*(?:\.\d+)?)\s*(?:[-–—]|to)\s*(\d[\d,]*(?:\.\d+)?)\s*(%|ms|s|sec|seconds?|min|minutes?|h|hr|hours?|days?|KB|MB|GB|TB|rps|req/s|QPS)\b",
+    re.IGNORECASE,
+)
+VERSION_RE = re.compile(r"\bv?(\d+\.\d+(?:\.\d+)?)\b", re.IGNORECASE)
 HTTP_STATUS_CODES = frozenset(
     {"200", "201", "204", "301", "302", "400", "401", "403", "404", "409", "413", "429", "500", "502", "503", "504"}
 )
@@ -107,24 +128,112 @@ def _to_base_value(num_str: str, unit: str) -> float:
     return val * scale
 
 
+def _stem_word(word: str) -> str:
+    w = word.lower()
+    if len(w) <= 3:
+        return w
+    if w.endswith("ies") and len(w) > 4:
+        return w[:-3] + "y"
+    if w.endswith("ing") and len(w) > 5:
+        return w[:-3]
+    if w.endswith("ed") and len(w) > 4:
+        return w[:-2]
+    if w.endswith("es") and len(w) > 4 and not w.endswith(("ses", "xes", "zes")):
+        return w[:-1]
+    if w.endswith("s") and len(w) > 3 and not w.endswith("ss"):
+        return w[:-1]
+    return w
+
+
 def _content_words(text: str) -> set[str]:
-    return {t for t in tokenize(text) if t not in STOPWORDS and len(t) > 2}
+    return {_stem_word(t) for t in tokenize(text) if t not in STOPWORDS and len(t) > 2}
 
 
-def _find_best_source(claim_text: str, facts: Sequence[str]) -> tuple[int | None, str]:
+def _find_best_source(
+    claim_text: str,
+    facts: Sequence[str],
+    *,
+    min_overlap: int = 1,
+    must_contain_raw: str | None = None,
+) -> tuple[int | None, str]:
     c_words = _content_words(claim_text)
     if not c_words or not facts:
         return (None, "")
+    target_canon = _canon_num(must_contain_raw) if must_contain_raw else None
     best_idx: int | None = None
     best_ov = 0
     for idx, f in enumerate(facts, start=1):
+        if target_canon is not None:
+            f_nums = {_canon_num(m.group(0)) for m in METRIC_RE.finditer(f)}
+            f_nums.update(_canon_num(m.group(0)) for m in UNIT_METRIC_RE.finditer(f))
+            if target_canon not in f_nums and target_canon not in normalize_text(f).replace(" ", ""):
+                continue
         ov = len(c_words & _content_words(f))
         if ov > best_ov:
             best_ov = ov
             best_idx = idx
-    if best_idx is None or best_ov == 0:
+    if best_idx is None or best_ov < min_overlap:
         return (None, "")
     return (best_idx, facts[best_idx - 1])
+
+
+def _find_forbidden_source(forbidden_claim: str, facts: Sequence[str]) -> tuple[int | None, str]:
+    """Attach source evidence to a policy violation ONLY if the forbidden claim itself matches."""
+    fc_norm = normalize_text(forbidden_claim)
+    fc_words = _content_words(forbidden_claim)
+    if not fc_norm or not facts:
+        return (None, "")
+    # Direct mention of the disallowed phrase inside a source fact
+    for idx, f in enumerate(facts, start=1):
+        if fc_norm in normalize_text(f):
+            return (idx, f)
+    # Otherwise require >= 2 shared meaningful words from the disallowed claim itself (never the whole sentence!)
+    if len(fc_words) < 2:
+        return (None, "")
+    best_idx: int | None = None
+    best_ov = 0
+    for idx, f in enumerate(facts, start=1):
+        ov = len(fc_words & _content_words(f))
+        if ov > best_ov:
+            best_ov = ov
+            best_idx = idx
+    if best_idx is None or best_ov < 2:
+        return (None, "")
+    return (best_idx, facts[best_idx - 1])
+
+
+def _span_polarity(text: str, start: int, end: int) -> tuple[int, bool]:
+    """Return (polarity, is_ambiguous) for a span at [start:end].
+
+    polarity = +1 (affirmative), -1 (negated). Handles single and double negation.
+    """
+    prefix_raw = DASH_SPACE_RE.sub(" ", text[:start])
+    # Restrict to the current local clause so an earlier clause's negation doesn't bleed across commas/conjunctions
+    clause = re.split(r"[.;:,!?]|\b(?:but|however|while|although|whereas|and\s+is|yet)\b", prefix_raw, flags=re.I)[-1]
+    pre_words = clause.split()[-8:]
+    pre_text = " ".join(pre_words)
+    post_text = DASH_SPACE_RE.sub(" ", text[end : end + 36])
+    # Only count standalone negations right around the target phrase
+    neg_hits = re.findall(
+        r"\b(?:does\s+not|do\s+not|is\s+not|are\s+not|will\s+not|not|no|never|cannot|can't|doesn't|don't|isn't|aren't|won't|without|neither|nor|deny|denies)\b",
+        pre_text,
+        re.IGNORECASE,
+    )
+    lex_hits = re.findall(
+        r"\b(?:uncertified|unverified|unapproved|unaudited|non[- ]compliant|lacks?|lacked|missing|absent|fails?\s+to)\b",
+        pre_text + " " + post_text[:28],
+        re.IGNORECASE,
+    )
+    # Also catch trailing "is not ..." / "not supported" / "not compliant" directly inside phrase or just after
+    span_text = text[start:end]
+    span_neg = re.findall(r"\b(?:uncertified|non[- ]compliant|unaudited|unapproved)\b", span_text, re.I)
+    total_neg = len(neg_hits) + len(lex_hits) + len(span_neg)
+    if total_neg == 0:
+        return (1, False)
+    if total_neg % 2 == 1:
+        return (-1, False)
+    # Even count (>=2) = double negation (positive, mark mildly ambiguous if >2)
+    return (1, total_neg > 2)
 
 
 @dataclass
@@ -140,6 +249,8 @@ class ClaimFinding:
 
     @property
     def display_label(self) -> str:
+        if self.category == "forbidden_claim":
+            return "Policy Violation"
         return {
             "supported": "Supported",
             "contradicted": "Contradicted",
@@ -248,15 +359,33 @@ def assess_factuality(
     fact_nums.update(_canon_num(m.group(0)) for m in UNIT_METRIC_RE.finditer(facts_joined))
     facts_tokens = set(tokenize(facts_joined))
 
-    # Pre-extract structured numeric metrics from facts: list of (idx, fact, unit_fam, base_val, raw, words)
+    # Pre-extract structured numeric metrics, ranges, and product versions from facts
     fact_metrics: list[tuple[int, str, str, float, str, set[str]]] = []
+    fact_ranges: list[tuple[int, str, str, float, float, str, set[str]]] = []
+    fact_versions: list[tuple[int, str, str, str, set[str]]] = []
     for idx, f in enumerate(clean_facts, start=1):
         fw = _content_words(f)
+        for rm in RANGE_METRIC_RE.finditer(f):
+            lo_s, hi_s, unit_s = rm.group(1), rm.group(2), rm.group(3)
+            lo_v, hi_v = _to_base_value(lo_s, unit_s), _to_base_value(hi_s, unit_s)
+            if lo_v > hi_v:
+                lo_v, hi_v = hi_v, lo_v
+            fact_ranges.append((idx, f, _unit_family(unit_s), lo_v, hi_v, rm.group(0), fw))
         for m in UNIT_METRIC_RE.finditer(f):
+            # Skip numbers that are inside an explicit range match
+            if any(rm.start() <= m.start() and m.end() <= rm.end() for rm in RANGE_METRIC_RE.finditer(f)):
+                continue
             num_s, unit_s = m.group(1), m.group(2)
             fact_metrics.append(
                 (idx, f, _unit_family(unit_s), _to_base_value(num_s, unit_s), m.group(0), fw)
             )
+        for vm in VERSION_RE.finditer(f):
+            raw_v = vm.group(0)
+            # Only treat dotted versions with >=2 segments as product versions (skip bare decimals followed by unit)
+            after_v = f[vm.end() : vm.end() + 4].lstrip()
+            if re.match(r"^(?:%|ms|s|sec|min|h|hr|KB|MB|GB|TB|x|×)\b", after_v, re.I):
+                continue
+            fact_versions.append((idx, f, vm.group(1), raw_v, fw))
 
     findings: list[ClaimFinding] = []
     seen_keys: set[str] = set()
@@ -286,7 +415,7 @@ def assess_factuality(
 
     sentences = split_sentences(draft)
 
-    # 1. Explicit forbidden claims with em-dash-safe negation guard
+    # 1. Explicit forbidden claims (Policy Violation) — NEVER attach unrelated source facts!
     for sent in sentences:
         sent_norm = normalize_text(sent)
         for fc in forbidden_claims:
@@ -296,14 +425,18 @@ def assess_factuality(
             pos = sent_norm.find(fc_norm)
             if pos == -1 or _has_negation_before(sent_norm, pos):
                 continue
-            s_idx, s_quote = _find_best_source(sent, clean_facts)
+            s_idx, s_quote = _find_forbidden_source(fc, clean_facts)
+            ev = (
+                f"Policy violation: '{fc}' is explicitly disallowed by brand/review rules"
+                + (f" (matches source fact #{s_idx})." if s_idx is not None else " (no matching source fact cited).")
+            )
             add(
                 ClaimFinding(
                     claim=fc,
                     status="contradicted",
                     category="forbidden_claim",
-                    evidence="Matches an explicitly disallowed claim for the supplied facts.",
-                    recommendation=f"Remove or replace '{fc}' with the exact limitation in the source fact.",
+                    evidence=ev,
+                    recommendation=f"Remove or replace '{fc}' with approved wording matching the source facts.",
                     source_quote=s_quote,
                     source_index=s_idx,
                     confidence="high",
@@ -402,11 +535,29 @@ def assess_factuality(
         sent_norm = normalize_text(sent)
         s_words = _content_words(sent)
 
-        # 3a. Compliance / certification assertions
+        # 3a. Compliance / certification assertions (polarity, double negation, scope, conflicts!)
         for m in COMPLIANCE_RE.finditer(sent):
             term = m.group(1)
             phrase = m.group(0).strip()
-            if term.lower() not in facts_norm:
+            term_re = re.compile(r"\b" + re.escape(term) + r"\b", re.IGNORECASE)
+            # Consider ONLY facts that actually mention this compliance term
+            matching_facts: list[tuple[int, str, int, bool, bool, bool]] = []
+            # Tuple: (fact_idx, fact_text, polarity, is_strong, is_weak, is_conditional)
+            for f_idx, f_text in enumerate(clean_facts, start=1):
+                for fm in COMPLIANCE_RE.finditer(f_text):
+                    if normalize_text(fm.group(1)).split()[0] != normalize_text(term).split()[0]:
+                        continue
+                    f_pol, f_amb = _span_polarity(f_text, fm.start(), fm.end())
+                    if f_amb:
+                        f_pol = 0
+                    f_span_window = f_text[max(0, fm.start() - 12) : min(len(f_text), fm.end() + 28)]
+                    f_strong = bool(STRONG_COMPLIANCE_RE.search(f_span_window))
+                    f_weak = bool(WEAK_COMPLIANCE_RE.search(f_span_window)) and not f_strong
+                    f_cond = bool(CONDITIONAL_SCOPE_RE.search(f_text))
+                    matching_facts.append((f_idx, f_text, f_pol, f_strong, f_weak, f_cond))
+                    break
+
+            if not matching_facts:
                 add(
                     ClaimFinding(
                         claim=phrase,
@@ -417,33 +568,136 @@ def assess_factuality(
                         confidence="high",
                     )
                 )
-            elif any(w in phrase.lower() for w in ("certified", "compliant")) and not re.search(
-                re.escape(term) + r"[^.?!]{0,20}(?:certified|compliant)", facts_joined, re.I
-            ):
-                s_idx, s_quote = _find_best_source(term, clean_facts)
+                continue
+
+            d_pol, d_amb = _span_polarity(sent, m.start(), m.end())
+            d_strong = bool(STRONG_COMPLIANCE_RE.search(phrase))
+            d_cond = bool(CONDITIONAL_SCOPE_RE.search(sent))
+            pos_facts = [mf for mf in matching_facts if mf[2] == 1]
+            neg_facts = [mf for mf in matching_facts if mf[2] == -1]
+            amb_facts = [mf for mf in matching_facts if mf[2] == 0]
+
+            # Conflicting reference facts (one affirms, one negates the same compliance standard!)
+            if (pos_facts and neg_facts) or d_amb or amb_facts:
+                refs = ", ".join(f"#{mf[0]}" for mf in matching_facts[:3])
+                first = matching_facts[0]
                 add(
                     ClaimFinding(
                         claim=phrase,
                         status="unverifiable",
-                        category="compliance",
-                        evidence=f"Source mentions '{term}' but does not confirm certified/compliant status.",
-                        recommendation="Qualify the claim to match the exact scope stated in source facts.",
-                        source_quote=s_quote,
-                        source_index=s_idx,
+                        category="compliance_conflict",
+                        evidence=f"Conflicting or ambiguous source evidence for '{term}' across fact(s) {refs}. Preferring Unverified over false Support.",
+                        recommendation=f"Reconcile conflicting reference facts ({refs}) before claiming '{phrase}'.",
+                        source_quote=first[1],
+                        source_index=first[0],
                         confidence="high",
                     )
                 )
-            else:
-                s_idx, s_quote = _find_best_source(term, clean_facts)
+                continue
+
+            # Draft affirms (+1) while source fact negates (-1) -> CONTRADICTED!
+            if d_pol == 1 and neg_facts:
+                nf = neg_facts[0]
+                add(
+                    ClaimFinding(
+                        claim=phrase,
+                        status="contradicted",
+                        category="compliance_contradiction",
+                        evidence=f"Draft claims '{phrase}', directly contradicting negative statement in source fact #{nf[0]}.",
+                        recommendation=f"Remove or qualify '{phrase}' to match source fact #{nf[0]}.",
+                        source_quote=nf[1],
+                        source_index=nf[0],
+                        confidence="high",
+                    )
+                )
+                continue
+
+            # Draft accurately states negation (-1) matching negative source fact (-1) -> SUPPORTED!
+            if d_pol == -1 and neg_facts:
+                nf = neg_facts[0]
                 add(
                     ClaimFinding(
                         claim=phrase,
                         status="supported",
                         category="compliance",
-                        evidence=f"Matches scope in source fact #{s_idx}.",
+                        evidence=f"Negative statement aligns with source fact #{nf[0]}.",
                         recommendation="Keep as written.",
-                        source_quote=s_quote,
-                        source_index=s_idx,
+                        source_quote=nf[1],
+                        source_index=nf[0],
+                        confidence="high",
+                    )
+                )
+                continue
+
+            # Draft denies (-1) while source fact affirms (+1) -> CONTRADICTED (unless tier-conditional caveat)
+            if d_pol == -1 and pos_facts:
+                pf = pos_facts[0]
+                if pf[5] and d_cond:
+                    add(
+                        ClaimFinding(
+                            claim=phrase,
+                            status="supported",
+                            category="compliance",
+                            evidence=f"Scoped exclusion aligns with conditional fact #{pf[0]}.",
+                            recommendation="Keep exact scope qualifier.",
+                            source_quote=pf[1],
+                            source_index=pf[0],
+                            confidence="medium",
+                        )
+                    )
+                else:
+                    add(
+                        ClaimFinding(
+                            claim=phrase,
+                            status="contradicted",
+                            category="compliance_contradiction",
+                            evidence=f"Draft negates '{term}', conflicting with affirmative source fact #{pf[0]}.",
+                            recommendation=f"Verify '{term}' status against source fact #{pf[0]}.",
+                            source_quote=pf[1],
+                            source_index=pf[0],
+                            confidence="medium",
+                        )
+                    )
+                continue
+
+            # Positive draft (+1) vs positive source fact (+1): verify tier/strength match!
+            pf = pos_facts[0]
+            if d_strong and not pf[3]:
+                add(
+                    ClaimFinding(
+                        claim=phrase,
+                        status="unverifiable",
+                        category="compliance",
+                        evidence=f"Source fact #{pf[0]} mentions '{term}' but does not confirm certified/compliant status.",
+                        recommendation="Qualify the claim to match the exact scope stated in source facts.",
+                        source_quote=pf[1],
+                        source_index=pf[0],
+                        confidence="high",
+                    )
+                )
+            elif pf[5] and not d_cond:
+                add(
+                    ClaimFinding(
+                        claim=phrase,
+                        status="unverifiable",
+                        category="compliance_partial",
+                        evidence=f"Source fact #{pf[0]} restricts '{term}' to a specific plan/scope omitted from the draft.",
+                        recommendation="Add the exact plan/tier condition from the source fact.",
+                        source_quote=pf[1],
+                        source_index=pf[0],
+                        confidence="high",
+                    )
+                )
+            else:
+                add(
+                    ClaimFinding(
+                        claim=phrase,
+                        status="supported",
+                        category="compliance",
+                        evidence=f"Matches scope in source fact #{pf[0]}.",
+                        recommendation="Keep as written.",
+                        source_quote=pf[1],
+                        source_index=pf[0],
                         confidence="high",
                     )
                 )
@@ -495,27 +749,109 @@ def assess_factuality(
                     )
                 )
 
-        # 3d. Automatic numerical contradiction detection (same unit family + shared subject, different value!)
+        # 3d. Automatic numerical & range contradiction detection (same unit family + stemmed shared subject!)
+        draft_ranges = list(RANGE_METRIC_RE.finditer(sent))
         for m in UNIT_METRIC_RE.finditer(sent):
+            if any(rm.start() <= m.start() and m.end() <= rm.end() for rm in draft_ranges):
+                continue
             raw_draft = m.group(0).strip()
             num_s, unit_s = m.group(1), m.group(2)
             fam = _unit_family(unit_s)
             base_val = _to_base_value(num_s, unit_s)
-            if _number_supported(raw_draft, facts_norm, fact_nums):
-                s_idx, s_quote = _find_best_source(raw_draft, clean_facts)
+
+            # Check conflicting source facts on same unit family + shared subject across DISTINCT facts only!
+            # (Never flag a single range/transition fact like "from 4s to 1.5s" or "7 days standard and 30 days archive"!)
+            related_facts = [
+                fm for fm in fact_metrics
+                if fm[2] == fam and len(s_words & fm[5]) >= 2
+            ]
+            distinct_fact_ids = {fm[0] for fm in related_facts}
+            distinct_vals = {round(fm[3], 6) for fm in related_facts}
+            has_real_conflict = False
+            if len(distinct_fact_ids) >= 2 and len(distinct_vals) >= 2:
+                # Confirm at least two distinct facts strongly describe the same subject without opposite tier labels
+                tier_markers = {"starter", "pro", "enterprise", "free", "hobby", "standard", "archive", "warm", "cold", "hot"}
+                for i in range(len(related_facts)):
+                    for j in range(i + 1, len(related_facts)):
+                        a, b = related_facts[i], related_facts[j]
+                        if a[0] == b[0] or abs(a[3] - b[3]) < 1e-9:
+                            continue
+                        if len(a[5] & b[5]) >= 2 and not ((a[5] ^ b[5]) & tier_markers):
+                            has_real_conflict = True
+                            break
+                    if has_real_conflict:
+                        break
+            if has_real_conflict:
+                refs = ", ".join(f"#{fid}" for fid in sorted(distinct_fact_ids)[:3])
                 add(
                     ClaimFinding(
                         claim=raw_draft,
-                        status="supported",
-                        category="number_unit",
-                        evidence=f"Exact value '{raw_draft}' matches source fact #{s_idx}.",
-                        recommendation="Keep exact value.",
-                        source_quote=s_quote,
-                        source_index=s_idx,
+                        status="unverifiable",
+                        category="conflicting_facts",
+                        evidence=f"Conflicting reference values for '{fam}' across source facts {refs}. Preferring Unverified over guessing.",
+                        recommendation=f"Resolve conflicting facts ({refs}) before verifying '{raw_draft}'.",
+                        source_quote=related_facts[0][1],
+                        source_index=related_facts[0][0],
                         confidence="high",
                     )
                 )
                 continue
+
+            # Check exact value support (cite ONLY a fact that actually contains this number!)
+            if _number_supported(raw_draft, facts_norm, fact_nums):
+                s_idx, s_quote = _find_best_source(sent, clean_facts, min_overlap=1, must_contain_raw=raw_draft)
+                if s_idx is not None:
+                    add(
+                        ClaimFinding(
+                            claim=raw_draft,
+                            status="supported",
+                            category="number_unit",
+                            evidence=f"Exact value '{raw_draft}' matches source fact #{s_idx}.",
+                            recommendation="Keep exact value.",
+                            source_quote=s_quote,
+                            source_index=s_idx,
+                            confidence="high",
+                        )
+                    )
+                    continue
+
+            # Check against explicit numerical ranges in source facts
+            range_hit = None
+            for f_idx, f_text, f_fam, lo_v, hi_v, f_raw, f_words in fact_ranges:
+                if f_fam != fam or len(s_words & f_words) < 2:
+                    continue
+                range_hit = (f_idx, f_text, lo_v, hi_v, f_raw)
+                break
+            if range_hit is not None:
+                f_idx, f_text, lo_v, hi_v, f_raw = range_hit
+                if lo_v - 1e-9 <= base_val <= hi_v + 1e-9:
+                    add(
+                        ClaimFinding(
+                            claim=raw_draft,
+                            status="supported",
+                            category="number_unit",
+                            evidence=f"Value '{raw_draft}' falls within range '{f_raw}' in source fact #{f_idx}.",
+                            recommendation="Keep exact value or cite range bounds.",
+                            source_quote=f_text,
+                            source_index=f_idx,
+                            confidence="high",
+                        )
+                    )
+                else:
+                    add(
+                        ClaimFinding(
+                            claim=raw_draft,
+                            status="contradicted",
+                            category="numerical_contradiction",
+                            evidence=f"Draft states '{raw_draft}', outside range '{f_raw}' in source fact #{f_idx}.",
+                            recommendation=f"Update '{raw_draft}' to stay within '{f_raw}' unless the spec changed.",
+                            source_quote=f_text,
+                            source_index=f_idx,
+                            confidence="high",
+                        )
+                    )
+                continue
+
             matched_conflict = None
             for f_idx, f_text, f_fam, f_val, f_raw, f_words in fact_metrics:
                 if f_fam != fam or abs(f_val - base_val) < 1e-9:
@@ -553,10 +889,17 @@ def assess_factuality(
                     )
                 )
 
-        # 3e. Remaining version/bare numbers not covered by unit regex
+        # 3e. Remaining version/bare numbers (including product version contradictions!)
+        sent_versions = [
+            vm for vm in VERSION_RE.finditer(sent)
+            if not re.match(r"^(?:%|ms|s|sec|min|h|hr|KB|MB|GB|TB|x|×)\b", sent[vm.end() : vm.end() + 4].lstrip(), re.I)
+        ]
+        multi_ver_in_sent = len({vm.group(1) for vm in sent_versions}) >= 2
         for m in METRIC_RE.finditer(sent):
             raw = m.group(0).strip()
             if re.fullmatch(r"\d", raw):
+                continue
+            if any(rm.start() <= m.start() and m.end() <= rm.end() for rm in draft_ranges):
                 continue
             before_ctx = sent[max(0, m.start() - 8) : m.start()]
             if raw in HTTP_STATUS_CODES and (
@@ -565,30 +908,59 @@ def assess_factuality(
                 continue
             if _number_supported(raw, facts_norm, fact_nums):
                 if re.search(r"[%$a-z.]", raw.lower()) and len(raw) >= 2:
-                    s_idx, s_quote = _find_best_source(raw, clean_facts)
+                    s_idx, s_quote = _find_best_source(sent, clean_facts, min_overlap=1, must_contain_raw=raw)
+                    if s_idx is not None:
+                        add(
+                            ClaimFinding(
+                                claim=raw,
+                                status="supported",
+                                category="version" if raw.lower().startswith("v") or "." in raw else "number_unit",
+                                evidence=f"Exact value '{raw}' matches source fact #{s_idx}.",
+                                recommendation="Keep exact value.",
+                                source_quote=s_quote,
+                                source_index=s_idx,
+                                confidence="high",
+                            )
+                        )
+            else:
+                # Check dotted product-version mismatch (only when sentence talks about a single version, not "from v2.5 to v2.6")
+                vm = re.fullmatch(r"v?(\d+\.\d+(?:\.\d+)?)", raw, re.I)
+                matched_ver_conflict = None
+                if vm and not multi_ver_in_sent:
+                    d_ver = vm.group(1)
+                    d_major = d_ver.split(".")[0]
+                    for f_idx, f_text, f_ver, f_raw, f_words in fact_versions:
+                        if f_ver != d_ver and f_ver.split(".")[0] == d_major and len(s_words & f_words) >= 2:
+                            matched_ver_conflict = (f_idx, f_text, f_raw)
+                            break
+                if matched_ver_conflict is not None:
+                    f_idx, f_text, f_raw = matched_ver_conflict
                     add(
                         ClaimFinding(
                             claim=raw,
-                            status="supported",
-                            category="version" if raw.lower().startswith("v") or "." in raw else "number_unit",
-                            evidence=f"Exact value '{raw}' matches source fact #{s_idx}.",
-                            recommendation="Keep exact value.",
-                            source_quote=s_quote,
-                            source_index=s_idx,
+                            status="unverifiable",
+                            category="version_mismatch",
+                            evidence=(
+                                f"Draft cites version '{raw}', while source fact #{f_idx} cites '{f_raw}' "
+                                f"for related context (unverified — confirm whether this is a new release or typo)."
+                            ),
+                            recommendation=f"Verify version '{raw}' against '{f_raw}' in source fact #{f_idx}.",
+                            source_quote=f_text,
+                            source_index=f_idx,
                             confidence="high",
                         )
                     )
-            else:
-                add(
-                    ClaimFinding(
-                        claim=raw,
-                        status="unverifiable",
-                        category="version" if "." in raw else "number_unit",
-                        evidence=f"Value '{raw}' does not appear in supplied facts (unverified, not proven false).",
-                        recommendation=f"Verify '{raw}' against source documentation or remove it.",
-                        confidence="medium",
+                else:
+                    add(
+                        ClaimFinding(
+                            claim=raw,
+                            status="unverifiable",
+                            category="version" if "." in raw else "number_unit",
+                            evidence=f"Value '{raw}' does not appear in supplied facts (unverified, not proven false).",
+                            recommendation=f"Verify '{raw}' against source documentation or remove it.",
+                            confidence="medium",
+                        )
                     )
-                )
 
         # 3f. Zero-overlap strong assertion sentence (skip if a specific claim in this sentence is already flagged)
         already_flagged_in_sent = any(

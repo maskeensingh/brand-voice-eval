@@ -278,17 +278,30 @@ def evaluate_draft(
     )
     for ff in factuality.findings:
         if ff.status == "contradicted":
-            violations.append(
-                LintViolation(
-                    rule_id="factual_contradiction",
-                    severity="error",
-                    category="factuality",
-                    message=f"Contradicted/disallowed claim: '{ff.claim}'.",
-                    evidence=ff.evidence,
-                    suggestion=ff.recommendation,
-                    confidence="high",
+            if ff.category == "forbidden_claim":
+                violations.append(
+                    LintViolation(
+                        rule_id="policy_violation",
+                        severity="error",
+                        category="policy",
+                        message=f"Policy violation (disallowed claim): '{ff.claim}'.",
+                        evidence=ff.evidence,
+                        suggestion=ff.recommendation,
+                        confidence="high",
+                    )
                 )
-            )
+            else:
+                violations.append(
+                    LintViolation(
+                        rule_id="factual_contradiction",
+                        severity="error",
+                        category="factuality",
+                        message=f"Contradicted claim: '{ff.claim}'.",
+                        evidence=ff.evidence,
+                        suggestion=ff.recommendation,
+                        confidence="high",
+                    )
+                )
         elif ff.status == "unverifiable":
             violations.append(
                 LintViolation(
