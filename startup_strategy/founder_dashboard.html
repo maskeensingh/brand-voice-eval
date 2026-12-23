@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoiceQA — Founder Operating Dashboard</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #171e26;
+      --surface-alt: #1f2933;
+      --border: #2c3846;
+      --text: #e6edf3;
+      --muted: #93a4b5;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --pass: #22c55e;
+      --warn: #f59e0b;
+      --fail: #ef4444;
+      --radius: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; outline-offset: 2px; }
+
+    code, .mono { font-family: var(--mono); font-size: 12.5px; }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-mark h1 {
+      font-size: 17px;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 12.5px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover, .nav-links a:focus-visible {
+      color: var(--text);
+      background: var(--surface-alt);
+      border-color: var(--border);
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .banner {
+      background: #1a2430;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--warn);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: #d6e0ea;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 4px 0 2px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: 16px;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .section-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-pass { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+    .badge-warn { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+    .badge-fail { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .badge-info { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+    .badge-muted { background: var(--surface-alt); color: var(--muted); border-color: var(--border); }
+
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .checklist li label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .checklist li.done label {
+      opacity: 0.65;
+      text-decoration: line-through;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"], input[type="number"], select, textarea {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-family: var(--font);
+      font-size: 13px;
+    }
+
+    input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    button {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-family: var(--font);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent-strong); border-color: var(--accent-strong); color: #05131c; }
+    button.active { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); color: #bae6fd; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th, td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+    tr.priority-row td:first-child { border-left: 3px solid var(--accent); }
+
+    .funnel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .funnel-step {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .funnel-step label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .funnel-step input {
+      width: 100%;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 4px 8px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+    }
+
+    .price-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .price-card.featured {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.07);
+    }
+
+    .price-card .tier-name { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .price-card .tier-price { font-size: 20px; font-weight: 700; margin: 4px 0; }
+    .price-card .tier-desc { font-size: 12px; color: #c7d2de; }
+
+    .roi-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11.5px; color: var(--muted); }
+
+    .roi-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .roi-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .roi-box h3 { margin: 0 0 6px; font-size: 13px; color: var(--accent); }
+    .roi-line { display: flex; justify-content: space-between; font-size: 12.5px; padding: 2px 0; gap: 8px; }
+    .roi-line strong { font-variant-numeric: tabular-nums; }
+
+    .doc-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .doc-group {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .doc-group h3 {
+      margin: 0 0 8px;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .doc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+    }
+
+    .doc-list li { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .doc-list span.tag { font-size: 10.5px; color: var(--muted); font-family: var(--mono); flex-shrink: 0; }
+
+    .notes-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .notes-form textarea { grid-column: 1 / -1; min-height: 60px; resize: vertical; }
+
+    .empty-state {
+      color: var(--muted);
+      font-size: 12.5px;
+      font-style: italic;
+      padding: 12px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+    }
+
+    .note-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 12.5px;
+    }
+
+    .note-item header {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11.5px;
+      padding: 12px 20px 28px;
+    }
+
+    @media (max-width: 680px) {
+      .notes-form { grid-template-columns: 1fr; }
+      .container { padding: 14px; }
+    }
+
+    @media print {
+      .topbar { position: static; }
+      button, .nav-links { display: none; }
+      body { background: #fff; color: #111; }
+      .section-card, .kpi-card, .doc-group, .price-card, .roi-box { border-color: #ccc; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mark">
+        <span class="logo-dot" aria-hidden="true"></span>
+        <div>
+          <h1>VoiceQA — Founder Operating Dashboard</h1>
+          <div class="subtitle">Offline local workspace · <span class="mono">~/brand-voice-eval/startup_strategy/</span> · Last updated 2026-12-23</div>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Dashboard sections">
+        <a href="#daily">Daily Actions</a>
+        <a href="#prospects">Top 20 Prospects</a>
+        <a href="#funnel">Funnel &amp; Pricing</a>
+        <a href="#roi">ROI Calculator</a>
+        <a href="#validation">Validation &amp; Risks</a>
+        <a href="#library">All 26 Deliverables</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="banner" role="note">
+      <div>
+        <strong>Mode: Customer Discovery Freeze.</strong> No new product features or model training until a real buyer requests them. All metrics below reflect verified repo facts — zero fabricated customers, revenue, outreach sends, or calibration scores.
+      </div>
+      <span class="badge badge-warn">auth_enabled: false (local-only)</span>
+    </div>
+
+    <section class="kpi-grid" aria-label="Key status indicators">
+      <div class="kpi-card">
+        <div class="kpi-label">Live Revenue (MRR)</div>
+        <div class="kpi-value" id="kpi-mrr">$0</div>
+        <div class="kpi-sub">Target: 2–3 founding pilots ($249) → 1–2 @ $149/mo</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Outreach Funnel</div>
+        <div class="kpi-value" id="kpi-sent">0 sent</div>
+        <div class="kpi-sub" id="kpi-funnel-sub">0 replies · 0 calls · 0 demos · 0 pilots</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Verified Prospects</div>
+        <div class="kpi-value">50 real</div>
+        <div class="kpi-sub">Tier A: 20 · Tier B: 20 · Tier C: 10 (not padded)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Product Validation</div>
+        <div class="kpi-value">53 / 53</div>
+        <div class="kpi-sub">Held-out v3: 0/7 false-supp. · 18/18 cites · 0.42 ms</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">YC W27 Alignment</div>
+        <div class="kpi-value">5.4 / 10</div>
+        <div class="kpi-sub">Honest rubric score · Wedge: DevTools docs QA</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Daily Checklist</div>
+        <div class="kpi-value" id="kpi-tasks">0 / 11</div>
+        <div class="kpi-sub">Saved locally in browser storage</div>
+      </div>
+    </section>
+
+    <section id="daily" class="two-col">
+      <article class="section-card">
+        <div class="section-header">
+          <h2>Tomorrow Morning (Day 1 — ~90 min)</h2>
+          <button type="button" id="reset-checks">Reset checks</button>
+        </div>
+        <ul class="checklist" id="checklist-day1"></ul>
+      </article>
+
+      <article class="section-card">
+        <div class="section-header">
+          <h2>Repeatable Daily Routine (Mon–Fri)</h2>
+          <span class="section-note">Source: <a href="22_FOUNDER_DAILY_CHECKLIST.md">22_FOUNDER_DAILY_CHECKLIST.md</a></span>
+        </div>
+        <ul class="checklist" id="checklist-daily"></ul>
+      </article>
+    </section>
+
+    <section id="prospects" class="section-card">
+      <div class="section-header">
+        <h2>Top 20 Prioritized Prospects (Tier A)</h2>
+        <span class="section-note">Full 50-company CSV: <a href="06_VERIFIED_PROSPECTS.csv">06_VERIFIED_PROSPECTS.csv</a> · Research packets: <a href="07_TOP_20_CUSTOMER_PACKETS.md">07_TOP_20_CUSTOMER_PACKETS.md</a></span>
+      </div>
+      <div class="controls-row">
+        <input type="text" id="prospect-search" placeholder="Search company, contact, audit, message…" aria-label="Search prospects" style="min-width:260px;" />
+        <button type="button" class="active" data-filter="all">All Top 20</button>
+        <button type="button" data-filter="first5">First 5 Audited</button>
+        <button type="button" data-filter="named">Verified Name</button>
+        <button type="button" data-filter="unverified">Needs Contact Verification</button>
+        <span class="section-note" id="prospect-count">Showing 20 of 20</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Company / Website</th>
+              <th>Decision-Maker</th>
+              <th>Verified Profile / Route</th>
+              <th>Channel</th>
+              <th>Public Audit Findings</th>
+              <th>Recommended Demo</th>
+              <th>Personalized Outreach Message</th>
+              <th>Status</th>
+              <th>Follow-up</th>
+            </tr>
+          </thead>
+          <tbody id="prospects-tbody"></tbody>
+        </table>
+      </div>
+      <p class="section-note" style="margin:10px 0 0;">
+        Status &amp; follow-up dates save locally in <code>localStorage</code>. Zero invented LinkedIn URLs — contacts marked <span class="badge badge-warn">Unverified</span> require manual lookup before sending. Nothing sends automatically.
+      </p>
+    </section>
+
+    <section id="funnel" class="two-col">
+      <article class="section-card">
+        <div class="section-header">
+          <h2>Outreach Funnel Tracker (Local Scratchpad)</h2>
+          <span class="section-note">Master CSV: <a href="25_OUTREACH_TRACKER.csv">25_OUTREACH_TRACKER.csv</a></span>
+        </div>
+        <div class="funnel-grid">
+          <div class="funnel-step"><label for="f-sent">Sent</label><input id="f-sent" type="number" min="0" value="0" /></div>
+          <div class="funnel-step"><label for="f-replies">Replies</label><input id="f-replies" type="number" min="0" value="0" /></div>
+          <div class="funnel-step"><label for="f-positive">Positive</label><input id="f-positive" type="number" min="0" value="0" /></div>
+          <div class="funnel-step"><label for="f-calls">Calls</label><input id="f-calls" type="number" min="0" value="0" /></div>
+          <div class="funnel-step"><label for="f-demos">Demos</label><input id="f-demos" type="number" min="0" value="0" /></div>
+          <div class="funnel-step"><label for="f-pilots">Paid Pilots</label><input id="f-pilots" type="number" min="0" value="0" /></div>
+          <div class="funnel-step"><label for="f-mrr">MRR ($)</label><input id="f-mrr" type="number" min="0" value="0" /></div>
+        </div>
+        <p class="section-note" style="margin:12px 0 0;">
+          <strong>30-day targets (goals, not guarantees):</strong> 60–100 outreach · 10–15 calls · 5 live demos · 2–3 founding pilots ($249) · 1–2 recurring ($149/mo). Changes save automatically to <code>localStorage</code>.
+        </p>
+      </article>
+
+      <article class="section-card">
+        <div class="section-header">
+          <h2>Pricing Hypotheses (Reset from $4,000)</h2>
+          <span class="section-note">Details: <a href="09_PRICING_AND_UNIT_ECONOMICS.md">09_PRICING_AND_UNIT_ECONOMICS.md</a></span>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="tier-name">Lead Magnet</div>
+            <div class="tier-price">$0</div>
+            <div class="tier-desc">3-doc public Intelligence &amp; Factuality Audit report.</div>
+          </div>
+          <div class="price-card">
+            <div class="tier-name">Diagnostic Pack</div>
+            <div class="tier-price">$99 <span class="section-note">once</span></div>
+            <div class="tier-desc">10 docs + brand YAML + contradiction gap report.</div>
+          </div>
+          <div class="price-card featured">
+            <div class="tier-name">Founding Pilot (First 5)</div>
+            <div class="tier-price">$249 <span class="section-note">2 wks</span></div>
+            <div class="tier-desc">Replaces unvalidated $4,000 quote. Measurable PR/doc QA run.</div>
+          </div>
+          <div class="price-card">
+            <div class="tier-name">Starter SaaS</div>
+            <div class="tier-price">$149<span class="section-note">/mo</span></div>
+            <div class="tier-desc">1 brand, GitHub PR gate, audit history &amp; exports.</div>
+          </div>
+          <div class="price-card">
+            <div class="tier-name">Custom Model Add-on</div>
+            <div class="tier-price">$499+<span class="section-note">/mo</span></div>
+            <div class="tier-desc">Only when fair benchmark proves fine-tuning beats prompting.</div>
+          </div>
+        </div>
+        <p class="section-note" style="margin:10px 0 0;">All prices are <strong>unvalidated hypotheses</strong> to test on real discovery calls — not established willingness to pay.</p>
+      </article>
+    </section>
+
+    <section id="roi" class="section-card">
+      <div class="section-header">
+        <h2>Interactive Customer ROI Calculator</h2>
+        <span class="section-note">Illustrative inputs only — replace with real numbers collected during Minutes 8–12 of the discovery call (<a href="11_CUSTOMER_DISCOVERY_SCRIPT.md">11_CUSTOMER_DISCOVERY_SCRIPT.md</a>)</span>
+      </div>
+      <div class="roi-inputs">
+        <div class="field"><label for="roi-outputs">Monthly AI-assisted outputs</label><input id="roi-outputs" type="number" min="0" value="2000" /></div>
+        <div class="field"><label for="roi-mins">Avg. correction mins / output</label><input id="roi-mins" type="number" min="0" step="0.5" value="6" /></div>
+        <div class="field"><label for="roi-rate">Blended hourly cost ($)</label><input id="roi-rate" type="number" min="0" value="40" /></div>
+        <div class="field"><label for="roi-incidents">Annual public doc error incidents</label><input id="roi-incidents" type="number" min="0" value="4" /></div>
+        <div class="field"><label for="roi-incident-cost">Est. cost / incident ($)</label><input id="roi-incident-cost" type="number" min="0" value="1500" /></div>
+        <div class="field"><label for="roi-price">Proposed monthly price ($)</label><input id="roi-price" type="number" min="1" value="149" /></div>
+        <div class="field"><label for="roi-pilot">Founding pilot fee ($)</label><input id="roi-pilot" type="number" min="0" value="249" /></div>
+      </div>
+      <div style="margin-bottom:12px; font-size:13px; color:#c7d2de;">
+        Current gross monthly editing burden: <strong id="roi-burden">$8,000 / mo</strong> (<span id="roi-hours">200 hrs</span>) + amortized error risk: <strong id="roi-risk">$500 / mo</strong>.
+      </div>
+      <div class="roi-results" id="roi-results"></div>
+    </section>
+
+    <section id="validation" class="two-col">
+      <article class="section-card">
+        <div class="section-header">
+          <h2>Product Validation Status (Honest)</h2>
+          <span class="section-note">No invalidated runs used in marketing</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Capability / Artifact</th><th>Status</th><th>Verified Evidence</th></tr></thead>
+            <tbody>
+              <tr><td>Core QA engine, API, CLI, GitHub Action, dashboard</td><td><span class="badge badge-pass">Tested</span></td><td><code>53/53</code> tests (52 pure-Python + 1 MLX export)</td></tr>
+              <tr><td>Factuality v3 held-out (5 synthetic brands, n=20)</td><td><span class="badge badge-info">Synthetic</span></td><td><code>0/7</code> false-supp. · <code>18/18</code> cites · <code>0.42 ms</code> mean</td></tr>
+              <tr><td>Clean MIT dataset (<code>meridian-cloud</code>)</td><td><span class="badge badge-pass">Tested</span></td><td>48 rows (28/8/12), <code>0</code> leaks, 4-gram <code>0.0419</code></td></tr>
+              <tr><td>Adversarial Stress Test v2 (24 cases)</td><td><span class="badge badge-info">Synthetic</span></td><td><code>24/24</code> (F1=<code>1.000</code>), developer-authored</td></tr>
+              <tr><td>Unseen 4 multi-section Markdown docs</td><td><span class="badge badge-info">Synthetic</span></td><td><code>7/7</code> blocking, <code>5/5</code> unverified, 5.2–8.2 ms/doc</td></tr>
+              <tr><td>LLM-as-judge (<code>judge.py</code>)</td><td><span class="badge badge-warn">Uncalibrated</span></td><td>Awaits 2 humans (<a href="launch_ready/BLIND_HUMAN_REVIEW_SHAREABLE.md">shareable pack</a>)</td></tr>
+              <tr><td><code>lora-meridian-v1</code> (ep2 QLoRA)</td><td><span class="badge badge-warn">Experimental</span></td><td>Tied prompting (<code>4.66</code> vs <code>4.66</code>); copies bullets (<code>0.765</code>)</td></tr>
+              <tr><td>Real external customer PR accuracy</td><td><span class="badge badge-warn">Pending</span></td><td><code>0</code> pilots completed; Tier 3 protocol ready</td></tr>
+              <tr><td>Public hosting / auth / tenant isolation</td><td><span class="badge badge-fail">Blocked</span></td><td><code>auth_enabled: false</code> default — keep local-only</td></tr>
+              <tr><td>Edge cases logged (<a href="launch_ready/BACKLOG.md">BACKLOG.md</a>)</td><td><span class="badge badge-muted">Deferred</span></td><td><code>h3-15</code> ("indefinitely"), <code>h3-16</code> ("uncompliant")</td></tr>
+              <tr><td>Dec 13 &amp; Dec 16 Fly.io runs</td><td><span class="badge badge-fail">Invalidated</span></td><td>Archived only; <code>174/189</code> leaked / 20/20 truncated</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="section-card">
+        <div class="section-header">
+          <h2>Pending Decisions &amp; Top Risks</h2>
+          <span class="section-note"><a href="24_RISK_AND_ASSUMPTIONS_REGISTER.md">24_RISK_AND_ASSUMPTIONS_REGISTER.md</a></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Decision / Risk</th><th>Status</th><th>Next Action</th></tr></thead>
+            <tbody>
+              <tr><td>Approve first 5 outreach messages &amp; LinkedIn URLs</td><td><span class="badge badge-warn">Needs Founder</span></td><td>Check live URLs, copy directly from Top 20 table above</td></tr>
+              <tr><td>Supabase contact updated: Craig Cannon</td><td><span class="badge badge-pass">Verified</span></td><td>Head of DevRel &amp; Mktg (<code>github.com/craigcannon</code>)</td></tr>
+              <tr><td>Verify Ben Dicken's live LinkedIn status</td><td><span class="badge badge-warn">Pending</span></td><td>Confirmed on <code>benjdd.com</code>; verify LinkedIn before send</td></tr>
+              <tr><td>Run 2-reviewer blind human evaluation</td><td><span class="badge badge-warn">Pending</span></td><td>Share <a href="launch_ready/BLIND_HUMAN_REVIEW_SHAREABLE.md">BLIND_HUMAN_REVIEW_SHAREABLE.md</a></td></tr>
+              <tr><td>Render explainer videos via Claude Code</td><td><span class="badge badge-muted">Optional</span></td><td>Package ready: <a href="video_package/README.md">video_package/README.md</a></td></tr>
+              <tr><td>Push commits to GitHub</td><td><span class="badge badge-muted">Held Local</span></td><td>Local commits approved; push awaits your review</td></tr>
+              <tr><td>Legacy 33 GB <code>lora-flyio-qwen25-7b/</code></td><td><span class="badge badge-info">Preserved</span></td><td>Do not delete (historical archive)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-card">
+      <div class="section-header">
+        <h2>Customer Discovery Findings Log (Local Notes)</h2>
+        <span class="section-note">Zero interviews completed yet — record verbatim quotes after each call</span>
+      </div>
+      <form class="notes-form" id="discovery-form">
+        <input type="text" id="dn-company" placeholder="Company & contact name" required />
+        <select id="dn-signal" aria-label="Buying signal">
+          <option value="polite">Polite encouragement (not pain)</option>
+          <option value="pain">Verified past pain / manual review</option>
+          <option value="audit">Requested free 3-doc audit</option>
+          <option value="pilot">Asked for / accepted $249 pilot</option>
+        </select>
+        <textarea id="dn-quote" placeholder="Verbatim quote, current workflow, monthly volume, correction time, or exact objection…" required></textarea>
+        <div>
+          <button type="submit" class="primary">Add Interview Note</button>
+          <button type="button" id="dn-clear" style="margin-left:6px;">Clear Notes</button>
+        </div>
+      </form>
+      <div id="discovery-list">
+        <div class="empty-state">No discovery interviews recorded yet. First milestone: 5 real discovery conversations.</div>
+      </div>
+    </section>
+
+    <section id="library" class="section-card">
+      <div class="section-header">
+        <h2>All 26 Strategy Deliverables</h2>
+        <span class="section-note">Click any file to open locally (relative links within <code>startup_strategy/</code>)</span>
+      </div>
+      <div class="doc-groups">
+        <div class="doc-group">
+          <h3>Strategy &amp; Thesis</h3>
+          <ul class="doc-list">
+            <li><a href="00_EXECUTIVE_SUMMARY.md">00 Executive Summary</a><span class="tag">.md</span></li>
+            <li><a href="01_YC_ALIGNMENT_ANALYSIS.md">01 YC Alignment Analysis</a><span class="tag">.md</span></li>
+            <li><a href="02_PRODUCT_VISION_AND_ROADMAP.md">02 Product Vision &amp; Roadmap</a><span class="tag">.md</span></li>
+            <li><a href="20_YC_APPLICATION_DRAFT.md">20 YC Application Draft</a><span class="tag">.md</span></li>
+          </ul>
+        </div>
+        <div class="doc-group">
+          <h3>Research &amp; Market</h3>
+          <ul class="doc-list">
+            <li><a href="03_PROBLEM_RESEARCH_AND_EVIDENCE.md">03 Problem Research &amp; Evidence</a><span class="tag">.md</span></li>
+            <li><a href="04_MARKET_SIZING.md">04 Market Sizing</a><span class="tag">.md</span></li>
+            <li><a href="05_IDEAL_CUSTOMER_PROFILE.md">05 Ideal Customer Profile</a><span class="tag">.md</span></li>
+            <li><a href="14_COMPETITOR_ANALYSIS.md">14 Competitor Analysis</a><span class="tag">.md</span></li>
+            <li><a href="23_RESEARCH_SOURCES.md">23 Research Sources</a><span class="tag">.md</span></li>
+          </ul>
+        </div>
+        <div class="doc-group">
+          <h3>Prospects, Sales &amp; Pricing</h3>
+          <ul class="doc-list">
+            <li><a href="06_VERIFIED_PROSPECTS.csv">06 Verified Prospects (50)</a><span class="tag">.csv</span></li>
+            <li><a href="07_TOP_20_CUSTOMER_PACKETS.md">07 Top 20 Customer Packets</a><span class="tag">.md</span></li>
+            <li><a href="08_CUSTOMER_ACQUISITION_PLAYBOOK.md">08 Customer Acquisition Playbook</a><span class="tag">.md</span></li>
+            <li><a href="09_PRICING_AND_UNIT_ECONOMICS.md">09 Pricing &amp; Unit Economics</a><span class="tag">.md</span></li>
+            <li><a href="10_OUTREACH_MESSAGES.md">10 Outreach Messages</a><span class="tag">.md</span></li>
+            <li><a href="11_CUSTOMER_DISCOVERY_SCRIPT.md">11 Customer Discovery Script</a><span class="tag">.md</span></li>
+            <li><a href="12_DEMO_PLAYBOOK.md">12 Demo Playbook</a><span class="tag">.md</span></li>
+            <li><a href="13_SALES_OBJECTION_HANDLING.md">13 Sales Objection Handling</a><span class="tag">.md</span></li>
+          </ul>
+        </div>
+        <div class="doc-group">
+          <h3>Marketing, Landing Page &amp; Video</h3>
+          <ul class="doc-list">
+            <li><a href="15_MARKETING_STRATEGY.md">15 Marketing Strategy</a><span class="tag">.md</span></li>
+            <li><a href="16_CONTENT_CALENDAR.csv">16 Content Calendar (30-day)</a><span class="tag">.csv</span></li>
+            <li><a href="17_LANDING_PAGE_COPY.md">17 Landing Page Copy</a><span class="tag">.md</span></li>
+            <li><a href="18_VIDEO_STORYBOARD.md">18 Video Storyboard</a><span class="tag">.md</span></li>
+            <li><a href="19_CLAUDE_VIDEO_IMPLEMENTATION_PROMPT.md">19 Claude Video Prompt</a><span class="tag">.md</span></li>
+          </ul>
+        </div>
+        <div class="doc-group">
+          <h3>Execution &amp; Governance</h3>
+          <ul class="doc-list">
+            <li><a href="21_30_DAY_EXECUTION_PLAN.md">21 30-Day Execution Plan</a><span class="tag">.md</span></li>
+            <li><a href="22_FOUNDER_DAILY_CHECKLIST.md">22 Founder Daily Checklist</a><span class="tag">.md</span></li>
+            <li><a href="24_RISK_AND_ASSUMPTIONS_REGISTER.md">24 Risk &amp; Assumptions Register</a><span class="tag">.md</span></li>
+            <li><a href="25_OUTREACH_TRACKER.csv">25 Outreach Tracker</a><span class="tag">.csv</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    VoiceQA Founder Operating Dashboard · Runs 100% offline with zero external requests, zero analytics, and zero paid services. Do not deploy publicly.
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'voiceqa_founder_dash_v1';
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          /* ignore storage restrictions in private/file:// contexts */
+        }
+      }
+
+      var state = loadState();
+      if (!state.checks) state.checks = {};
+      if (!state.funnel) state.funnel = { sent: 0, replies: 0, positive: 0, calls: 0, demos: 0, pilots: 0, mrr: 0 };
+      if (!Array.isArray(state.notes)) state.notes = [];
+      if (!state.outreach) state.outreach = {};
+
+      var STATUS_OPTIONS = ['NOT_SENT', 'DRAFT_PENDING', 'SENT', 'REPLIED', 'CALL_BOOKED', 'AUDIT_SENT', 'PILOT_ACTIVE', 'CLOSED_LOST'];
+
+      var DAY1_TASKS = [
+        { id: 'd1_1', text: '15 min: Verify live LinkedIn URLs for Ian Vanagas, Kalle Westerling, Angela Zhou, Craig Cannon, and Ben Dicken (PlanetScale check).' },
+        { id: 'd1_2', text: '10 min: Update verified LinkedIn URLs inside 25_OUTREACH_TRACKER.csv.' },
+        { id: 'd1_3', text: '20 min: Copy & send the 5 <120-word messages from the Top 20 table above (read aloud once first).' },
+        { id: 'd1_4', text: '10 min: Sanity-check Northstar + Meridian demos: .venv/bin/python -m voiceqa.cli serve -> Evaluate Draft -> Export .md.' },
+        { id: 'd1_5', text: '15 min: Record 60-second backup screen capture (Cmd + Shift + 5).' },
+        { id: 'd1_6', text: '20 min: Publish LinkedIn Post #1 (185 data-leakage errors story) + voiceqa_dashboard_home.png.' }
+      ];
+
+      var DAILY_TASKS = [
+        { id: 'dr_1', text: '15 min: Check replies; respond within 2 hours; book calls immediately.' },
+        { id: 'dr_2', text: '25 min: Research & verify 5 new prospects (#6-#20) with real decision-makers.' },
+        { id: 'dr_3', text: '20 min: Send 5 personalized outreach messages + due Day-3 / Day-8 follow-ups.' },
+        { id: 'dr_4', text: '20 min: Run 1 discovery call OR complete 1 free 3-doc public audit.' },
+        { id: 'dr_5', text: '10 min: Update status + follow-up date above & log verbatim objections.' }
+      ];
+
+      var PROSPECTS = [
+        {
+          rank: 1, company: 'PostHog', website: 'https://posthog.com',
+          dm: 'Ian Vanagas (alt: Andy Vandervell)', role: 'Editorial / Tech Content', verified: true,
+          profile: 'https://ianvanagas.com', channel: 'LinkedIn DM / Email',
+          audit: '3 HTTP-200 pages audited: wizard-and-docs & install clean; content handbook had 1 mild word ("world-class").',
+          demo: 'Meridian Cloud (128 MB vs 64 MB) + .md export',
+          msg: "Hi Ian — read PostHog's handbook on pairing an Inkeep content-writer agent with engineer review so docs avoid AI filler. I checked 3 public pages (wizard-and-docs, content, getting-started/install): super clean, only \"world-class\" in the handbook goal triggered a strict buzzword list. I built VoiceQA (MIT open-source, runs locally) to catch factual contradictions against release specs and hype words before review. Open to a free 3-doc audit or a 15-min chat on how you review agent-drafted PRs?",
+          defaultStatus: 'DRAFT_PENDING', first5: true
+        },
+        {
+          rank: 2, company: 'Chainguard', website: 'https://chainguard.dev',
+          dm: 'Kalle Westerling (alt: Adrian Mouat)', role: 'Staff DevRel Engineer', verified: true,
+          profile: 'https://westerling.nu', channel: 'LinkedIn DM / Email',
+          audit: '3 pages audited: 0 fluff; surfaced ~70%/70-85% stats, zero-CVE, FedRAMP/PCI DSS/SOC 2 as unverified (not false) w/o attestation.',
+          demo: 'Northstar API (HIPAA negation + Policy Violation)',
+          msg: "Hi Kalle — saw Chainguard ships FIPS/FedRAMP docs alongside hosted MCP doc servers for AI tools. I ran a neutral local check on 3 public pages (overview, fips-images, getting-started): zero hype fluff, and it cleanly surfaced ~70% / 70-85% reduction stats, zero-CVE, and FedRAMP/PCI DSS/SOC 2 as unverified (not false) without an attached attestation doc. Curious how your DevRel team verifies compliance wording on fast PRs? Happy to share the .md audit or do a 15-min discovery chat.",
+          defaultStatus: 'DRAFT_PENDING', first5: true
+        },
+        {
+          rank: 3, company: 'Temporal', website: 'https://temporal.io',
+          dm: 'Angela Zhou (alt: Tom Wheeler)', role: 'Staff Dev Advocate (Dev Ed)', verified: true,
+          profile: 'https://tomwheeler.com', channel: 'LinkedIn DM / Email',
+          audit: '3 pages audited (retry-policies, workflows, activities): 100% CLEAN — 0 hype words, 0 unverified claims.',
+          demo: 'Feature-polarity & default drift across SDKs',
+          msg: "Hi Angela — admire Temporal's multi-SDK curriculum (especially rolling out .NET alongside Go/TS/Python/Java). Being totally honest: my open-source docs checker (VoiceQA) scanned retry-policies, workflows, and activities and found zero hype words or unverified claims — genuinely spotless docs. I'm researching whether keeping exact defaults consistent across 5 SDK tutorials becomes painful as AI tools help draft updates. Open to a quick 15-min discovery chat (or free audit on 3 newer tutorials)?",
+          defaultStatus: 'DRAFT_PENDING', first5: true
+        },
+        {
+          rank: 4, company: 'Supabase', website: 'https://supabase.com',
+          dm: 'Craig Cannon (verified; NOT former P. Sridharan)', role: 'Head of DevRel & Marketing', verified: true,
+          profile: 'https://github.com/craigcannon', channel: 'LinkedIn DM / Email',
+          audit: '3 pages audited: llms.txt & ai-prompts clean; guides/platform flagged HIPAA/GDPR/SOC 2 as unverified (not false) w/o attestation.',
+          demo: 'CLI Upload .md + GitHub Actions PR gate',
+          msg: "Hi Craig — noticed Supabase runs Docs Weeks plus llms.txt, .md guides, and ai-prompts so coding agents stay accurate. I ran a neutral local pass on 3 public pages (llms.txt, guides/platform, ai-prompts): zero marketing fluff. On guides/platform, HIPAA, GDPR, and SOC 2 surfaced only as unverified (not false) because no attestation doc was attached. Happy to send the free .md audit report or grab 15 min to learn how you QA high-velocity doc PRs?",
+          defaultStatus: 'DRAFT_PENDING', first5: true
+        },
+        {
+          rank: 5, company: 'PlanetScale', website: 'https://planetscale.com',
+          dm: 'Ben Dicken (verify current LinkedIn)', role: 'Dev Education & Marketing', verified: true,
+          profile: 'https://benjdd.com', channel: 'LinkedIn DM / Email',
+          audit: '3 pages audited: 0 fluff; 3 zero-downtime mentions on Vitess pages + live AI assistant "may contain mistakes" banner.',
+          demo: 'Vitess vs Postgres contradiction + Policy Violation',
+          msg: "Hi Ben — great seeing PlanetScale expand across both Vitess and Postgres with /docs/llms.txt and an AI docs assistant. I ran a neutral pass on 3 public pages (branching, postgres, deploy-requests): zero hype words, just 3 zero-downtime / zero downtime mentions on Vitess pages worth keeping paired with exact plan/replica caveats (not flagging them as false). Would you be open to a free 3-doc audit or a 15-min chat on keeping Vitess vs Postgres docs aligned?",
+          defaultStatus: 'DRAFT_PENDING', first5: true
+        },
+        {
+          rank: 6, company: 'Neon', website: 'https://neon.com',
+          dm: 'Unverified — identify Head of DevRel / Docs Lead', role: 'Head of DevRel / Docs Lead', verified: false,
+          profile: 'https://github.com/neondatabase/website', channel: 'LinkedIn DM (pending lookup)',
+          audit: 'Not audited yet (verify contact first).',
+          demo: 'Unverified % stat + rapid CLI changelog check',
+          msg: "Hi [Name] — with Neon shipping Postgres 18/19 updates and neonctl changes fast, do release notes eat much manual fact-checking time? I built VoiceQA (MIT open-source, local) to flag drifted limits and hype words in Markdown PRs. Happy to run a free 3-doc public audit or do a quick 15-min chat.",
+          defaultStatus: 'NOT_SENT', first5: false
+        },
+        {
+          rank: 7, company: 'Turso', website: 'https://turso.tech',
+          dm: 'Unverified — identify Head of DevRel / Founder', role: 'Head of DevRel / Founder', verified: false,
+          profile: 'https://github.com/tursodatabase/turso-docs', channel: 'LinkedIn DM / X',
+          audit: 'Not audited yet.',
+          demo: 'Beta vs GA caveat negation-safe check',
+          msg: "Hi [Name] — following Turso's Rust Limbo and MVCC Beta work. How do you stop doc drafts from softening beta caveats into GA promises? Built VoiceQA (MIT, local) to catch polarity/caveat drift in PRs. Open to a free 3-doc audit or a 15-min discovery chat?",
+          defaultStatus: 'NOT_SENT', first5: false
+        },
+        {
+          rank: 8, company: 'Sentry', website: 'https://sentry.io',
+          dm: 'Unverified — identify Tech Writing Mgr / DevRel', role: 'Tech Writing Manager / DevRel', verified: false,
+          profile: 'https://github.com/getsentry/sentry-docs', channel: 'LinkedIn DM',
+          audit: 'Not audited yet.',
+          demo: 'Prompt-injection guard + anti-fluff tone check',
+          msg: "Hi [Name] — admire Sentry's blunt developer voice and prompt-injection research. Do you run deterministic checks on doc-drafting PRs for hype words and unverified claims? Happy to send a free 3-doc public audit via VoiceQA (MIT, local) or grab 15 min.",
+          defaultStatus: 'NOT_SENT', first5: false
+        },
+        {
+          rank: 9, company: 'ClickHouse', website: 'https://clickhouse.com',
+          dm: 'Unverified — identify Head of Tech Marketing', role: 'Head of Tech Marketing / Content', verified: false,
+          profile: 'https://github.com/ClickHouse/clickhouse-docs', channel: 'LinkedIn DM',
+          audit: 'Not audited yet.',
+          demo: 'Unverified % benchmark warning (not false)',
+          msg: "Hi [Name] — DB engineers spot unsupported percentages instantly. How does ClickHouse gate benchmark numbers in blog/docs drafts before merge? Built VoiceQA (MIT, local) to flag unverified stats against source notes. Up for a free 3-doc audit or 15-min chat?",
+          defaultStatus: 'NOT_SENT', first5: false
+        },
+        {
+          rank: 10, company: 'Honeycomb', website: 'https://honeycomb.io',
+          dm: 'Unverified — identify Head of DevRel / Docs', role: 'Head of DevRel / Director of Docs', verified: false,
+          profile: 'https://github.com/honeycombio/refinery', channel: 'LinkedIn DM',
+          audit: 'Not audited yet.',
+          demo: 'GitHub Actions PR gate (blocking vs warning)',
+          msg: "Hi [Name] — read Honeycomb's notes on higher AI-assisted PR volume. Did review load shift downstream onto docs and changelogs? I built VoiceQA (MIT, local) for fast spec-vs-draft PR checks. Open to a 15-min chat or free 3-doc audit?",
+          defaultStatus: 'NOT_SENT', first5: false
+        },
+        {
+          rank: 11, company: 'Mintlify', website: 'https://mintlify.com',
+          dm: 'Unverified — identify Head of Product / DevRel', role: 'Head of Product / DevRel', verified: false,
+          profile: 'https://mintlify.com', channel: 'LinkedIn DM (partner + customer)',
+          audit: 'Not audited yet.',
+          demo: 'JSON API + Policy/Factuality gate integration',
+          msg: "Hi [Name] — Mintlify Agent makes drafting docs PRs fast; curious if teams ask for deterministic fact-contradiction and brand-voice gates before merge? Built VoiceQA (MIT, local) — would love 15 min to compare notes (no hard pitch).",
+          defaultStatus: 'NOT_SENT', first5: false
+        },
+        {
+          rank: 12, company: 'Fern', website: 'https://buildwithfern.com',
+          dm: 'Unverified — identify Co-founder / Product Lead', role: 'Co-founder / Product Lead', verified: false,
+          profile: 'https://buildwithfern.com', channel: 'LinkedIn DM (partner + customer)',
+          audit: 'Not audited yet.',
+          demo: 'API reference prose vs spec bullets check',
+          msg: "Hi [Name] — love Fern's OpenAPI-to-SDK single source of truth. Do customers ever need voice and factuality checks on prose guides around generated API refs? Built VoiceQA (MIT, local) — open to a quick 15-min chat?",
+          defaultStatus: 'NOT_SENT', first5: false
+        },
+        {
+          rank: 13, company: 'ReadMe', website: 'https://readme.com',
+          dm: 'Unverified — identify Head of Product / DevRel', role: 'Head of Product / DevRel', verified: false,
+          profile: 'https://readme.com', channel: 'LinkedIn DM',
+          audit: 'Not audited yet.',
+          demo: 'Evidence citation table + .md export',
+          msg: "Hi [Name] — saw Agent Owlbert auditing interactive API docs. Curious where teams still want stricter fact-vs-spec contradiction checks with exact citations? Happy to share VoiceQA (MIT, local) or grab 15 min to learn.",
+          defaultStatus: 'NOT_SENT', first5: false
+        },
+        {
+          rank: 14, company: 'Modal', website: 'https://modal.com',
+          dm: 'Unverified — identify DevRel Lead / Marketing', role: 'DevRel Lead / Head of Marketing', verified: false,
+          profile: 'https://modal.com', channel: 'LinkedIn DM',
+          audit: 'Not audited yet.',
+          demo: 'Numerical hardware/latency mismatch check',
+          msg: "Hi [Name] — GPU and latency claims get scrutinized hard by devs if one number drifts. How does Modal verify numbers across launch copy and docs before publish? Open to a free 3-doc audit (VoiceQA, MIT) or a 15-min chat?",
+          defaultStatus: 'NOT_SENT', first5: false
+        },
+        {
+          rank: 15, company: 'Railway', website: 'https://railway.com',
+          dm: 'Unverified — identify Head of DevRel / Community', role: 'Head of DevRel / Community', verified: false,
+          profile: 'https://railway.com', channel: 'LinkedIn DM',
+          audit: 'Not audited yet.',
+          demo: 'Changelog limit drift vs release specs',
+          msg: "Hi [Name] — Railway ships changelogs super fast. How do you keep operational limits and pricing details synced across guides before publishing? Built VoiceQA (MIT, local) for PR checks — up for a free 3-doc audit or 15-min chat?",
+          defaultStatus: 'NOT_SENT', first5: false
+        },
+        {
+          rank: 16, company: 'Render', website: 'https://render.com',
+          dm: 'Unverified — identify Docs Mgr / Dev Marketing', role: 'Docs Manager / Dev Marketing', verified: false,
+          profile: 'https://render.com', channel: 'LinkedIn DM',
+          audit: 'Not audited yet.',
+          demo: 'Timeout/SLA contradiction + compliance unverified',
+          msg: "Hi [Name] — do AI-assisted release notes or tutorial drafts ever slip in stale limits or SLA phrases at Render? Built VoiceQA (MIT, local) to check drafts against approved specs with quotes. Open to a free 3-doc audit or 15-min chat?",
+          defaultStatus: 'NOT_SENT', first5: false
+        },
+        {
+          rank: 17, company: 'Linear', website: 'https://linear.app',
+          dm: 'Unverified — identify Editorial Lead / Marketing', role: 'Editorial Lead / Head of Marketing', verified: false,
+          profile: 'https://linear.app', channel: 'LinkedIn DM',
+          audit: 'Not audited yet.',
+          demo: 'Restrained anti-fluff banned-term CI gate',
+          msg: "Hi [Name] — Linear's changelog restraint is rare in SaaS. Curious whether editors use automated checks to keep hype words and unverified claims out as drafts scale? Built VoiceQA (MIT, local) — open to a quick 15-min discovery chat?",
+          defaultStatus: 'NOT_SENT', first5: false
+        },
+        {
+          rank: 18, company: 'Warp', website: 'https://warp.dev',
+          dm: 'Unverified — identify Head of DevRel / PMM', role: 'Head of DevRel / PMM', verified: false,
+          profile: 'https://warp.dev', channel: 'LinkedIn DM',
+          audit: 'Not audited yet.',
+          demo: 'Meridian Cloud calm release-note gate',
+          msg: "Hi [Name] — launching AI terminal features fast makes separating real behavior from hype wording tricky. How does Warp review release copy against shipped specs? Happy to run a free 3-doc public audit or do a 15-min chat.",
+          defaultStatus: 'NOT_SENT', first5: false
+        },
+        {
+          rank: 19, company: 'Dagger', website: 'https://dagger.io',
+          dm: 'Unverified — identify Head of DevRel / Docs Lead', role: 'Head of DevRel / Docs Lead', verified: false,
+          profile: 'https://dagger.io', channel: 'LinkedIn DM',
+          audit: 'Not audited yet.',
+          demo: 'CLI voiceqa lint (0.42 ms mean synthetic)',
+          msg: "Hi [Name] — dev-first teams prefer a tiny local CI check over bloated SaaS. Built VoiceQA (MIT, runs locally in milliseconds) to catch doc contradictions and buzzwords in PRs. Would love 15 min to see if this fits Dagger's workflow.",
+          defaultStatus: 'NOT_SENT', first5: false
+        },
+        {
+          rank: 20, company: 'Axiom', website: 'https://axiom.co',
+          dm: 'Unverified — identify Head of DevRel / Content', role: 'Head of DevRel / Content Lead', verified: false,
+          profile: 'https://axiom.co', channel: 'LinkedIn DM',
+          audit: 'Not audited yet.',
+          demo: 'Tier retention/throughput numeric check',
+          msg: "Hi [Name] — retention and throughput numbers change across tiers fast. Curious how Axiom catches stale numbers across docs before merge? Built VoiceQA (MIT, local) to flag mismatches with quotes. Free 3-doc audit or 15-min chat?",
+          defaultStatus: 'NOT_SENT', first5: false
+        }
+      ];
+
+      function el(tag, attrs, children) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (key) {
+            if (key === 'className') node.className = attrs[key];
+            else if (key === 'text') node.textContent = attrs[key];
+            else node.setAttribute(key, attrs[key]);
+          });
+        }
+        if (Array.isArray(children)) {
+          children.forEach(function (c) {
+            if (typeof c === 'string') node.appendChild(document.createTextNode(c));
+            else if (c) node.appendChild(c);
+          });
+        }
+        return node;
+      }
+
+      function renderChecklist(listId, tasks) {
+        var ul = document.getElementById(listId);
+        ul.textContent = '';
+        tasks.forEach(function (t) {
+          var checked = Boolean(state.checks[t.id]);
+          var cb = el('input', { type: 'checkbox', id: t.id });
+          cb.checked = checked;
+          var li = el('li', { className: checked ? 'done' : '' }, [
+            el('label', { for: t.id }, [cb, el('span', { text: t.text })])
+          ]);
+          cb.addEventListener('change', function () {
+            state.checks[t.id] = cb.checked;
+            li.className = cb.checked ? 'done' : '';
+            saveState(state);
+            updateTaskKpi();
+          });
+          ul.appendChild(li);
+        });
+      }
+
+      function updateTaskKpi() {
+        var all = DAY1_TASKS.concat(DAILY_TASKS);
+        var done = all.filter(function (t) { return Boolean(state.checks[t.id]); }).length;
+        document.getElementById('kpi-tasks').textContent = done + ' / ' + all.length;
+      }
+
+      renderChecklist('checklist-day1', DAY1_TASKS);
+      renderChecklist('checklist-daily', DAILY_TASKS);
+      updateTaskKpi();
+
+      document.getElementById('reset-checks').addEventListener('click', function () {
+        state.checks = {};
+        saveState(state);
+        renderChecklist('checklist-day1', DAY1_TASKS);
+        renderChecklist('checklist-daily', DAILY_TASKS);
+        updateTaskKpi();
+      });
+
+      var activeFilter = 'all';
+      var searchInput = document.getElementById('prospect-search');
+
+      function copyText(text, btn) {
+        function flashOk() {
+          var prev = btn.textContent;
+          btn.textContent = 'Copied!';
+          btn.classList.add('primary');
+          window.setTimeout(function () { btn.textContent = prev; btn.classList.remove('primary'); }, 1400);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(flashOk).catch(function () {
+            fallbackCopy(text, flashOk);
+          });
+        } else {
+          fallbackCopy(text, flashOk);
+        }
+      }
+
+      function fallbackCopy(text, cb) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      function renderProspects() {
+        var q = searchInput.value.trim().toLowerCase();
+        var tbody = document.getElementById('prospects-tbody');
+        tbody.textContent = '';
+        var filtered = PROSPECTS.filter(function (p) {
+          if (activeFilter === 'first5' && !p.first5) return false;
+          if (activeFilter === 'named' && !p.verified) return false;
+          if (activeFilter === 'unverified' && p.verified) return false;
+          if (!q) return true;
+          return (
+            p.company.toLowerCase().indexOf(q) !== -1 ||
+            p.dm.toLowerCase().indexOf(q) !== -1 ||
+            p.audit.toLowerCase().indexOf(q) !== -1 ||
+            p.msg.toLowerCase().indexOf(q) !== -1 ||
+            p.demo.toLowerCase().indexOf(q) !== -1
+          );
+        });
+
+        filtered.forEach(function (p) {
+          var rec = state.outreach[p.company] || { status: p.defaultStatus, followUp: '' };
+          var webLink = el('a', { href: p.website, target: '_blank', rel: 'noopener noreferrer', text: p.website.replace(/^https?:\/\//, '') });
+          var profLink = el('a', { href: p.profile, target: '_blank', rel: 'noopener noreferrer', text: p.profile.replace(/^https?:\/\//, '') });
+          var verBadge = el('span', { className: 'badge ' + (p.verified ? 'badge-pass' : 'badge-warn'), text: p.verified ? 'Publicly named' : 'Unverified' });
+
+          var msgPreview = el('div', { style: 'font-size:11.5px; color:#c7d2de; max-width:290px; margin-bottom:6px; white-space:normal;', text: p.msg });
+          var copyBtn = el('button', { type: 'button', text: 'Copy Message' });
+          copyBtn.addEventListener('click', function () { copyText(p.msg, copyBtn); });
+
+          var statusSel = el('select', { 'aria-label': p.company + ' status', style: 'font-size:11.5px; padding:4px 6px;' });
+          STATUS_OPTIONS.forEach(function (st) {
+            var opt = el('option', { value: st, text: st });
+            if (st === rec.status) opt.selected = true;
+            statusSel.appendChild(opt);
+          });
+          statusSel.addEventListener('change', function () {
+            rec.status = statusSel.value;
+            state.outreach[p.company] = rec;
+            saveState(state);
+          });
+
+          var dateInp = el('input', { type: 'date', 'aria-label': p.company + ' follow-up date', value: rec.followUp || '', style: 'font-size:11.5px; padding:4px 6px;' });
+          dateInp.addEventListener('change', function () {
+            rec.followUp = dateInp.value;
+            state.outreach[p.company] = rec;
+            saveState(state);
+          });
+
+          var tr = el('tr', { className: p.first5 ? 'priority-row' : '' }, [
+            el('td', { text: String(p.rank) }),
+            el('td', {}, [el('strong', { text: p.company }), el('br'), webLink]),
+            el('td', { style: 'min-width:155px;' }, [el('div', { text: p.dm }), el('div', { style: 'margin-top:4px;' }, [verBadge])]),
+            el('td', {}, [profLink]),
+            el('td', { text: p.channel }),
+            el('td', { style: 'min-width:170px; font-size:11.5px;', text: p.audit }),
+            el('td', { style: 'min-width:130px; font-size:11.5px;', text: p.demo }),
+            el('td', { style: 'min-width:290px;' }, [msgPreview, copyBtn]),
+            el('td', {}, [statusSel]),
+            el('td', {}, [dateInp])
+          ]);
+          tbody.appendChild(tr);
+        });
+
+        document.getElementById('prospect-count').textContent = 'Showing ' + filtered.length + ' of ' + PROSPECTS.length;
+      }
+
+      searchInput.addEventListener('input', renderProspects);
+      Array.prototype.slice.call(document.querySelectorAll('[data-filter]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-filter');
+          Array.prototype.slice.call(document.querySelectorAll('[data-filter]')).forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          renderProspects();
+        });
+      });
+      renderProspects();
+
+      var funnelKeys = ['sent', 'replies', 'positive', 'calls', 'demos', 'pilots', 'mrr'];
+      function syncFunnelKpis() {
+        var f = state.funnel;
+        document.getElementById('kpi-mrr').textContent = '$' + Number(f.mrr || 0).toLocaleString('en-US');
+        document.getElementById('kpi-sent').textContent = Number(f.sent || 0) + ' sent';
+        document.getElementById('kpi-funnel-sub').textContent =
+          Number(f.replies || 0) + ' replies · ' +
+          Number(f.calls || 0) + ' calls · ' +
+          Number(f.demos || 0) + ' demos · ' +
+          Number(f.pilots || 0) + ' pilots';
+      }
+
+      funnelKeys.forEach(function (key) {
+        var input = document.getElementById('f-' + key);
+        input.value = String(state.funnel[key] || 0);
+        input.addEventListener('input', function () {
+          state.funnel[key] = Math.max(0, Number(input.value) || 0);
+          saveState(state);
+          syncFunnelKpis();
+        });
+      });
+      syncFunnelKpis();
+
+      function fmtMoney(n) {
+        var sign = n < 0 ? '-' : '';
+        return sign + '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
+      }
+
+      function computeRoi() {
+        var outputs = Math.max(0, Number(document.getElementById('roi-outputs').value) || 0);
+        var mins = Math.max(0, Number(document.getElementById('roi-mins').value) || 0);
+        var rate = Math.max(0, Number(document.getElementById('roi-rate').value) || 0);
+        var incidents = Math.max(0, Number(document.getElementById('roi-incidents').value) || 0);
+        var incCost = Math.max(0, Number(document.getElementById('roi-incident-cost').value) || 0);
+        var price = Math.max(0, Number(document.getElementById('roi-price').value) || 0);
+        var pilot = Math.max(0, Number(document.getElementById('roi-pilot').value) || 0);
+
+        var hours = (outputs * mins) / 60;
+        var burden = hours * rate;
+        var monthlyRisk = (incidents * incCost) / 12;
+
+        document.getElementById('roi-hours').textContent = hours.toFixed(1) + ' hrs';
+        document.getElementById('roi-burden').textContent = fmtMoney(burden) + ' / mo';
+        document.getElementById('roi-risk').textContent = fmtMoney(monthlyRisk) + ' / mo';
+
+        var scenarios = [
+          { name: 'Conservative (10% edit reduction)', editCut: 0.10, riskCut: 0.15 },
+          { name: 'Moderate (25% edit reduction)', editCut: 0.25, riskCut: 0.30 },
+          { name: 'Optimistic (45% edit reduction)', editCut: 0.45, riskCut: 0.50 }
+        ];
+
+        var wrap = document.getElementById('roi-results');
+        wrap.textContent = '';
+
+        scenarios.forEach(function (sc) {
+          var gross = burden * sc.editCut + monthlyRisk * sc.riskCut;
+          var net = gross - price;
+          var annualNet = net * 12 - pilot;
+          var paybackDays = gross > 0 ? Math.ceil((pilot / gross) * 30) : null;
+
+          var box = el('div', { className: 'roi-box' }, [
+            el('h3', { text: sc.name }),
+            el('div', { className: 'roi-line' }, [el('span', { text: 'Est. gross monthly benefit' }), el('strong', { text: fmtMoney(gross) })]),
+            el('div', { className: 'roi-line' }, [el('span', { text: 'Net after SaaS fee' }), el('strong', { text: fmtMoney(net) + '/mo' })]),
+            el('div', { className: 'roi-line' }, [el('span', { text: 'Year-1 net (less pilot)' }), el('strong', { text: fmtMoney(annualNet) })]),
+            el('div', { className: 'roi-line' }, [el('span', { text: 'Est. pilot payback' }), el('strong', { text: paybackDays !== null ? paybackDays + ' days' : 'N/A' })])
+          ]);
+          wrap.appendChild(box);
+        });
+      }
+
+      ['roi-outputs', 'roi-mins', 'roi-rate', 'roi-incidents', 'roi-incident-cost', 'roi-price', 'roi-pilot'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', computeRoi);
+      });
+      computeRoi();
+
+      var SIGNAL_LABELS = {
+        polite: { text: 'Polite', cls: 'badge-muted' },
+        pain: { text: 'Verified Pain', cls: 'badge-warn' },
+        audit: { text: 'Audit Requested', cls: 'badge-info' },
+        pilot: { text: 'Pilot Intent', cls: 'badge-pass' }
+      };
+
+      function renderNotes() {
+        var box = document.getElementById('discovery-list');
+        box.textContent = '';
+        if (!state.notes.length) {
+          box.appendChild(el('div', { className: 'empty-state', text: 'No discovery interviews recorded yet. First milestone: 5 real discovery conversations.' }));
+          return;
+        }
+        state.notes.slice().reverse().forEach(function (n) {
+          var sig = SIGNAL_LABELS[n.signal] || SIGNAL_LABELS.polite;
+          var item = el('article', { className: 'note-item' }, [
+            el('header', {}, [
+              el('strong', { text: n.company }),
+              el('span', {}, [
+                el('span', { className: 'badge ' + sig.cls, text: sig.text }),
+                document.createTextNode(' '),
+                el('span', { className: 'section-note', text: n.date })
+              ])
+            ]),
+            el('div', { text: n.quote })
+          ]);
+          box.appendChild(item);
+        });
+      }
+
+      document.getElementById('discovery-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var company = document.getElementById('dn-company').value.trim();
+        var signal = document.getElementById('dn-signal').value;
+        var quote = document.getElementById('dn-quote').value.trim();
+        if (!company || !quote) return;
+        state.notes.push({
+          company: company,
+          signal: signal,
+          quote: quote,
+          date: new Date().toISOString().slice(0, 10)
+        });
+        saveState(state);
+        e.target.reset();
+        renderNotes();
+      });
+
+      document.getElementById('dn-clear').addEventListener('click', function () {
+        if (!state.notes.length) return;
+        if (!window.confirm('Clear all locally saved discovery notes?')) return;
+        state.notes = [];
+        saveState(state);
+        renderNotes();
+      });
+
+      renderNotes();
+    })();
+  </script>
+</body>
+</html>

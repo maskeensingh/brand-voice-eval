@@ -1,0 +1,26 @@
+# 07 — Top 20 Customer Research Packets
+
+> **Honesty note:** Our verified prospect CSV ([`06_VERIFIED_PROSPECTS.csv`](06_VERIFIED_PROSPECTS.csv)) contains **50 genuinely researched real companies** (we intentionally stopped at 50 instead of padding to 100 with irrelevant junk). Zero emails invented; zero messages sent.
+
+| # | Company | Specific Workflow Signal | Best Opening Line | Demo Scenario to Show |
+|---:|---|---|---|---|
+| **1** | **PostHog** | Handbook confirms automated content-writer agents update docs on PR merges; Content bans AI filler | *"Read your handbook note on content writer agents updating docs when PRs merge while keeping PostHog's non-AI voice."* | `CHANGELOG.md` + `128 MB` vs `64 MB` contradiction |
+| **2** | **Chainguard** | Security docs + **Chainguard Checks** (agent CI) + MCP docs server | *"Saw your Chainguard Checks workshops — curious how you guard Markdown PRs against loose compliance wording."* | `tail-sampling.md` (`HIPAA` / `FedRAMP` warning-only) |
+| **3** | **Temporal** | Multi-SDK training (`learn.temporal.io` Go/TS/Py/Java/.NET) | *"With so many SDKs on `learn.temporal.io`, how do you stop edits from turning retry limits into blanket guarantees?"* | Feature-polarity conflict (`supports` vs `does not support`) |
+| **4** | **Supabase** | `llms.txt`, `.md` guide equivalents, CLI v3, Knowledge Base | *"Impressed by Supabase's `.md` docs & `llms.txt` setup — curious how you catch flag/limit drift in high-velocity PRs."* | `01_api_docs_webhooks.md` (`10s` vs `5s` timeout) |
+| **5** | **PlanetScale** | Dual-engine Vitess/MySQL + Postgres + Neki + `llms.txt` | *"Shipping across both Vitess/MySQL and Postgres makes stale version/feature claims easy to miss in release notes."* | Numerical contradiction + `.md` audit export |
+| **6** | **Neon** | Postgres 18/19 + AI Gateway + `neonctl` rapid cadence | *"With Neon's rapid Postgres/CLI cadence, do release notes eat much manual fact-checking time?"* | `02_changelog_q4.md` (unverified `55%` + hype) |
+| **7** | **Turso** | Rust rewrite (Limbo) + MVCC Beta v0.5.0 caveats | *"Following Turso's MVCC Beta — how do you stop drafts from softening beta caveats into GA promises?"* | Negation-safe check (`does not support`) |
+| **8** | **Sentry** | `sentry-docs` + Seer/MCP + `PIChef` prompt-injection research | *"Loved Sentry's `PIChef` prompt-injection work — do you test doc-drafting agents against hype & unverified claims too?"* | Prompt-injection test (`v2-17`) + anti-fluff |
+| **9** | **ClickHouse** | Benchmark-heavy blog & `clickhouse-docs` | *"DB engineers instantly punish unsupported percentages — how do you gate unverified benchmark numbers in drafts?"* | `unverifiable_claim` warning (`60%` / `55%`) |
+| **10** | **Honeycomb** | Public engineering write-up on higher AI-assisted PR volume | *"Your post on scaling PR throughput with AI made me wonder if review load shifted downstream onto docs/changelogs."* | GitHub Actions PR annotations (blocking vs warning) |
+| **11** | **Mintlify** | AI-native docs + Mintlify Agent (PR→docs) | *"Mintlify Agent drafts PR docs automatically — curious whether customers ask for fact-contradiction & voice gates next."* | **Partnership + customer** angle (API + `.json` export) |
+| **12** | **Fern** | OpenAPI → SDK & Ask Fern docs | *"Your single-source-of-truth OpenAPI docs are awesome — ever need automated voice/hype enforcement on prose guides?"* | API docs linting + OpenAPI facts input |
+| **13** | **ReadMe** | Interactive API docs + Agent Owlbert | *"Saw Agent Owlbert auditing docs — curious where teams still ask for stricter fact-vs-spec contradiction checks."* | Evidence quote table + audit report |
+| **14** | **Modal** | Serverless GPUs, agent sandboxes, Modal-Bench | *"GPU/latency launch copy is unforgiving if one number drifts — how do you verify numbers before publish?"* | Numerical contradiction (`128 MB` vs `64 MB`) |
+| **15** | **Railway** | High-frequency platform changelogs & limits | *"Changelogs move fast at Railway — how do you keep limits/timeouts synced with engineering specs?"* | Clean changelog vs hype changelog side-by-side |
+| **16** | **Render** | Release notes & managed Postgres/Redis limits | *"Do AI-assisted tutorial/release-note drafts ever invent unsupported flags or SLA phrases?"* | `tail-sampling.md` + `CHANGELOG.md` |
+| **17** | **Linear** | Iconic restrained, anti-fluff changelog voice | *"Linear's changelog restraint is rare — curious if editors use any automated checks to keep AI fluff out."* | Deterministic banned-term gate (`0` noise) |
+| **18** | **Warp** | Active AI terminal launches & Rust blog | *"Launching AI features fast makes calm, honest wording hard — how do you keep hype words out of release copy?"* | `DEMO_5MIN.md` draft |
+| **19** | **Dagger** | Programmable CI/CD + Go/SDK docs | *"Dev-first teams hate heavy SaaS suites — would a 6 ms GitHub Action for docs accuracy & voice actually fit?"* | CLI `voiceqa lint --format github` (`5.2 ms`) |
+| **20** | **Axiom** | High-scale log/event retention & tier docs | *"Retention/throughput numbers change across tiers — curious how Axiom checks docs against specs pre-merge."* | `eu-central-1` / retention contradiction |

@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:07,000
+AI tools draft technical docs fast — until they ship
+a wrong limit, hype fluff, or an unverified compliance claim.
+
+2
+00:00:07,000 --> 00:00:19,000
+VoiceQA is an open-source, local-first checker that evaluates
+every draft directly against approved company facts and brand rules.
+
+3
+00:00:19,000 --> 00:00:26,000
+In this synthetic Northstar API demo, it flags "zero downtime"
+as a Policy Violation — with zero unrelated citations.
+
+4
+00:00:26,000 --> 00:00:32,500
+It catches "HIPAA certification" as Contradicted against
+the exact negative source fact, and "128 MB" vs "64 MB".
+
+5
+00:00:32,500 --> 00:00:38,000
+And "guaranteed" is marked Unverified (insufficient evidence) —
+never falsely accused as a lie.
+
+6
+00:00:38,000 --> 00:00:46,000
+Factual fixes stay manual and reviewer-approved. Every run exports
+reusable brand.yaml, eval cases, and Markdown audit reports.
+
+7
+00:00:46,000 --> 00:00:51,000
+Automated continuous model improvement is our future roadmap
+(planned — not built yet).
+
+8
+00:00:51,000 --> 00:01:00,000
+VoiceQA · MIT Open Source · Local-First.
+Request a free 3-doc public audit today.

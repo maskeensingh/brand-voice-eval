@@ -1,0 +1,33 @@
+day,platform,format,topic_or_hook,cta,status
+1,LinkedIn,Text post,"We celebrated val_loss=0.018. Then we checked why: 174/189 examples pasted the answer into the prompt.","Link to GitHub leakage checker (free)",DRAFT
+1,X,Thread,"Built a brand-voice LoRA locally on M3 Pro. First audit caught 185 data-leakage errors. Here's how we fixed it.","Ask how others test for eval leakage",DRAFT
+2,LinkedIn,Text post,"Unpopular AI take: strong prompting tied our clean 28-pair LoRA (4.66 vs 4.66)—and our LoRA cheated by copying bullets.","DM for honest benchmark report",DRAFT
+2,X,Single,"Prompting tied LoRA on our fair test (4.66 vs 4.66). Stop fine-tuning before you run a fair eval.","Reply 'eval' for template",DRAFT
+3,GitHub,Release,"Tag v0.1.0 open-source VoiceQA CLI + GitHub Action + Meridian Cloud synthetic dataset (MIT).","Star / open an issue",DRAFT
+4,X,Video/GIF,"Watch a 6 ms linter catch 128 MB vs 64 MB, block 'seamlessly', and stay silent on 'does not support'.","Try free on 3 public docs",DRAFT
+5,LinkedIn,Text post,"Our 7B LLM judge gave EVERY bad output a 4/5. Why? We accidentally put '4' inside the example JSON schema.","Ask what judge-bias bugs others hit",DRAFT
+6,X,Single,"LLM judge anchor bias is real: Qwen2.5-7B gave 12/12 base outputs an identical 4.00/5. Deterministic checks caught all errors.","Link to judge.py",DRAFT
+7,Blog,Technical post,"Publish Blog #1: How We Caught 174/189 Data Leaks in Our Own LoRA Pipeline.","Newsletter / audit link",DRAFT
+8,Reddit,Postmortem,"r/LocalLLaMA: What happened when we actually audited our own QLoRA pipeline (no cherry-picked scores).","Feedback on leakage check",DRAFT
+9,LinkedIn,Text post,"You don't lack AI writing speed. You lack a check that remembers every edit your senior engineer made last PR.","Ask: how many mins/doc do you edit?",DRAFT
+10,X,Single,"Vale is great for regex style rules. It just can't catch '128 MB' vs '64 MB' in your release spec.","Link to repo",DRAFT
+11,LinkedIn,Text post,"Our stress test falsely accused a writer who said 'does NOT offer unlimited metrics'. Here's the em-dash negation fix.","Show before/after",DRAFT
+12,X,Video/GIF,"Short video #2: The 128 MB bug (30s screen recording).","Try on your changelog",DRAFT
+13,LinkedIn,Case study,"Self-Audit Case Study #1: Meridian Cloud (transparent synthetic demo, zero fake customer logos).","Request 3-doc audit",DRAFT
+14,Blog,Technical post,"Publish Blog #2: We Thought LoRA Beat Prompting. It Just Copied the Input Bullets.","Read benchmark",DRAFT
+15,Hacker News,Show HN,"Show HN: VoiceQA – open-source PR linter for AI docs (fact conflicts + leakage checks).","Roast the false positives!",DRAFT
+16,X,Single,"2x faster LoRA sounds great—until you normalize for output tokens and cached prompts. Real numbers inside.","Link to EXP-005",DRAFT
+17,LinkedIn,Text post,"Why 'Own Your Intelligence' doesn't mean 'host Llama on day 1'. It means owning your evals, specs, and human corrections.","Ask CTOs/Docs Leads",DRAFT
+18,X,Single,"Foundation models rotate every 4 months. Clean evals and human feedback pairs survive every upgrade.","Link to repo",DRAFT
+19,Indie Hackers,Log,"Transparent build log: 41 tests, $0 cloud spend, 0 paid customers yet—launching 25 founder discovery notes.","Ask for honest pricing critique",DRAFT
+20,LinkedIn,Text post,"We cut our initial pilot price from $4,000 to $249. Here's why charging enterprise fees with 0 logos stalls learning.","Invite 5 founding teams",DRAFT
+21,Blog,Technical post,"Publish Blog #3: Why Our Small LLM Judge Scored Every Bad Output 4/5.","Share blind eval guide",DRAFT
+22,X,Video/GIF,"Short video #3: Own Your Intelligence (60s Remotion explainer once rendered).","Free 3-doc audit",DRAFT
+23,LinkedIn,Case study,"Self-Audit Case Study #2: Testing unmodified checks on 4 unseen multi-section Markdown docs (incl. real UX flaws).","DM to test yours",DRAFT
+24,X,Single,"Shipped 4 UX fixes after our unseen doc test showed duplicate warnings. Honest evals > fake 100% scores.","Link to VALIDATION_REPORT",DRAFT
+25,Reddit,Discussion,"r/technicalwriting: Are AI-assisted doc PRs creating more editing work or saving time?","Pure discovery Q (no link)",DRAFT
+26,LinkedIn,Text post,"What we actually put in a 1-page pilot agreement so buyers don't get locked into a black box.","Link to PILOT_PROPOSAL",DRAFT
+27,X,Single,"Never block a developer's PR on an uncalibrated LLM judge score. Block deterministic rules; warn on subjective stuff.","Share workflow YAML",DRAFT
+28,Hugging Face,Dataset,"Publish synthetic MIT meridian-cloud leak-free eval dataset card (48 rows).","Link to VoiceQA repo",DRAFT
+29,Product Hunt,Launch draft,"Launch only if 2–3 real users have tried VoiceQA and given honest feedback.","Free 3-doc audit",DRAFT
+30,LinkedIn,Founder reflection,"Day 30 transparent update: real replies, real calls, real objections, and what we're building (or NOT building) next.","Book discovery chat",DRAFT

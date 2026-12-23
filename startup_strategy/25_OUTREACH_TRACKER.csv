@@ -1,0 +1,11 @@
+date_added,company,contact_name,role,profile_or_source,channel,personalized_hook,status,sent_date,reply_summary,meeting_date,objections,pain_pattern,pilot_offered,revenue_usd,next_action
+2026-12-23,PostHog,Ian Vanagas,Editorial Lead / Tech Content,https://ianvanagas.com,LinkedIn DM / Email,Handbook content writer agents + anti-AI-filler,DRAFT_PENDING_APPROVAL,,,,,,,0,Verify LinkedIn & approve message
+2026-12-23,Chainguard,Kalle Westerling,Staff DevRel Engineer,https://westerling.nu,LinkedIn DM / Email,Chainguard Checks + compliance wording,DRAFT_PENDING_APPROVAL,,,,,,,0,Verify LinkedIn & approve message
+2026-12-23,Temporal,Angela Zhou,Staff Dev Advocate (Dev Ed),https://temporal.io/blog,LinkedIn DM / Email,Multi-SDK curriculum retry/guarantee precision,DRAFT_PENDING_APPROVAL,,,,,,,0,Verify LinkedIn & approve message
+2026-12-23,PlanetScale,Ben Dicken,Developer Educator (verify status),https://planetscale.com/blog,LinkedIn DM / Email,Dual-engine Vitess/MySQL + Postgres docs,DRAFT_PENDING_APPROVAL,,,,,,,0,Verify current PlanetScale role on LinkedIn
+2026-12-23,Supabase,Craig Cannon,Head of DevRel & Marketing,https://github.com/craigcannon,LinkedIn DM / Email,llms.txt + .md guides + Docs Weeks + ai-prompts,DRAFT_PENDING_APPROVAL,,,,,,,0,Verify live LinkedIn URL & approve <120w message
+2026-12-23,Neon,pending,Head of DevRel / Docs Lead,https://github.com/neondatabase/website,LinkedIn DM,Postgres 18/19 + neonctl cadence,NOT_SENT,,,,,,,0,Identify contact
+2026-12-23,Turso,pending,Head of DevRel / Founder,https://github.com/tursodatabase/turso-docs,LinkedIn DM,Rust Limbo + MVCC Beta caveats,NOT_SENT,,,,,,,0,Identify contact
+2026-12-23,Sentry,pending,Tech Writing Manager / Head of DevRel,https://github.com/getsentry/sentry-docs,LinkedIn DM,sentry-docs + PIChef prompt injection,NOT_SENT,,,,,,,0,Identify contact
+2026-12-23,ClickHouse,pending,Head of Technical Marketing,https://github.com/ClickHouse/clickhouse-docs,LinkedIn DM,Benchmark-heavy blog % grounding,NOT_SENT,,,,,,,0,Identify contact
+2026-12-23,Honeycomb,pending,Head of DevRel / Director of Docs,https://github.com/honeycombio/refinery,LinkedIn DM,AI-scaled PR volume -> docs QA load,NOT_SENT,,,,,,,0,Identify contact
